@@ -380,9 +380,15 @@ body.indeck .secblock{background:transparent;border-color:transparent}
 .box.quote{font-style:italic}
 .tg{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--tagbg);color:var(--tagfg);font-size:20px;font-weight:600;font-style:normal;vertical-align:2px;margin-right:6px;flex:none}
 .tags{list-style:none;padding-left:0} .tags li{display:flex;gap:10px;align-items:flex-start}
-table.t{width:100%;border-collapse:collapse;background:var(--card);font-size:25px;border:2px solid var(--plate-edge)}
-table.t th{text-align:left;color:var(--slate);border-bottom:3px solid var(--slate);padding:8px 14px;background:var(--card)}
+/* every table has the look of the task tables (.taskt; user, 2026-11-29: "I want all tables to have the fancy layout as shown in slide 44"):
+   a rounded card with a shadow, a tinted header row, thin rules between rows and columns, zebra rows */
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);font-size:25px;border:2px solid var(--plate-edge);
+  border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(15,25,40,.10)}
+table.t th{text-align:left;color:var(--slate);font-weight:700;border-bottom:2px solid var(--plate-edge);padding:8px 14px;
+  background:color-mix(in srgb,var(--slate) 9%,var(--card))}
 table.t td{padding:6px 14px;border-top:1px solid var(--plate-edge);vertical-align:top}
+table.t tr:first-child td{border-top:0}
+table.t th + th, table.t td + td{border-left:1px solid var(--plate-edge)}
 table.t.tight td{padding-top:3px;padding-bottom:3px} table.t.tight th{padding-top:5px;padding-bottom:5px} table.t.tight{line-height:1.22}
 table.t tr:nth-child(even) td{background:var(--zebra)}
 table.t td.hl{background:var(--hl) !important}
