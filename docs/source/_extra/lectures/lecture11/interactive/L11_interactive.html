@@ -750,7 +750,7 @@ pre.code[data-lang="bash"] .cl::before{color:#62C48F;font-weight:700}
 pre.code[data-lang="bash"] .cl.hl{background:#4A1B45;box-shadow:inset 5px 0 0 #E070C8}
 pre.code[data-lang="bash"] .no{color:#9CABBB}
 pre.code[data-lang="bash"] .k{color:#C08BDB} pre.code[data-lang="bash"] .s{color:#62C48F} pre.code[data-lang="bash"] .c{color:#9CABBB}
-pre.code[data-lang="bash"] .n,pre.code[data-lang="bash"] .op{color:#E0A84A} pre.code[data-lang="bash"] .ty{color:#6FA3D8} pre.code[data-lang="bash"] .pp{color:#A8C0DA}
+pre.code[data-lang="bash"] .n,pre.code[data-lang="bash"] .op{color:#E0A84A} pre.code[data-lang="bash"] .ty{color:#7EE787}   /* name:= arguments, green: the blue was hard to see on the dark box (user, 2026-11-29) */ pre.code[data-lang="bash"] .pp{color:#A8C0DA}
 pre.code[data-lang="bash"] code,pre.code[data-lang="bash"] .cmdtext{color:inherit}
 .codewrap:has(> pre.code[data-lang="bash"]) .copybtn{background:#2A3541;color:#C9D1D9;border-color:#3A4757}
 .codewrap:has(> pre.code[data-lang="bash"]) .copybtn:hover,.codewrap:has(> pre.code[data-lang="bash"]) .copybtn:focus-visible{color:#fff;border-color:#43BACB}
@@ -3472,7 +3472,9 @@ document.addEventListener("keydown", function(e){
   if (searchBox.classList.contains("on")){ if (e.key === "Escape"){ e.preventDefault(); searchShow(false); } else searchIn.focus({preventScroll:true}); return; }   /* the open window takes every key */
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (document.getElementById("help").classList.contains("on")){ if (e.key === "Escape" || e.key === "?" || e.key === "h" || e.key === "H"){ e.preventDefault(); helpShow(false); } return; }
-  if (tg === "INPUT" && e.target.type !== "range") return;   /* a text box (the slide number, a frame's own box) keeps its keys */
+  /* only a box you type in keeps its keys (the slide number, a frame's own text box); a checkbox or radio button clicked a moment ago lets the
+     arrows change the slide (user, 2026-11-29: "when I click on a box and then I want to go to the previous or next slide, I'm stuck on the box") */
+  if (tg === "INPUT" && /^(text|search|number|email|password|url|tel)$/.test(e.target.type)) return;
   /* a slide number typed on the keyboard opens the jump box with that digit; G opens it empty */
   if (!e.shiftKey && /^[0-9]$/.test(e.key) && tg !== "TEXTAREA"){ e.preventDefault(); jumpOpen(e.key); return; }
   if (e.key === "g" || e.key === "G"){ e.preventDefault(); jumpOpen(""); return; }
