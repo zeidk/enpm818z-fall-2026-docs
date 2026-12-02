@@ -5,10 +5,21 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.54.0: L11 Interactive Slides Get a Break Timer and One Slide per Step, Not Yet Published (2026-12-02)
+.. dropdown:: v2.54.1: L11 Interactive Slides, Two Sentences Made Clearer, Not Yet Published (2026-12-02)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 interactive slides (not yet published):** Step 2 of behavior
+     cloning says that the last column of X is a constant 1, the column the
+     table names bias. Step 4 says that the comparison is with an object
+     detector.
+
+.. dropdown:: v2.54.0: L11 Interactive Slides Get a Break Timer and One Slide per Step, Not Yet Published (2026-12-02)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 
