@@ -5,10 +5,25 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.53.0: L11 Explains Imitation Learning, DAgger and Learned Features, Not Yet Published (2026-11-28)
+.. dropdown:: v2.54.0: L11 Interactive Slides Get a Break Timer and One Slide per Step, Not Yet Published (2026-12-02)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 interactive slides (not yet published):** "Behavior cloning in four
+     steps" is now four slides, one step each, with a larger figure. A new
+     slide, "The clone's lane detector", says why the clone's detector reports
+     with an error while the expert reads the true state, and names a real
+     lane detector, Ultra Fast Lane Detection (Qin, Wang and Li, 2020). The
+     slides have a break timer (the Break button, or the B key). The road on
+     the title slide has street lamps, lit in the dark theme. The deck taught
+     in class is shorter; this web copy keeps every slide.
+
+.. dropdown:: v2.53.0: L11 Explains Imitation Learning, DAgger and Learned Features, Not Yet Published (2026-11-28)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 
