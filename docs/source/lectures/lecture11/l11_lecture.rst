@@ -309,7 +309,7 @@ Inside a Tesla Model 3
    - **Tags 2 to 6:** the car computer, the high voltage battery, the rear drive unit, the front drive unit and the 12 V battery, as the list below names them.
    - The slide is a 3D view you can turn. This picture is its first view, before any click.
 
-Tesla says it uses "end-to-end neural networks" (Tesla, 2024). Waymo sits
+Tesla says it uses "end-to-end neural networks" (Tesla, 2024). Waymo is
 between the two designs: it describes "fewer, high-capacity, specialized
 foundation models", not "a single, black box" (Waymo, 2026).
 
@@ -1798,7 +1798,7 @@ half turning left. The camera sees the same junction each time.
 
 .. figure:: /_static/images/L11/junction.png
    :class: dark-light themed-L11
-   :alt: Top view of junction J in Town01, about 60 m across. The AV, drawn as a car facing right, sits in a gray lane coming from the left. The lane goes straight on to the right, its centerline a solid dark line tagged 1, and also turns left and up, its centerline a dashed dark line tagged 2. A rust arc, tagged 3, starts where the lanes split and curves up between them, through the corner, missing both lanes.
+   :alt: Top view of junction J in Town01, about 60 m across. The AV, drawn as a car facing right, is in a gray lane coming from the left. The lane goes straight on to the right, its centerline a solid dark line tagged 1, and also turns left and up, its centerline a dashed dark line tagged 2. A rust arc, tagged 3, starts where the lanes split and curves up between them, through the corner, missing both lanes.
    :width: 60%
    :align: center
 
@@ -1850,7 +1850,7 @@ DAgger is not a network: it is a way to train one. It lets the clone drive and a
    et al.: "an iterative algorithm that trains a deterministic policy" (Ross,
    Gordon and Bagnell, 2011).
 
-Where it sits: among the ways to train an end-to-end driver, imitation learning
+Its place: among the ways to train an end-to-end driver, imitation learning
 holds behavior cloning, and DAgger is a loop around behavior cloning's training.
 
 - **The network does not change.** DAgger starts from "any policy in Π", Π
@@ -2367,7 +2367,7 @@ search: round 1's best, whose weights the search drew at random.
    step 5 the detector reads an offset of −0.41 m and a heading of +0.89°, so
    the terms are −1.42° and −2.36° (the curvature term is 0) and the policy
    steers −3.78°. The offset
-   weight is positive: the farther left the AV sits, the more it steers left, a
+   weight is positive: the farther left the AV is, the more it steers left, a
    rule no expert uses.
 2. **The car moves one step.** The simulator turns the wheels for 0.05 s; at 8
    m/s the AV moves 0.4 m. The detector then reads the new offset and heading,
@@ -3193,7 +3193,7 @@ scenarios that matter.
    :icon: info
    :name: l11-more-company-claims
 
-   Companies have said where they sit between the two designs. These are
+   Companies have said where they are between the two designs. These are
    company statements, quoted with their dates. No outside test has checked
    them.
 
@@ -3219,7 +3219,7 @@ scenarios that matter.
      Miles" (August 26, 2026):** it describes "fewer, high-capacity,
      specialized foundation models", not "a single, black box" (Waymo, 2026).
 
-   Waymo's description sits between the modular stack and the end-to-end
+   Waymo's description is between the modular stack and the end-to-end
    driver: trained end to end, with readable objects and roads inside.
 
 Where the line between them blurs
@@ -3231,7 +3231,7 @@ end-to-end advocate.
 - **Modular stacks learn too.** Alex Kendall, CEO of Wayve: "anyone who's
   worth a grain of salt will use deep learning in various parts of the stack"
   (Kendall, 2025).
-- **Some sit in between.** Waymo describes "fewer, high-capacity, specialized
+- **Some are in between.** Waymo describes "fewer, high-capacity, specialized
   foundation models", not "a single, black box" (Waymo, 2026).
 - **Mixing is not free.** In Kendall's view, hybrid approaches "can get the
   worst of both worlds or just add cost and complexity" (Kendall, 2025).
@@ -3332,7 +3332,7 @@ GP5 in the node graph
 
 .. figure:: /_static/images/L11/l11_gp5_nodes.png
    :class: white-figure
-   :alt: A node graph. A large rounded box tagged 1, GP1 to GP3, holds five boxes: sensor_manager, detector_node, localization_node, fusion_node and tracker_node. An arrow labeled tracks, pose goes from it to planner_node. From planner_node, a dashed arrow goes to two crossed-out dashed boxes, behavior_node then controller_node, tagged 2. A solid arrow from planner_node and an arrow labeled camera image, speed from the GP1 to GP3 box both go to a blue box, vla_node, tagged 3. The label route command sits beside these arrows. An arrow labeled vehicle command leaves vla_node.
+   :alt: A node graph. A large rounded box tagged 1, GP1 to GP3, holds five boxes: sensor_manager, detector_node, localization_node, fusion_node and tracker_node. An arrow labeled tracks, pose goes from it to planner_node. From planner_node, a dashed arrow goes to two crossed-out dashed boxes, behavior_node then controller_node, tagged 2. A solid arrow from planner_node and an arrow labeled camera image, speed from the GP1 to GP3 box both go to a blue box, vla_node, tagged 3. The label route command is beside these arrows. An arrow labeled vehicle command leaves vla_node.
    :width: 95%
    :align: center
 
@@ -3402,7 +3402,7 @@ GP5's model, drawn
 
 .. figure:: /_static/images/L11/l11_gp5_model_drawn.png
    :class: white-figure
-   :alt: A block diagram with three numbered tags. Three input boxes, image, command and speed. Image goes to a box CLIP image and command goes to a box CLIP text; a circled tag 1 sits between these two boxes. Arrows labeled 512 from each CLIP box, and an arrow labeled 1 from speed, go to a dashed box 1,025, tagged 2. An arrow leads to a blue box decoder, tagged 3, and then to an output box: steer, throttle, brake.
+   :alt: A block diagram with three numbered tags. Three input boxes, image, command and speed. Image goes to a box CLIP image and command goes to a box CLIP text; a circled tag 1 is between these two boxes. Arrows labeled 512 from each CLIP box, and an arrow labeled 1 from speed, go to a dashed box 1,025, tagged 2. An arrow leads to a blue box decoder, tagged 3, and then to an output box: steer, throttle, brake.
    :width: 95%
    :align: center
 
@@ -3422,7 +3422,7 @@ then a vehicle command. Its three tags:
 2. with the speed, one input of 512 + 512 + 1 = 1,025 numbers;
 3. the decoder is the only part you train.
 
-Where GP5's model sits
+Where GP5's model fits
 """"""""""""""""""""""
 
 GP5's model fits into the family of end-to-end drivers from this lecture. It

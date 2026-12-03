@@ -5,10 +5,25 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.57.1: L11 Slides, Three Slides Redrawn With Boxes and a Corrected Animation, Not Yet Published (2026-12-03)
+.. dropdown:: v2.57.2: L11 Slides, a Corrected Slide Number and a Label Moved, Not Yet Published (2026-12-03)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 interactive slides (not yet published):** on "Three networks,
+     one chain", the NVIDIA row names the slide the chain comes from; it
+     still read "slide 7" after two overview slides were added before that
+     slide. On "TransFuser", the label "waypoints" is above the two boxes
+     and no longer touches them.
+   - **L11 lecture page (not yet published):** eleven sentences reworded
+     to say where a thing is in plain words. The heading "Where GP5's model
+     sits" is now "Where GP5's model fits".
+
+.. dropdown:: v2.57.1: L11 Slides, Three Slides Redrawn With Boxes and a Corrected Animation, Not Yet Published (2026-12-03)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 

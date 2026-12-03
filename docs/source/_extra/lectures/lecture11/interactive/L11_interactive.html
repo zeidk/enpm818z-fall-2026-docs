@@ -1732,7 +1732,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
 <section class="plate frame s2" data-scene="p21" data-name="Slide 38 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>The Lap and the Expert</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 38 of 159. Go to a slide">Slide 38 / 159</span></div>
   <h2>The lane and the sharpest turn, to scale</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The lane and the sharpest turn are drawn to scale. A wheel leaves the lane when the AV&rsquo;s center is 1.0&nbsp;m from the lane center, and turn 1 needs 16.5&deg; of steering.</p>
-  <svg id="n14-svg" class="plot" viewBox="0 0 1100 330" width="940" height="282" role="img" aria-label="Left: a lane seen from above, 4.0 meters wide, with the AV, 2.0 meters wide, in it and 1.0 meter of room on each side; a light gray AV sits 1.0 meter from the lane center, where its wheel is on the lane line. Right: turn 1, the sharpest, a left turn of radius 9.8 meters, with the AV in the middle of it, its front wheels turned 16.5 degrees and a line for the radius."></svg>
+  <svg id="n14-svg" class="plot" viewBox="0 0 1100 330" width="940" height="282" role="img" aria-label="Left: a lane seen from above, 4.0 meters wide, with the AV, 2.0 meters wide, in it and 1.0 meter of room on each side; a light gray AV is 1.0 meter from the lane center, where its wheel is on the lane line. Right: turn 1, the sharpest, a left turn of radius 9.8 meters, with the AV in the middle of it, its front wheels turned 16.5 degrees and a line for the radius."></svg>
   <div class="row" style="margin:4px 0 0"><span class="lbl" style="min-width:200px">AV offset (m)</span><input type="range" id="n14-e" min="-1.6" max="1.6" step="0.05" value="0" style="width:420px"></div>
   <p style="margin:2px 0 4px" id="n14-out"></p>
   <ul class="pl" id="n14-list" style="margin:0;font-size:25px;line-height:1.3">
@@ -2792,7 +2792,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
 <section class="plate frame s4 extra" id="nets-chain" data-scene="inside-the-networks-8" data-name="Slide 120 · Inside the Networks" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Inside the Networks<span class="fsep" aria-hidden="true"></span>Fusion and the Stack in One Network</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 120 of 159. Go to a slide">Slide 120 / 159</span></div>
   <h2>Three networks, one chain</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">All three follow the chain of <span class="go" data-go="two-ways-e2e">slide 9</span>: sensors, one neural network, then a trajectory or a steering command. Click a row.</p>
-  <svg id="nc-svg" class="plot" viewBox="0 0 1140 360" style="width:100%;height:auto;display:block" role="img" aria-label="Slide 7's chain drawn three times, one row per network. Columns: Sensors, One neural network, Trajectory or steering. NVIDIA: one front camera, convolution layers then fully connected layers, a steering command. TransFuser: camera and LiDAR, two branches fused with attention, waypoints then two PID controllers. UniAD: several cameras, the stack's tasks as modules, future waypoints."></svg>
+  <svg id="nc-svg" class="plot" viewBox="0 0 1140 360" style="width:100%;height:auto;display:block" role="img" aria-label="The chain of NVIDIA's network drawn three times, one row per network. Columns: Sensors, One neural network, Trajectory or steering. NVIDIA: one front camera, convolution layers then fully connected layers, a steering command. TransFuser: camera and LiDAR, two branches fused with attention, waypoints then two PID controllers. UniAD: several cameras, the stack's tasks as modules, future waypoints."></svg>
   <div class="box" id="nc-out" style="margin:4px 0 0;font-size:25px;line-height:1.3;min-height:90px"></div>
 </div></div></section>
 
@@ -5022,7 +5022,7 @@ function tzViews(host, V, first){ return buttons(document.getElementById(host), 
   function reach(){ stop(); sel = -1; mode = "reach"; btns(); if (!V) return; if (vb) vb.set(null);
     V.pick(SENS); V.look([].concat.apply([], REACH.map(function(c){ return c.looks.map(function(l){ return {at:l.at, dir:l.dir, fov:l.fov, L:c.d * 1000}; }); })));
     V.tween("reach", 0, true);
-    text("<b>Each camera's reach, to scale</b> " + A + ": " + REACH.map(function(c){ return c.s + " " + c.d + "&nbsp;m"; }).join(", ") + ". The car sits where the fans meet."); }
+    text("<b>Each camera's reach, to scale</b> " + A + ": " + REACH.map(function(c){ return c.s + " " + c.d + "&nbsp;m"; }).join(", ") + ". The car is where the fans meet."); }
   function tour(k){ if (k >= TOUR.length){ name.style.opacity = 0; V.pick(SENS); V.tween("front34", 0, true); return; }
     var s = TOUR[k], ms = V.tween(tzSph([s[2], s[3], s[4], s[5]]), 0, true); name.style.opacity = 0; V.pick(s[0]);
     timer = setTimeout(function(){ name.textContent = (k + 1) + " / " + TOUR.length + ": " + s[1]; name.style.opacity = 1;
@@ -7298,7 +7298,7 @@ function rlWire(root){ [].forEach.call(root.querySelectorAll("[data-go]"), funct
     txt(svg, 20, y + 7, "steering, the sum", 22, C.ink, "start", {"font-weight":700}); txt(svg, 510, y + 7, "= " + sg(sum, 2) + "°", 22, C.ink, "start", {"font-weight":700});
     var xs = X0 + Math.max(-5.4, Math.min(5.4, sum)) * SC; el(svg, "rect", {x:Math.min(X0, xs), y:y - 14, width:Math.max(2, Math.abs(xs - X0)), height:28, rx:3, fill:C.follow});
     out.innerHTML = "<b>Step " + (k + 1) + " of 12</b> (t = " + r[0].toFixed(2) + "&nbsp;s): the policy steers " + sg(sum, 2) + "&deg;, left positive. " +
-      (k === 0 ? "The offset weight is positive: the farther left the AV sits, the more it steers left, a rule no expert uses. The search does not know that yet." :
+      (k === 0 ? "The offset weight is positive: the farther left the AV is, the more it steers left, a rule no expert uses. The search does not know that yet." :
        "The offset seen jumps from step to step: it is the detector&rsquo;s reading, with noise, and the steering follows it.");
   }
   document.getElementById("rl1-next").onclick = function(e){ e.stopPropagation(); k = Math.min(11, k + 1); draw(); };
@@ -7688,7 +7688,7 @@ var cH = window.cH = window.cH || (function(){
   xs.forEach(function(x, i){ R("v" + i, [[x + 50, 62], [x + 50, 86]]); R("w" + i, [[x + 50, 156], [x + 50, 132]]); });
   R("f0", [[740, 35], [770, 90]]); R("f1", [[740, 183], [770, 114]]);
   R("p0", [[920, 102], [1030, 102]]); R("o0", [[1099, 134], [1099, 160]]);
-  txt(svg, 975, 90, "waypoints", 20.5, C.ink, "middle");
+  txt(svg, 975, 60, "waypoints", 20.5, C.ink, "middle");   /* above the two boxes: between them the word touched both (2026-12-03) */
   var lg = txt(svg, 250, 242, "blue: learned, trained by imitation; gray dashed: not learned", 20.5, C.muted, "start");
   var cap = document.getElementById("tf-cap");
   var LIT = [["cam","lid","ct0","ct1","ct2","ct3","cb0","cb1","cb2","cb3","at0","at1","at2","at3","pred","a0","a1","ct0","ct1","ct2","cb0","cb1","cb2","v0","v1","v2","v3","w0","w1","w2","w3","f0","f1"],
@@ -7786,16 +7786,18 @@ var cH = window.cH = window.cH || (function(){
   /* a link to another slide, numbered at run time (the build renumbers links in the slides' HTML, not in scripts) */
   function L(t){ var f = document.querySelector('.frame[data-scene="' + goTarget(t) + '"]'), m = f && /Slide (\d+)/.exec(f.dataset.name);
     return '<span class="go" data-go="' + t + '">slide ' + (m ? m[1] : "?") + '</span>'; }
+  /* the NVIDIA slide's number, read from the built deck: a number typed here went stale when slides were added before it (2026-12-03) */
+  var NV = /slide (\d+|\?)/.exec(L("two-ways-e2e"))[0];
   var COLX = [[170, 230], [446, 380], [872, 262]], HEAD = ["Sensors", "One neural network", "Trajectory or steering"];
   HEAD.forEach(function(h, c){ txt(svg, COLX[c][0] + COLX[c][1] / 2, 22, h, 20, C.muted, "middle", {"font-weight":700}); });
   var ROWS = [
-    {name:["NVIDIA", "(slide 7)"], cells:[["One front", "camera"], ["Convolution layers, then", "fully connected layers"], ["A steering", "command"]],
+    {name:["NVIDIA", "(" + NV + ")"], cells:[["One front", "camera"], ["Convolution layers, then", "fully connected layers"], ["A steering", "command"]],
      html:'The network of ' + L("two-ways-e2e") + ': one camera in, a steering command out, which NVIDIA defines as &ldquo;the inverse turning radius&rdquo;. It has no &ldquo;explicit decomposition of the problem, such as lane marking detection, path planning, and control&rdquo; <span class="cite" data-key="bojarski2016end">[6]</span>.'},
     {name:["TransFuser"], cells:[["Camera and", "LiDAR"], ["Two branches, fused", "with attention"], ["Waypoints, then", "two PID controllers"]],
      html:'A second sensor: a LiDAR grid, fused with the camera image &ldquo;using attention&rdquo; <span class="cite" data-key="prakash2021multi">[10]</span>. It outputs waypoints, a short trajectory. Two PID controllers, not learned, turn them into steering, throttle and brake (' + L("p63") + ').'},
     {name:["UniAD"], cells:[["Several", "cameras"], ["The stack’s tasks as", "modules of the network"], ["Future", "waypoints"]],
      html:'Several cameras in. Inside, the stack&rsquo;s tasks (track, map, motion, occupancy, planner) are modules of one network: &ldquo;full-stack driving tasks in one network&rdquo; <span class="cite" data-key="hu2023planning">[13]</span>. It outputs the AV&rsquo;s future waypoints (' + L("p64") + ').'}];
-  var REST = 'Click a row. The chain is the same; what changes is what goes in, what sits inside the network, and what comes out. TransFuser and UniAD read more sensors, keep parts of the stack inside, and output a trajectory.';
+  var REST = 'Click a row. The chain is the same; what changes is what goes in, what is inside the network, and what comes out. TransFuser and UniAD read more sensors, keep parts of the stack inside, and output a trajectory.';
   var G = [];
   ROWS.forEach(function(r, k){ var y = 38 + k * 108, g = el(svg, "g", {role:"button", tabindex:0, "aria-label":r.name.join(" "), style:"cursor:pointer"});
     var bg = el(g, "rect", {x:2, y:y, width:1136, height:100, rx:12, fill:"none", stroke:"none", "stroke-width":3});

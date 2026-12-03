@@ -73,7 +73,7 @@ Lecture Materials
 -----------------
 
 - :doc:`l11_lecture`: the notes, following the slides shown in class.
-  Material cut from class sits in closed "More detail" boxes, right after the
+  Material cut from class is in closed "More detail" boxes, right after the
   part it explains. The hands-on commands are in the part "Hands-on code" of
   "Imitation Learning".
 - :doc:`l11_interactive`: the slides as a web page you can try.
