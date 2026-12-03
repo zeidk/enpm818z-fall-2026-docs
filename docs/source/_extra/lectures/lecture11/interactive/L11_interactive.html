@@ -2023,6 +2023,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
 .ce-key .tg{margin-left:10px}
 .p25b-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:stretch} .p25b-card{margin:0;padding:10px 16px 12px;line-height:1.25} .p25b-card .bt{font-size:28px}
 .p25b-card p{margin:0} .p25b-card .p25b-sub{color:var(--muted);margin-bottom:8px} .p25b-card .p25b-l{margin:6px 0 2px} .p25b-card .p25b-v{margin-top:10px} .p25b-card svg.plot{display:block;max-width:100%;border:0;background:none;border-radius:0}
+.grb .box{margin:0 0 12px;padding:10px 18px 12px;line-height:1.28} .grb .box .bt{font-size:28px} .grb .box p{margin:0 0 8px} .grb .box p:last-child{margin-bottom:0}
 .bwc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch} .bwc-grid .box{margin:0;padding:12px 20px 14px;font-size:27px;line-height:1.3} .bwc-grid .bt{font-size:30px} .bwc-grid ul{margin:6px 0 0;padding-left:26px}
 .ce-box{margin-top:8px}
 table.t tr.sel td{background:var(--hl) !important}
@@ -2188,23 +2189,25 @@ table.t tr[data-case]{cursor:pointer}
   <div class="box concl" style="margin:10px 0 0;font-size:25px">More pairs carry the same noise, so the weight stays small. A quieter detector is what raises it.</div>
 </div></div></section>
 
+<!-- Boxes since 2026-12-03 (user: "improve slide 63: Use boxes"): the opening paragraph was three lines that held the whole theorem.
+     It now gives the reason in two lines; the bound is in a box, and the numbers of the sliders in a second one. -->
 <section class="plate frame s2" data-scene="p45" data-name="Slide 73 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Why the Clone Fails<span class="fsep" aria-hidden="true"></span>Why the Weight Is Small</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 73 of 159. Go to a slide">Slide 73 / 159</span></div>   <!-- pages 46 and 47, the in-class check, are in the docs quiz (user, 2026-11-26: "Remove from the deck") -->
   <h2>The general result</h2><div class="fit"><div class="fitin">
-  <p class="goal" style="margin-bottom:4px">Mistakes can grow with the square of the time. Ross and Bagnell bound behavior cloning's cost <span class="cite" data-key="ross2010efficient">[2]</span>: if the policy makes mistakes at rate <i>&epsilon;</i> on the states the <b>expert</b> visits (the open-loop error rate), its cost over a drive of <i>T</i> steps can grow up to <i>T</i><sup>2</sup><i>&epsilon;</i>, not <i>T&epsilon;</i>.</p>
+  <p class="goal" style="margin-bottom:6px">Ross and Bagnell proved how far mistakes can compound <span class="cite" data-key="ross2010efficient">[2]</span>: one mistake can take the policy off the expert&rsquo;s states, where it may keep making mistakes for the rest of the drive.</p>
   <div class="two" style="grid-template-columns:640px 1fr;gap:20px;align-items:start">
     <div>
       <svg id="p26-svg" class="plot" viewBox="0 0 640 262" width="640" height="262" role="img" aria-label="Log-log plot of cost against the horizon T in steps. Tag 1, rust: T squared times epsilon, a line with slope 2. Tag 2, dark: T times epsilon, a line with slope 1. Both lines move with the sliders."></svg>
-      <p class="ce-key" style="margin:2px 0 0"><span class="tg">1</span>T² ε, the bound<span class="tg">2</span>T ε, no compounding</p><p class="small" style="font-size:22px;margin:0">Both axes are logarithmic: left gridlines are 100 times apart, bottom ones 10 times.</p>
+      <p class="ce-key" style="margin:2px 0 0"><span class="tg">1</span>T&sup2; &epsilon;, the bound<span class="tg">2</span>T &epsilon;, no compounding</p><p class="small" style="font-size:22px;margin:0">Both axes are logarithmic: left gridlines are 100 times apart, bottom ones 10 times.</p>
+      <div class="row" style="margin:8px 0 0"><span class="lbl" style="min-width:190px">horizon T (steps)</span><input type="range" id="p26-T" min="0" max="8" step="1" value="8" style="width:380px"></div>
+      <div class="row" style="margin:8px 0 0"><span class="lbl" style="min-width:190px">mistake rate &epsilon;</span><input type="range" id="p26-e" min="0" max="4" step="1" value="2" data-labels='["0.001","0.003","0.01","0.03","0.1"]' style="width:380px"></div>
     </div>
-    <div>
-      <ul class="pl" style="font-size:25px;line-height:1.25;margin:0 0 4px">
-        <li>One mistake can take the policy off the expert's states, and from there it may keep making mistakes for the rest of the drive.</li>
-      </ul>
-      <div class="ce-ro" id="p26-ro" style="font-size:25px"></div>
+    <div class="grb">
+      <div class="box"><span class="bt">The bound</span>
+        <p>If the policy makes mistakes at rate <i>&epsilon;</i> on the states the <b>expert</b> visits (the open-loop error rate), its cost over a drive of <i>T</i> steps can grow up to <i>T</i><sup>2</sup><i>&epsilon;</i>, not <i>T&epsilon;</i>.</p></div>
+      <div class="box keyb"><span class="bt">With the sliders&rsquo; values</span><div class="ce-ro" id="p26-ro" style="font-size:25px;margin:0"></div></div>
     </div>
   </div>
-  <div class="row" style="margin:6px 0 0"><span class="lbl" style="min-width:150px">horizon T (steps)</span><input type="range" id="p26-T" min="0" max="8" step="1" value="8" style="width:300px"><span class="lbl" style="min-width:90px;margin-left:16px">&epsilon;</span><input type="range" id="p26-e" min="0" max="4" step="1" value="2" data-labels='["0.001","0.003","0.01","0.03","0.1"]' style="width:260px"></div>
-  <p class="docs" style="margin-top:12px">More detail: <a href="https://enpm818z-fall-2026-docs.readthedocs.io/en/latest/lectures/lecture11/l11_lecture.html#l11-more-bc-bound" target="_blank" rel="noopener">the theorem, as the paper states it</a></p>
+  <p class="docs" style="margin-top:10px">More detail: <a href="https://enpm818z-fall-2026-docs.readthedocs.io/en/latest/lectures/lecture11/l11_lecture.html#l11-more-bc-bound" target="_blank" rel="noopener">the theorem, as the paper states it</a></p>
 </div></div></section>
 
 <!-- Rebuilt on 2026-12-03 (user: "improve slide 64: Use boxes"). It was an opening paragraph and two bullets that said the same two

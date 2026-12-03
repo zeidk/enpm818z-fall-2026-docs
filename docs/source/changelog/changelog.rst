@@ -20,6 +20,9 @@ All notable changes to the ENPM818Z Fall 2026 course documentation are recorded 
      arrows, the speed and the command each send one, and the command box
      reads "Route's command". A divider with a long title no longer prints
      over the header.
+   - **L11 interactive slides, later the same day:** "The general result"
+     gives the reason first, then the bound in a box and the numbers that
+     follow its two sliders in a second box.
 
 .. dropdown:: v2.57.0: L11 Gets Three Overviews That Say Where Each Part Fits, Not Yet Published (2026-12-03)
    :icon: tag
