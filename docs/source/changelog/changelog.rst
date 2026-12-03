@@ -5,10 +5,26 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.55.2: L11 Interactive Slides, Part Names Corrected, Not Yet Published (2026-12-02)
+.. dropdown:: v2.56.0: L11 Training the Clone Is Clearer, and the Slides Show What Is Live, Not Yet Published (2026-12-02)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 lecture (not yet published):** "Training the clone" says where the
+     8 in 1442.6 / 8 comes from (the AV drives at 8 m/s) and names the three
+     inputs of a pair: the detector reports the offset and the heading, and
+     the map gives the curvature ahead.
+   - **L11 interactive slides (not yet published):** a small Live badge in
+     the header marks every slide with something to click or move. The three
+     lanes on "Training the clone" are larger. The section number on a
+     section's opening slide runs through a few digits before it settles.
+     "What the clone sees" no longer has a "Draw again" button.
+
+.. dropdown:: v2.55.2: L11 Interactive Slides, Part Names Corrected, Not Yet Published (2026-12-02)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 

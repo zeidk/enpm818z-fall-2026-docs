@@ -452,6 +452,7 @@ table.t.nowrap td, table.t.nowrap th{white-space:nowrap}
 .try{display:inline-block;font-size:20px;font-weight:600;color:var(--on-accent);background:var(--live);border-radius:6px;padding:2px 10px;margin-left:12px;vertical-align:6px;letter-spacing:.02em}
 .opener{display:flex;flex-direction:column;justify-content:center;min-height:590px}
 .opener .num{font-size:28px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.num .secno{display:inline-block;font-variant-numeric:tabular-nums}   /* the section number that runs through random digits: digits of one width, so nothing shifts */
 .opener h1{margin:4px 0 18px;font-size:76px;line-height:1.05;color:var(--slate);letter-spacing:-.02em}
 .opener.sub h1{font-size:62px}
 .opener.subsub h1{font-size:56px}
@@ -864,6 +865,13 @@ code.wrap{white-space:normal}
 .box.concl:not(:has(> .bt)):has(> :is(ul,ol):first-child){position:relative;padding-left:calc(28px + 1em)}
 .box.concl:not(:has(> .bt)):has(> :is(ul,ol):first-child)::before{position:absolute;left:14px;top:calc(8px + .28em);float:none;margin:0}
 /* the slide number top right is a button: a click opens the jump box */
+/* the Live badge in a slide's header (see the script): a pill in the text color with a dot that fades and comes back */
+.frame .fhead .livetag{display:inline-flex;align-items:center;align-self:center;gap:6px;margin-left:auto;margin-right:10px;padding:1px 9px 1px 8px;border-radius:999px;
+  background:var(--ink);color:var(--plate);font-size:13px;line-height:1.2;font-weight:600;letter-spacing:.1em;text-transform:uppercase}   /* small on purpose (user, 2026-12-02: "make the live badge smaller"): under the 20 px floor, which check_frames.py skips for it */
+.frame .fhead .livetag i{display:block;width:6px;height:6px;border-radius:50%;background:var(--livedot);box-shadow:0 0 6px var(--livedot);animation:livepulse 1.6s ease-in-out infinite}
+:root{--livedot:#43BACB} :root[data-theme="dark"]{--livedot:#16798A}   /* the deck's live color, the bright one on the dark pill and the dark one on the light pill */
+@keyframes livepulse{50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){ .frame .fhead .livetag i{animation:none} }
 .frame .fhead .slno{cursor:pointer;border-radius:6px;padding:0 6px} .frame .fhead .slno:hover{background:var(--hover);color:var(--ink)}
 .frame .fhead .slno:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .frame .fhead .slno.open{cursor:default;background:none;color:var(--ink)}
@@ -1753,7 +1761,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <h2>What the clone sees</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin-bottom:2px">The clone sees the lane through a noisy lane detector. The expert reads the true state (<span class="term" data-term="privileged"><b>privileged information</b></span>, known only to the simulator).</p>
   <svg id="nd-svg" class="plot" viewBox="0 0 1100 215" width="1100" height="215" role="img" aria-label="Offset from the lane center in meters against time in seconds, for 20 seconds of the expert's recorded lap. A dark line is the true offset, staying within about 0.5 meters. A rust line is what the detector reports, the true offset plus noise; it spreads wider as the slider's noise grows."></svg>
-  <div class="row" style="margin:2px 0 0"><span class="lbl" style="min-width:210px">offset noise &sigma; (m)</span><input type="range" id="nd-sigma" min="0" max="0.6" step="0.01" value="0.35" style="width:380px"><button id="nd-again">Draw again</button><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0 0"><span class="lbl" style="min-width:210px">offset noise &sigma; (m)</span><input type="range" id="nd-sigma" min="0" max="0.6" step="0.01" value="0.35" style="width:380px"><span class="try">try it</span></div>
   <p class="small" style="margin:0 0 2px"><i class="sw2" style="background:var(--c-expert)"></i>true offset (expert) <i class="sw2" style="background:var(--c-clone);margin-left:18px"></i>reported offset (clone). The recorded noise is scaled by &sigma;; 0.35 is chosen.</p>
   <table class="t tight nowrap" style="table-layout:fixed">
     <tr><th style="width:24%">Input</th><th style="width:30%">The expert reads</th><th>The clone reads</th></tr>
@@ -1779,15 +1787,14 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <h2>Training the clone</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The clone is trained by least squares on one recorded lap: four weights fitted to all the pairs.</p>
   <ol class="loop" id="tr-list" style="margin:0;padding-left:34px;font-size:25px">
-    <li><b>Record:</b> the expert drives one lap: <span id="tr-a"></span>, so <b><span id="tr-n"></span> pairs</b>.</li>
-    <li><b>Each pair:</b> the three numbers the detector reported, and the steering the expert gave.</li>
-    <li><b>Fit:</b> the policy is steering = \(w_1\)&middot;offset + \(w_2\)&middot;heading + \(w_3\)&middot;curvature + \(w_4\). Choose the four weights so its steering is closest to the expert's over all pairs (least squares).</li>
+    <li><b>Record:</b> <span id="tr-a"></span>, so <b><span id="tr-n"></span> pairs</b>.</li>
+    <li><b>Each pair:</b> three inputs (the offset and the heading the detector reported, and the curvature ahead from the map) and one label, the steering the expert gave.</li>
   </ol>
   <table class="t tight nowrap" id="n19-tbl" style="margin-top:4px;font-size:25px">
     <tr><th>Pair</th><th>offset seen (m)</th><th>heading seen (&deg;)</th><th>curvature (1/m)</th><th>steering (&deg;)</th></tr>
   </table>
-  <svg id="n19-svg" class="plot" viewBox="0 0 1100 142" width="800" height="103" role="img" aria-label="Three short lanes side by side, one for each row of the table, drawn straight. Each shows the AV where its row was recorded: tag 1, a straight stretch, the AV a little right of the lane center; tag 2, entering turn 1, the AV near the center; tag 3, in the middle of turn 1, the AV left of the center with its front wheels turned about 15 degrees left. Click a row or an AV to light both."></svg>
-  <p class="small" style="margin:4px 0 0;font-size:22px;line-height:1.3">Supervised learning with a squared loss, like a detector&#39;s box regression, but the solution has a closed form: no gradient descent. <a href="https://enpm818z-fall-2026-docs.readthedocs.io/en/latest/lectures/lecture11/l11_lecture.html#l11-more-least-squares" target="_blank" rel="noopener">More detail: the least-squares solution</a></p>
+  <svg id="n19-svg" class="plot" viewBox="0 0 1100 181" width="1090" height="179" style="display:block;margin:0 auto" role="img" aria-label="Three short lanes side by side, one for each row of the table, drawn straight. Each shows the AV where its row was recorded: tag 1, a straight stretch, the AV a little right of the lane center; tag 2, entering turn 1, the AV near the center; tag 3, in the middle of turn 1, the AV left of the center with its front wheels turned about 15 degrees left. Click a row or an AV to light both."></svg>
+  <p class="small" style="margin:4px 0 0;font-size:22px;line-height:1.3">Least squares has a closed form: no gradient descent. <a href="https://enpm818z-fall-2026-docs.readthedocs.io/en/latest/lectures/lecture11/l11_lecture.html#l11-more-least-squares" target="_blank" rel="noopener">More detail: the least-squares solution</a></p>
 </div></div></section>
 
 <section class="plate frame s2" data-scene="p27" data-name="Slide 44 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Training the Clone</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 44 of 156. Go to a slide">Slide 44 / 156</span></div>
@@ -3983,6 +3990,7 @@ var entered = null;
 function onEnter(scene){
   if (scene === entered){ goDir = 0; return; }   /* a refit (resize, full screen) is not a new slide */
   entered = scene;
+  sectionNumber(scene);
   inkClear();
   stepSetup(scene);
   goDir = 0;
@@ -4435,6 +4443,29 @@ function resetScene(scene){ var fr = byScene[scene]; if (!fr || !fr.classList.co
   fitFrame(fr); }
 window.deckIsResetting = function(){ return resetting || probing; };
 function onShow(e, fn){ if (typeof e === "string") e = document.getElementById(e); if (e) SHOWN.push({el:e, fn:fn, seen:false}); }
+/* ---------- section dividers: the section's number runs through random digits, then settles on the real one (user, 2026-12-02: "the
+   numbers show multiple random numbers until it gets to the section number. Can you do the same thing on the section divider
+   slide?", after the lesson number of academy.wogl.io, measured there in a browser: nine random values 45 ms apart, then the
+   number). Here: twelve random digits 45 ms apart, about half a second, so most of them show after the slide's 250 ms fade-in.
+   It plays each time a section divider comes on screen, at the user's request, so these frames carry data-autoplay
+   (check_autoplay.js allows them). With reduce motion the number shows at once. Only "Section N" labels: the part dividers'
+   "Section N · Part M" stay still. ---------- */
+var SECNO = {};
+document.querySelectorAll(".plate.frame .num").forEach(function(n){
+  var m = /^(Section\s+)(\d+)$/.exec(n.textContent.trim()), fr = n.closest(".plate.frame"); if (!m || !fr) return;
+  n.textContent = m[1]; var d = document.createElement("span"); d.className = "secno"; d.textContent = m[2]; n.appendChild(d);
+  fr.setAttribute("data-autoplay", "");
+  var st = SECNO[fr.dataset.scene] = {d:d, real:m[2], t:null};
+  onReset(n, function(){ clearInterval(st.t); st.t = null; d.textContent = st.real; });
+});
+function sectionNumber(scene){ var st = typeof SECNO !== "undefined" && SECNO && SECNO[scene]; if (!st) return;
+  clearInterval(st.t); st.t = null; if (reduce){ st.d.textContent = st.real; return; }
+  var k = 0, last = st.real;
+  function digit(final){ var r; do { r = String(Math.floor(Math.random() * 10)); } while (r === last || (final && r === st.real)); last = r; st.d.textContent = r; }
+  digit(false);
+  st.t = setInterval(function(){ k++;
+    if (k >= 12){ clearInterval(st.t); st.t = null; st.d.textContent = st.real; return; }
+    digit(k === 11); }, 45); }
 function runShown(scene){ var fr = byScene[scene]; if (!fr) return;
   SHOWN.forEach(function(s){ if (fr.contains(s.el)){ var first = !s.seen; s.seen = true; try { s.fn(first); } catch (err) { if (window.console) console.error(err); } } }); }
 /* ---------- code boxes: color, number and mark the lines of every <pre class="code"> ---------- */
@@ -5675,7 +5706,6 @@ TERMS.differentiable = {title:"Differentiable", html:"Every part can be trained 
   function run(){ clearInterval(tm); if (reduce){ frac = 1; draw(); return; }   /* reduce motion: the end state at once (check_motion.js) */
     frac = 0; var t0 = performance.now(); tm = setInterval(function(){ frac = Math.min(1, (performance.now() - t0) / 1400); draw(); if (frac >= 1) clearInterval(tm); }, 33); }
   sI.addEventListener("input", function(){ clearInterval(tm); frac = 1; draw(); });
-  document.getElementById("nd-again").onclick = function(e){ e.stopPropagation(); run(); };
   draw();
   onReset(svg, function(){ clearInterval(tm); frac = 1; draw(); });
 })();
@@ -6133,7 +6163,7 @@ TERMS.differentiable = {title:"Differentiable", html:"Every part can be trained 
 /* p19: three recorded pairs of run 6, in the table and on a lane strip; a row and its AV light together */
 (function(){
   var svg = document.getElementById("n19-svg"), tbl = document.getElementById("n19-tbl"), rows = DATA.pairs.rows, trs = [], sel = -1;
-  var NAMES = ["a straight stretch", "entering turn 1", "in the middle of turn 1"], PPM = 16, LAT = 2;
+  var NAMES = ["a straight stretch", "entering turn 1", "in the middle of turn 1"], PPM = 22, LAT = 2;   /* 22 px per m and 15 m of lane each (16 and 20 m until 2026-12-02: the AVs were too small) */
   rows.forEach(function(r, i){ var tr = document.createElement("tr"); tr.style.cursor = "pointer"; tr.tabIndex = 0;
     tr.innerHTML = "<td>" + BCK.tg(i + 1) + NAMES[i] + ", " + Math.round(r.s_m) + "&nbsp;m</td><td>" + f(r.offset_seen, 2) + "</td><td>" + f(r.heading_seen_deg, 2) + "</td><td>" + Math.abs(r.curvature).toFixed(4) + "</td><td>" + f(r.steer_deg, 2) + "</td>";
     tr.addEventListener("click", function(e){ e.stopPropagation(); pick(i); });
@@ -6142,24 +6172,25 @@ TERMS.differentiable = {title:"Differentiable", html:"Every part can be trained 
   function draw(){
     svg.innerHTML = "";
     rows.forEach(function(r, i){
-      var R = BCK.strip(svg, {x:72 + i * 340, y:46, ppm:PPM, lat:LAT, len:20, yr:[-1.3, 1.3], limits:true, labels:i === 0});
+      var R = BCK.strip(svg, {x:62 + i * 352, y:62, ppm:PPM, lat:LAT, len:15, yr:[-1.3, 1.3], limits:true, labels:i === 0});
       var sb = 5.5, e = r.offset_seen, psi = r.heading_seen_deg;
       BCK.av(svg, R, sb, e, psi, C.ink); BCK.wheels(svg, R, sb, e, psi, r.steer_deg, C.ink);
-      var bx = R.X(sb - 1.4), by = R.Y(e) - 1.9 * PPM, bw = 6.6 * PPM, bh = 3.8 * PPM;
+      var bx = R.X(sb - 1.4), by = Math.max(4, R.Y(e) - 1.9 * PPM), bw = 6.6 * PPM, bh = Math.min(R.Y(-1.3) - 1, R.Y(e) + 1.9 * PPM) - by;   /* the frame around the picked AV stays inside the figure */
       if (sel === i) el(svg, "rect", {x:bx, y:by, width:bw, height:bh, rx:10, fill:"none", stroke:C.live, "stroke-width":5});
       var hit = el(svg, "rect", {x:bx, y:by, width:bw, height:bh, fill:"#000", opacity:0, style:"cursor:pointer", role:"button", tabindex:0, "aria-label":"Pair " + (i + 1) + ": " + NAMES[i]});
       hit.addEventListener("click", function(ev){ ev.stopPropagation(); pick(i); });
       hit.addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); ev.stopPropagation(); pick(i); } });
-      BCK.tag(svg, R.X(1.6), 109, i + 1, "Pair " + (i + 1), sel === i, pick0);
-      txt(svg, R.X(3.2), 116, NAMES[i], 20.5, C.ink, "start");
+      BCK.tag(svg, R.X(0.9), 137, i + 1, "Pair " + (i + 1), sel === i, pick0);
+      txt(svg, R.X(2.3), 144, NAMES[i], 20.5, C.ink, "start");
     });
-    BCK.note(svg, 1070, 139, "offsets stretched ×2, the lane drawn straight; angles and vehicles to scale");
+    BCK.note(svg, 1092, 176, "offsets stretched ×2, the lane drawn straight; angles and vehicles to scale");
     trs.forEach(function(tr, i){ tr.classList.toggle("stepnow", sel === i); });
   }
   function pick0(n){ pick(n - 1); }
   function pick(i){ sel = sel === i ? -1 : i; draw(); }
   var items = [].slice.call(document.querySelectorAll("#tr-list li")), t1 = LAP.L / 8, t2 = Number(t1.toFixed(2)) * 20;
-  document.getElementById("tr-a").innerHTML = LAP.L.toFixed(1) + " / 8 = " + t1.toFixed(2) + "&nbsp;s; at 20 steps per second, " + t1.toFixed(2) + " &times; 20 = " + t2.toFixed(1);
+  /* the 8 is the AV's speed (user, 2026-12-02: "Where does 8 come from?"): the lap's length over the speed gives the lap's time */
+  document.getElementById("tr-a").innerHTML = "one lap of " + LAP.L.toFixed(1) + "&nbsp;m at the AV&rsquo;s 8&nbsp;m/s (chosen for this example) takes " + LAP.L.toFixed(1) + " / 8 = " + t1.toFixed(2) + "&nbsp;s; at 20 steps per second, " + t1.toFixed(2) + " &times; 20 = " + t2.toFixed(1);
   document.getElementById("tr-n").textContent = DATA.pairs.n;
   items.forEach(function(li, i){ li.addEventListener("click", function(e){ e.stopPropagation(); items.forEach(function(x, j){ x.classList.toggle("lit", i === j); }); }); });
   mathIn(document.getElementById("tr-list"));
@@ -8381,6 +8412,20 @@ var heldOnce = false;
 function settle(){ fitFrames(); if (!heldOnce){ heldOnce = true; holdAll(); } }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
 window.addEventListener("load", function(){ if (!(document.fonts && document.fonts.status === "loaded")) fitFrames(); else settle(); });
+
+/* ---------- the Live badge: a pill with a pulsing dot in the header of every slide that has something to click or move, left of its slide
+   number (user, 2026-12-02: "on the website i provided earlier, it has a \"live\" notification. i want the same thing on slides you can
+   click. maybe top right, in the header"; the site is academy.wogl.io, whose badge is a dark pill, a 6 px dot that fades to 0.35 and
+   back every 1.6 s, and the word LIVE). A slide counts when it has a "try it" mark, a button, a slider, a clickable tag, word or
+   table row, or a 3D view. Dividers, the contents, the credits and the references never get it. The dot only changes its opacity; with
+   reduce motion it stays still. This runs after the frames' scripts, which build many of the controls. ---------- */
+document.querySelectorAll("section.plate.frame").forEach(function(fr){
+  if (fr.querySelector(":scope > .opener") || fr.dataset.scene === "p2" || /References$|Image credits$/.test(fr.dataset.name || "")) return;
+  var head = fr.querySelector(":scope > .fhead"), no = head && head.querySelector(".slno"); if (!no) return;
+  if (!fr.querySelector('.try, button, input[type="range"], [role="button"]:not(.slno), tr[tabindex], li[tabindex], .tzw, .tz3d')) return;
+  var b = document.createElement("span"); b.className = "livetag"; b.title = "This slide has something to click or move";
+  b.innerHTML = "<i aria-hidden=\"true\"></i>Live"; head.insertBefore(b, no);
+});
 
 /* Open on a scene named in the address: L11_interactive.html#p40 (PDF page 40), #sec-3. */
 var start = (location.hash || "").slice(1);

@@ -1055,10 +1055,12 @@ Training the clone
 The clone is trained by least squares on one recorded lap: four weights
 fitted to all the pairs.
 
-1. **Record:** the expert drives one lap: 1442.6 / 8 = 180.33 s. At 20 steps
+1. **Record:** the expert drives one lap of 1442.6 m at the AV's 8 m/s
+   (chosen for this example), which takes 1442.6 / 8 = 180.33 s. At 20 steps
    per second, 180.33 × 20 = 3606.6, so the recording holds 3607 pairs.
-2. **Each pair:** the three numbers the detector reported, and the steering
-   the expert gave.
+2. **Each pair:** three inputs (the offset and the heading the detector
+   reported, and the curvature ahead from the map) and one label, the
+   steering the expert gave.
 3. **Fit:** the policy is steering = :math:`w_1` · offset + :math:`w_2` ·
    heading + :math:`w_3` · curvature + :math:`w_4`. Choose the four weights
    so its steering is closest to the expert's over all pairs (least squares).
