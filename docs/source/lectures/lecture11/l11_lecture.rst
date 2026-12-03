@@ -543,9 +543,10 @@ Terms used in this lecture
        (which sets the curve ahead), its offset from the lane center, its
        heading error.
    * - Open loop
-     - Scoring on recorded inputs: the policy's output never moves the car.
+     - Scoring on a recording, with no vehicle: the policy's output is only
+       compared with the expert's.
    * - Closed loop
-     - Scoring by driving: the policy's output moves the car, and the new
+     - Scoring by driving: the policy's output moves the AV, and the new
        state is its next input.
    * - Waypoints
      - A few future positions of the car, which a controller then follows.
@@ -1279,9 +1280,50 @@ alone, and a wheel leaves the lane.
 Scored on Recorded Data
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-The clone is trained. First it is scored the way a detector is: on recorded
-data, where its outputs never move the AV. Scored this way, open loop, the
-clone looks good.
+The clone is trained. First it is scored the way a detector is: on a
+recording, with no vehicle in the test. Scored this way, open loop, the clone
+looks good.
+
+How an open-loop test runs
+""""""""""""""""""""""""""
+
+An open-loop test has no vehicle in it. The AV did move, but before the test:
+the expert drove a lap and we recorded it. The test gives the clone that
+recording, row by row, and compares the clone's steering with the expert's.
+
+.. figure:: /_static/images/L11/l11_open_loop_flow.png
+   :class: white-figure
+   :alt: A flowchart of an open-loop test, with four numbered tags. Tag 1, at the left, is a box named The recording, made before the test: a table with the columns along the lap and expert steered, and four rows: 109.2 m and 2.75 degrees (the lit row), 116.0 m and 10.06 degrees, 123.1 m and 14.14 degrees, 130.2 m and 8.96 degrees, with the note four of its rows, on turn 1. An arrow named input goes from the recording to tag 2, the box clone's policy, and an arrow named output goes on to the box clone's steering, 2.29 degrees. Tag 3 marks a dashed gray line from the clone's steering back to the recording, crossed out with a red X and labeled no arrow back: the steering moves no vehicle. Tag 4 is a box at the bottom right that an arrow named expert's steering, from the recording, and an arrow from the clone's steering both enter; it reads compare: 0.46 degrees apart, clone 2.29 degrees against expert 2.75 degrees.
+   :width: 95%
+   :align: center
+
+   An open-loop test: the clone reads a recording, and its steering is only
+   compared.
+
+.. admonition:: Reading the figure
+   :class: tip
+
+   1. **The recording.** The expert drove this lap before the test. Each row
+      holds one moment of the drive: the clone's input there (the offset and
+      heading the detector read, and the curvature ahead) and the angle the
+      expert steered. The figure shows four of its rows, on turn 1. No
+      vehicle drives during the test.
+   2. **The clone's policy.** The test gives the clone the input of one row,
+      here the row at 109.2 m. The clone answers with a steering angle:
+      2.29°.
+   3. **No arrow back.** In a drive, that steering would turn the wheels and
+      the AV would move. Here it goes to no vehicle, so it moves nothing.
+      The next input is the next row, and the expert's drive already fixed
+      that row. The loop from the steering back to the input is open, which
+      is where the name comes from.
+   4. **The comparison.** The test compares the clone's answer with the
+      expert's steering in the same row: 2.29° against 2.75°, so 0.46°
+      apart. The open-loop error is the average of that difference over
+      every row of the lap: 0.37°.
+
+On the slide, the Next row button moves the test to the next row. It is the
+same row whatever the clone answered, so a mistake on one row never changes
+the next input. A closed-loop test changes exactly this.
 
 Scored on recorded data
 """""""""""""""""""""""
@@ -1289,8 +1331,9 @@ Scored on recorded data
 .. admonition:: Definition: Open-loop error
    :class: note
 
-   The policy's error on recorded inputs: it reads each recorded input and its
-   output is compared with the expert's. Its outputs never move the AV.
+   The policy's error on a recording: it reads each recorded input, and its
+   output is compared with the expert's. No vehicle drives in the test, so
+   its outputs move nothing.
 
 On a second recorded expert lap, not used for training:
 
@@ -1317,8 +1360,50 @@ for training, in four recorded states on turn 1:
 The Clone Drives
 ^^^^^^^^^^^^^^^^
 
-In open loop, the clone steered almost as the expert does. Now the clone
-drives alone, closed loop, on the 20 test laps.
+In open loop, the clone steered almost as the expert does. But in that test
+the clone never drove: every input came from the expert's lap, so the clone
+always started from a place the expert had reached. Now the clone drives
+alone, closed loop, on the 20 test laps.
+
+How a closed-loop test runs
+"""""""""""""""""""""""""""
+
+In a closed-loop test the clone drives the AV in the simulator. Its steering
+moves the AV, and where the AV ends up is its next input.
+
+.. figure:: /_static/images/L11/l11_closed_loop_flow.png
+   :class: white-figure
+   :alt: A flowchart of a closed-loop test, with four numbered tags, in the same layout as the open-loop flowchart. Tag 1, at the left, is a box named AV in the simulator: a rust AV seen from above in its lane, between dashed lines at plus 1 m and minus 1 m from the lane center, 0.94 m off center, with the note clone drive 1, at 1,322 m. An arrow named input goes from the AV to tag 2, the box clone's policy, and an arrow named output goes on to the box clone's steering, minus 0.94 degrees. Tag 3 marks a solid arrow from the clone's steering back to the AV, labeled moves the AV, and under it 0.4 s later: 0.97 m off center. Tag 4 is a box at the bottom right, reached by an arrow named what happens from the AV; it reads score what happens to the AV: the lap finished, or a wheel left the lane.
+   :width: 95%
+   :align: center
+
+   A closed-loop test: the clone's steering moves the AV, and the AV's new
+   position is the next input.
+
+.. admonition:: Reading the figure
+   :class: tip
+
+   1. **The AV in the simulator.** The AV is on the road, 0.94 m off the
+      lane center. Nothing was recorded before the test: the detector reads
+      where the AV is now.
+   2. **The clone's policy.** The clone gets that reading as its input and
+      answers with a steering angle: −0.94°. The policy is the same as in
+      the open-loop test. Only the test around it changed.
+   3. **The steering moves the AV.** 0.4 s later the AV is 0.97 m off
+      center, and the detector reads that position. The clone's next input
+      is the result of its own steering. If it steered a little wrong, it
+      now starts from a slightly wrong place. The loop is closed.
+   4. **The score.** The test scores what happens to the AV: it finishes
+      the lap, or a wheel leaves the lane. Our clone finishes 5 of 20 test
+      laps.
+
+On the slide, each click on "0.4 s later" goes around the loop once more: the
+offset goes from 0.94 m to 0.97 m, then to 0.99 m. No recording puts the AV
+back on the expert's path. Three things differ from the open-loop test: the
+input comes from the AV and not from a recording, the arrow back exists, and
+the last box scores what happens and no longer compares two angles. The
+clone's failures in the next part all need that arrow: a steering error can
+only grow when it changes the next input.
 
 Closed-loop evaluation
 """"""""""""""""""""""
@@ -1352,22 +1437,15 @@ Closed-loop evaluation
      - 0.37°
      - 5 laps of 20
 
-Where the next input comes from
-"""""""""""""""""""""""""""""""
-
-Open loop and closed loop differ in one thing: where the policy's next input
-comes from. In open loop the recorded input arrives whatever the policy said.
-The policy's output is only compared with the expert's output, and it never
-moves the AV. In closed loop the policy's output moves the AV, and the new
-state is the next input.
-
 Open loop and closed loop on turn 1
 """""""""""""""""""""""""""""""""""
 
-An open-loop test never moves the AV; a closed-loop test does.
+The same turn in both tests: the expert's recorded states, then the clone's
+own drive.
 
-1. **Open loop:** each AV is a recorded state, and the clone's steering never
-   moves it. The next state is the recorded one.
+1. **Open loop:** each AV is a state the expert recorded. The clone's
+   steering is only compared there, so the next state is the next recorded
+   one.
 2. **Closed loop:** the clone's steering moves the AV, and where it ends up is
    the next input.
 
@@ -1423,6 +1501,12 @@ count, and the part "DAgger" shows ten of them: they finish 2 to 9 laps of
 20. A clone that was within 0.37° of the expert on recorded data finishes 5
 laps of 20. That gap is what the next part explains.
 
+The slide's buttons show the same chart for the expert (20 of 20) and for
+"DAgger, iteration 6" (19 of 20). DAgger is a fix that comes later in this
+section: the clone drives, the expert labels the states it reached, and the
+clone is trained again on all the data. Iteration 6 is the clone after five
+such rounds.
+
 
 Why the Clone Fails
 ~~~~~~~~~~~~~~~~~~~
@@ -1463,6 +1547,14 @@ same state. Near the center the clone is off by 0.44°. At 0.75 m to 1.00 m,
 it is off by 2.41°, 5.5 times more (2.41 / 0.44 = 5.48). The slide adds a
 fifth bar, 3.16° for 1.00 m to 1.60 m (1,704 steps), as extra: beyond 1.0 m a
 wheel is out of the lane.
+
+The slide's buttons "DAgger 2" to "DAgger 6" draw the same chart for the
+clone after one to five rounds of DAgger, the fix that comes later in this
+section (the clone drives, the expert labels the states it reached, and the
+clone is trained again). After one round the error far from the center is
+lower, 1.75° at 0.75 m to 1.00 m against 2.41°, and the policy goes there
+less often: 1,510 steps in that range against 5,884. The second round still
+helps (1.55°, 484 steps). After that the bars and the counts barely change.
 
 How a small error compounds, drawn
 """"""""""""""""""""""""""""""""""
@@ -1526,9 +1618,16 @@ Where the expert never drove
 
 The clone's test laps reach wide offsets, but the expert's recording stays
 near the center. The slide's limit slider shows which offsets lie beyond a
-limit. The expert's recording has a spread of 0.154 m and never passes 0.61 m.
-Beyond ±0.6 m: the recording has 0.2% of its steps, the clone's test laps
-21.5%. At 0.61 m the clone is at 20%: states with no example at all.
+limit. The expert's recording never passes 0.61 m from the lane center (its
+spread is 0.154 m). Beyond ±0.6 m: 0.2% of the recording's steps, and 21.5%
+of the clone's test laps. Past 0.61 m the recording has no example at all,
+and the clone spends 20% of its steps there: one step in five, the clone is
+in a state it has no example for. It still has to output a steering angle
+there, and nothing in its training data says what the expert would do.
+
+The slide's DAgger buttons draw tag 2 for the clone after one to five rounds
+of DAgger. After one round it is narrower: 6.1% of its steps are beyond
+±0.6 m, against 21.5%.
 
 Where the expert's recording ends
 """""""""""""""""""""""""""""""""

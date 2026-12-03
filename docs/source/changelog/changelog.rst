@@ -5,10 +5,32 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.57.3: L11 Section Openers Reworded, Not Yet Published (2026-12-03)
+.. dropdown:: v2.58.0: L11 Flowcharts for Open Loop and Closed Loop, Not Yet Published (2026-12-03)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 interactive slides and lecture page (not yet published):** two new
+     slides, "How an open-loop test runs" and "How a closed-loop test runs",
+     draw each test as a flowchart: the recording or the AV as the source,
+     the clone's policy and its steering, and the arrow back from the
+     steering that exists only in closed loop. They replace "Where the next
+     input comes from". The lecture page has both flowcharts as figures, each
+     with a "Reading the figure" box.
+   - Sentences that said an open-loop test "never moves the AV" now say that
+     no vehicle drives in the test: the clone reads a recording of the
+     expert's lap, and its steering is only compared with the expert's.
+   - The slides "The clone on the 20 test laps", "The clone's error grows
+     with the offset" and "Where the expert never drove" say in one sentence
+     what DAgger is when a DAgger button is picked, and the lecture page says
+     what those buttons show. The coverage paragraph now says what the 20% is
+     a share of.
+
+.. dropdown:: v2.57.3: L11 Section Openers Reworded, Not Yet Published (2026-12-03)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 
