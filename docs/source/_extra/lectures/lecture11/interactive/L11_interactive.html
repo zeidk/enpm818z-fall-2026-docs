@@ -1535,7 +1535,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
 
 <section class="plate frame s2" data-scene="p16" data-name="Slide 25 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>The Expert and Its Recording</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 25 of 156. Go to a slide">Slide 25 / 156</span></div>
   <h2>Who the expert is</h2><div class="fit"><div class="fitin">
-  <p class="goal" style="margin:0 0 6px">In our example the expert is a program. On real roads, as in NVIDIA&rsquo;s 2016 work, it is a human driver. The table compares the two.</p>
+  <p class="goal" style="margin:0 0 6px">In our example the expert is a program. On real roads, as in NVIDIA&rsquo;s 2016 work, it is a human driver. The table compares the two.<span class="try">try it</span></p>
   <table class="t tight" id="who-tbl" style="font-size:25px;line-height:1.2">
     <tr><th style="width:17%"></th><th style="width:36%">Our example</th><th>NVIDIA, 2016 <span class="cite" data-key="bojarski2016end">[6]</span></th></tr>
     <tr data-k="0"><td>Who drives</td><td>a program we wrote, not CARLA&rsquo;s autopilot</td><td>human drivers, told to &ldquo;drive as they usually do&rdquo;</td></tr>
@@ -1543,11 +1543,10 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
     <tr data-k="2"><td>Which car</td><td>the same simulated AV</td><td>&ldquo;a 2016 Lincoln MKZ&rdquo; or &ldquo;a 2013 Ford Focus with cameras placed in similar positions&rdquo;</td></tr>
     <tr data-k="3"><td>How its action is kept</td><td>stored at every step</td><td>steering from the CAN bus, &ldquo;captured simultaneously&rdquo; with time-stamped video</td></tr>
   </table>
-  <div class="two" style="grid-template-columns:1fr 380px;gap:20px;align-items:center;margin-top:8px">
-    <div class="box" style="margin:0;font-size:25px;line-height:1.3">NVIDIA recorded on two different cars, and one network learned from both. <span class="go" data-go="two-cars">slide 26</span> shows what makes that work.</div>
-    <div><svg id="who-svg" class="plot" viewBox="0 0 494 184" width="380" height="142" role="img" aria-label="Two small scenes of a lane seen from above, one under the heading Our example and one under NVIDIA. Click a row of the table to change them. Row 1, who drives: a simulated AV with a program symbol above it; a car with a person at the driver's seat. Row 2, what it reads: the AV with a bar for the true offset and an arrow for its heading; a car with a camera behind its windshield and a cone of view ahead. Row 3, which car: the same AV; two cars, each with a camera behind the windshield. Row 4, how its action is kept: the AV with a dot for each step it was stored; a car with arrows to a box named CAN bus and a box named video."></svg>
-      <span class="try">try it</span></div>
-  </div>
+  <!-- the two scenes span the slide under the table, each with its caption to its right (user, 2026-12-02: "Find a way to make the bottom
+       right figures bigger"); until then they sat in a 380 px column beside a box, with their captions under them -->
+  <div style="margin-top:8px"><svg id="who-svg" class="plot" viewBox="0 0 898 90" width="1120" height="112" style="display:block;margin:0 auto" role="img" aria-label="Two scenes of a lane seen from above, side by side, each with its name, Our example or NVIDIA, and its caption to its right. Click a row of the table to change them. Row 1, who drives: a simulated AV with a program symbol above it; a car with a person at the driver's seat. Row 2, what it reads: the AV with a bar for the true offset and an arrow for its heading; a car with a camera behind its windshield and a cone of view ahead. Row 3, which car: the same AV; two cars, each with a camera behind the windshield. Row 4, how its action is kept: the AV with a dot for each step it was stored; a car with arrows to a box named CAN bus and a box named video."></svg></div>
+  <p class="small" style="margin:4px 0 0">NVIDIA recorded on two different cars, and one network learned from both. <span class="go" data-go="two-cars">slide 26</span> shows what makes that work.</p>
 </div></div></section>
 
 <!-- Interactive only (user, 2026-11-27, slide 27: "1/r for what? the input? the steering? I want you to rewrite in a clear way"): every
@@ -5652,6 +5651,7 @@ TERMS.differentiable = {title:"Differentiable", html:"Every part can be trained 
 })();
 
 (function(){
+  if (!document.getElementById("ex-player")) return;   /* the class deck leaves this slide out */
   var exP = lapPlayer(document.getElementById("ex-player"), {drivers:["expert"], driver:"expert", lap:0, id:"ex", speed:20}); BCK.sequence(document.getElementById("ex-player"), exP, "ex"); document.getElementById("ex-plot").style.height = "178px";
   var s = DATA.summary.expert, m = DATA.measured.expert;
   document.getElementById("ex-sum").innerHTML = "On 20 test laps the expert finishes <b>all " + s.finished + "</b>; its largest offset is " + m.max_abs_offset_m.toFixed(2) + "&nbsp;m.";
@@ -5704,7 +5704,8 @@ TERMS.differentiable = {title:"Differentiable", html:"Every part can be trained 
 })();
 
 /* p17: the clone drives */
-(function(){ var bdP = lapPlayer(document.getElementById("bd-player"), {drivers:["bc"], driver:"bc", lap:17, map:true, id:"bd", speed:20}); BCK.sequence(document.getElementById("bd-player"), bdP, "bd"); ["bd-plot", "bd-map"].forEach(function(i){ document.getElementById(i).style.height = "198px"; }); })();
+(function(){ if (!document.getElementById("bd-player")) return;   /* the class deck leaves this slide out */
+  var bdP = lapPlayer(document.getElementById("bd-player"), {drivers:["bc"], driver:"bc", lap:17, map:true, id:"bd", speed:20}); BCK.sequence(document.getElementById("bd-player"), bdP, "bd"); ["bd-plot", "bd-map"].forEach(function(i){ document.getElementById(i).style.height = "198px"; }); })();
 
 /* the 20 test laps of a driver */
 (function(){
@@ -5768,17 +5769,16 @@ TERMS.differentiable = {title:"Differentiable", html:"Every part can be trained 
   onReset(svg, function(){ cur = -1; paint(); }); paint();
 })();
 
-/* p15: who the expert is, in our example and in NVIDIA's: a click on a row lights it and changes the two small scenes */
+/* p15: who the expert is, in our example and in NVIDIA's: a click on a row lights it and changes the two scenes */
 (function(){
   var svg = document.getElementById("who-svg"), tbl = document.getElementById("who-tbl"), trs = [].slice.call(tbl.querySelectorAll("tr[data-k]")), sel = 0;
-  var PPM = 17, SW = 231, GAPX = 14, MX = (494 - 2 * SW - GAPX) / 2;   /* two strips of 13.6 m at 17 px/m, centered with equal side margins */
+  var PPM = 17, SW = 231, CAPW = 190, GAPX = 24, MX = 4, YC = 45;   /* two strips of 13.6 m at 17 px/m, each with its name and caption (CAPW wide) to its right */
   var OURS = [["a program steers"], ["true offset and", "heading read"], ["the same", "simulated AV"], ["stored at", "every step"]];
   var NV = [["human drivers"], ["the road, through", "the windshield"], ["Lincoln MKZ or", "Ford Focus"], ["CAN bus steering,", "time-stamped video"]];
   function scene(j, k){
-    var ox = MX + j * (SW + GAPX), R = BCK.strip(svg, {x:ox, y:78, ppm:PPM, lat:1, len:13.6, yr:[-2.4, 2.4]});
-    txt(svg, ox, 24, j ? "NVIDIA" : "Our example", 20, C.ink, "start", {"font-weight":700});
-    var cap = j ? NV[k] : OURS[k];
-    cap.forEach(function(l, i){ txt(svg, ox + SW / 2, 144 + i * 24, l, 20, C.ink, "middle"); });
+    var ox = MX + j * (SW + 12 + CAPW + GAPX), R = BCK.strip(svg, {x:ox, y:YC, ppm:PPM, lat:1, len:13.6, yr:[-2.4, 2.4]});
+    var cap = [j ? "NVIDIA" : "Our example"].concat(j ? NV[k] : OURS[k]);   /* the name in bold, then the caption, centered beside the strip */
+    cap.forEach(function(l, i){ txt(svg, ox + SW + 12, YC + 7 + (i - (cap.length - 1) / 2) * 24, l, 20, C.ink, "start", i ? {} : {"font-weight":700}); });
     if (j === 0){
       var e = k === 1 ? 0.7 : 0, psi = k === 1 ? 3 : 0;
       if (k === 3) for (var i = 1; i <= 4; i++) el(svg, "circle", {cx:R.X(7.2 - i * 1.7), cy:R.Y(0), r:4, fill:C.slate});
@@ -6058,6 +6058,7 @@ TERMS.differentiable = {title:"Differentiable", html:"Every part can be trained 
 
 /* p16: the three terms, one at a time */
 (function(){
+  if (!document.getElementById("n16-svg")) return;   /* the class deck leaves this slide out */
   var svg = document.getElementById("n16-svg"), C0 = DATA.meta.chosen, ke = C0.expert_k_offset * 180 / Math.PI, kp = C0.expert_k_heading, V = DATA.vis.expert_terms;
   var rI = document.getElementById("n16-r"), eI = document.getElementById("n16-e"), pI = document.getElementById("n16-p"), items = [].slice.call(document.querySelectorAll("#n16-list li")), sel = 0;
   function held(Rs, s, e, psi, delta, len){
@@ -6102,6 +6103,7 @@ TERMS.differentiable = {title:"Differentiable", html:"Every part can be trained 
 
 /* p18: five detector readings of one true offset */
 (function(){
+  if (!document.getElementById("n18-svg")) return;   /* the class deck leaves this slide out */
   var svg = document.getElementById("n18-svg"), sI = document.getElementById("n18-sg"), V = DATA.vis.detector_noise, items = [].slice.call(document.querySelectorAll("#n18-list li")), sel = 0;
   var FV = DATA.pairs.five, PPM = 22, LAT = 3, tm = FV.true.reduce(function(a, b){ return a + b; }, 0) / 5;
   TICKS["n18-sg"] = [0.35];
@@ -6197,6 +6199,7 @@ TERMS.differentiable = {title:"Differentiable", html:"Every part can be trained 
 
 /* p23: open loop on turn 1: recorded states of a second expert lap; the clone's steering never moves the AV */
 (function(){
+  if (!document.getElementById("n23-svg")) return;   /* the class deck leaves this slide out */
   var svg = document.getElementById("n23-svg"), V = DATA.vis.open_loop_corner, out = document.getElementById("n23-out"), sel = -1, tags = 0;
   var D = LAP.drive("held", DATA.held), S0 = 98, S1 = 142, st = V.states;
   /* the lane around turn 1 from the map, the recorded path and the four states, in meters of the map */
@@ -6564,6 +6567,7 @@ window.lateKit = window.lateKit || (function(){
 
   /* ---------- n29: four offsets, the expert's path and the clone's (the deck's compound_strip) ---------- */
   (function(){
+    if (!document.getElementById("n29-svg")) return;   /* the class deck leaves this slide out */
     var svg = document.getElementById("n29-svg"), out = document.getElementById("n29-txt"), V = DATA.vis.compound, ROWS = V.rows, K = V.offset_stretch, L18 = V.path_length_m;
     var W = 500, PPM = W / 27.5, H = LANE_W * PPM * K, TOPP = 34, sel = 1, focusK = 0;
     function bicycle(e0, deltaDeg, len){ var pts = [[0, e0]], h = 0, x = 0, y = e0, st = 0.1, k = Math.tan(deltaDeg * Math.PI / 180) / WHEELBASE;
@@ -6626,6 +6630,7 @@ window.lateKit = window.lateKit || (function(){
 
   /* ---------- n31b: where the expert's recording ends (a strip with the clone's AV at a chosen offset) ---------- */
   (function(){
+    if (!document.getElementById("n31b-svg")) return;   /* the class deck leaves this slide out */
     var svg = document.getElementById("n31b-svg"), inp = document.getElementById("n31b-e"), out = document.getElementById("n31b-txt"), MX = DATA.measured.coverage.expert_max_abs_m, K = 2, PPM = 22;
     TICKS["n31b-e"] = [-1, 1];
     var H = 3.6 * K * PPM;
@@ -6841,6 +6846,7 @@ window.lateKit = window.lateKit || (function(){
 
 /* ---------- the extra frame: drive the clone of each iteration ---------- */
 (function(){
+  if (!document.getElementById("dm")) return;   /* the class deck leaves this slide out */
   var root = document.getElementById("dm"), names = ["bc", "d2", "d3", "d4", "d5", "d6"], P = {it:1, lap:17, t:0, playing:false, speed:10};
   root.innerHTML = '<svg class="plot" id="dm-chase" role="img" aria-label="Top view that follows the AV along the lane, to scale: the lane is 4.0 m wide, the AV 4.5 m long and 2.0 m wide."></svg>' +
     '<svg class="plot" id="dm-plot" viewBox="0 0 1100 172" style="width:100%;margin-top:8px" role="img" aria-label="Offset from the lane center against distance along the lap for the chosen clone, with the expert in gray, and dashed lines at plus and minus 1.0 meter where a wheel leaves the lane."></svg>' +
@@ -6909,6 +6915,7 @@ window.lateKit = window.lateKit || (function(){
 
 /* ---------- n46: the gap to a car in the next lane when a bad clone drifts (sketch, numbers chosen) ---------- */
 (function(){
+  if (!document.getElementById("n46-svg")) return;   /* the class deck leaves this slide out */
   var svg = document.getElementById("n46-svg"), inp = document.getElementById("n46-e"), out = document.getElementById("n46-txt"), PPM = 1040 / 28, X0 = 60, E1 = 5.6, E0 = -0.8;
   TICKS["n46-e"] = [1.6];
   function draw(){ svg.innerHTML = ""; var e = +inp.value, top = 4;

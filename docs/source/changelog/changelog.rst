@@ -5,10 +5,28 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.54.1: L11 Interactive Slides, Two Sentences Made Clearer, Not Yet Published (2026-12-02)
+.. dropdown:: v2.55.0: L11 Explains the Clone's Lane Detector, Not Yet Published (2026-12-02)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 lecture (not yet published):** a new part, "The clone's lane
+     detector", says why the clone's detector reports with an error while the
+     expert reads the true state, and names a real lane detector, Ultra Fast
+     Lane Detection. Step 2 of behavior cloning names the constant 1 in X.
+   - **L11 interactive slides (not yet published):** the two road figures on
+     "Who the expert is" are larger.
+
+   .. rubric:: References
+
+   - **L11 references:** add Qin, Wang and Li (2020), Ultra Fast
+     Structure-aware Deep Lane Detection.
+
+.. dropdown:: v2.54.1: L11 Interactive Slides, Two Sentences Made Clearer, Not Yet Published (2026-12-02)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 

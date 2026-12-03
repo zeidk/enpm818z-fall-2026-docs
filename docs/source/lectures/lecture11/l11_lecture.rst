@@ -789,11 +789,14 @@ Behavior cloning in four steps
    - **Step 3:** a policy is fitted to those pairs, by supervised learning.
    - **Step 4:** the clone drives alone.
 
+The interactive slides show each step on its own slide.
+
 1. **Record the expert.** Every 0.05 s, it stores the observation and the
    expert's steering. Snapshot at 200 m: offset −0.27 m, heading +0.5°,
    curvature 0; steering −0.15°.
-2. **Form the pairs.** Each sample becomes one row of the array X (offset,
-   heading, curvature ahead, 1) and one entry of y (the expert's steering).
+2. **Form the pairs.** Each recorded sample becomes one row of the array X
+   (offset, heading, curvature ahead and a constant 1, the column named bias)
+   and one entry of y (the expert's steering).
 3. **Fit a policy.** The clone steers by
 
    .. math::
@@ -806,10 +809,10 @@ Behavior cloning in four steps
 4. **Deploy the clone.** It steers with no expert, so its own steering decides
    what it observes next.
 
-Steps 1 to 3 are the same as training a detector: inputs, labels, a loss.
-Step 4 is new. The trained policy's outputs move the AV, and the AV's new
-position decides the next input. A detector's outputs never change its next
-image.
+Steps 1 to 3 are the same as training an object detector: inputs, labels, a
+loss. Step 4 is new. The trained policy's outputs move the AV, and the AV's
+new position decides the next input. An object detector's outputs never change
+the next image it gets.
 
 The Lap and the Expert
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -973,6 +976,37 @@ Training the Clone
 ~~~~~~~~~~~~~~~~~~
 
 The clone sees the lane only through a noisy detector, never the true state. Training it is supervised learning: a least-squares fit on one recorded lap, whose weights can be set beside the expert's.
+
+The clone's lane detector
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A real AV cannot read its true offset from the lane center: a lane detector
+estimates it from a camera image, and an estimate has an error. The expert is
+a program inside the simulator, so it reads the true state with no sensor in
+between.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 16 84
+   :class: compact-table
+
+   * - Driver
+     - From what it reads to the steering
+   * - Expert
+     - the simulator's true state, then the expert's rule, then the steering
+   * - Clone
+     - a camera image, then a lane detector (offset and heading, with an
+       error), then the clone's policy, then the steering
+
+- **A real lane detector.** Ultra Fast Lane Detection finds the lane lines in
+  the image row by row: "we treat the process of lane detection as a row-based
+  selecting problem using global features" (Qin et al., 2020).
+- **Why its report has an error.** It reads the lines from pixels, and some
+  images are hard: the paper names "severe occlusion and extreme lighting
+  conditions" (Qin et al., 2020).
+- **In our example** the detector is simulated: it reports the true offset
+  plus random noise with a standard deviation σ of 0.35 m, and the true
+  heading error plus noise with a σ of 0.3° (both chosen for this example).
 
 What the clone sees
 ^^^^^^^^^^^^^^^^^^^

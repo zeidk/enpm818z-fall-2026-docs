@@ -366,6 +366,12 @@ with a visit date was read on that date.
 
     Cited in: Introduction.
 
+52. Zequn Qin, Huanyu Wang, and Xi Li. “Ultra Fast Structure-aware Deep Lane
+    Detection”. In: European Conference on Computer Vision (ECCV). 2020.
+    arXiv: `2004.11757 <https://arxiv.org/abs/2004.11757>`__.
+
+    Cited in: Imitation Learning.
+
 
 Also quoted in a "More detail" box
 ----------------------------------
