@@ -5,10 +5,25 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.57.0: L11 Gets Three Overviews That Say Where Each Part Fits, Not Yet Published (2026-12-03)
+.. dropdown:: v2.57.1: L11 Slides, Three Slides Redrawn With Boxes and a Corrected Animation, Not Yet Published (2026-12-03)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 interactive slides (not yet published):** "A quieter detector
+     helps, not more data" shows its three training set-ups as three boxes,
+     each with the offset weight as a bar and the laps finished as 20 marks.
+     "The bound is a worst case" sets what the bound says next to what our
+     lap measured. On "Conditional imitation", the moving dots follow the
+     arrows, the speed and the command each send one, and the command box
+     reads "Route's command". A divider with a long title no longer prints
+     over the header.
+
+.. dropdown:: v2.57.0: L11 Gets Three Overviews That Say Where Each Part Fits, Not Yet Published (2026-12-03)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 

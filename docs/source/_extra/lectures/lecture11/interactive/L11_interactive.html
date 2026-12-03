@@ -2021,6 +2021,9 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
 <style>
 .ce-key{font-size:25px;margin:4px 0 0}
 .ce-key .tg{margin-left:10px}
+.p25b-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:stretch} .p25b-card{margin:0;padding:10px 16px 12px;line-height:1.25} .p25b-card .bt{font-size:28px}
+.p25b-card p{margin:0} .p25b-card .p25b-sub{color:var(--muted);margin-bottom:8px} .p25b-card .p25b-l{margin:6px 0 2px} .p25b-card .p25b-v{margin-top:10px} .p25b-card svg.plot{display:block;max-width:100%;border:0;background:none;border-radius:0}
+.bwc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch} .bwc-grid .box{margin:0;padding:12px 20px 14px;font-size:27px;line-height:1.3} .bwc-grid .bt{font-size:30px} .bwc-grid ul{margin:6px 0 0;padding-left:26px}
 .ce-box{margin-top:8px}
 table.t tr.sel td{background:var(--hl) !important}
 table.t tr[data-case]{cursor:pointer}
@@ -2161,14 +2164,28 @@ table.t tr[data-case]{cursor:pointer}
   <p class="docs">More detail: <a href="https://enpm818z-fall-2026-docs.readthedocs.io/en/latest/lectures/lecture11/l11_lecture.html#l11-more-early-fix" target="_blank" rel="noopener">fixes that add off-center data</a></p>
 </div></div></section>
 
+<!-- Rebuilt on 2026-12-03 (user: "improve slide 62"). It was three bullets about "the three rows" of the last slide's table, which is
+     no longer on screen. It now shows the three set-ups again as three boxes (user, the same day: "Use boxes for slide 62 as well"),
+     each with its weight as a bar against the expert's, its laps as 20 marks, and what the set-up shows. The numbers come from the same data as the last slide's table (the script of "slide 25"). -->
 <section class="plate frame s2 extra" id="three-rows" data-scene="imitation-learning-51" data-name="Slide 72 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Why the Clone Fails<span class="fsep" aria-hidden="true"></span>Why the Weight Is Small</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 72 of 159. Go to a slide">Slide 72 / 159</span></div>
-  <h2>What the three rows show</h2><div class="fit"><div class="fitin">
-  <p class="goal" style="margin:0 0 6px">The three rows compare five times the data with a detector three times quieter.</p>
-  <ul class="pl">
-    <li>Five times the data moves the weight from 0.38 to 0.42, and the laps from 5 to 6.</li>
-    <li>Ten training runs show that a new recording alone moves the count by several laps: <span id="p25b-rng"></span>. So 5 to 6 is not a change we can read.</li>
-    <li>A detector three times quieter (0.35 / 3 = 0.117) lets the fit see the offset: the weight is <span id="p25b-w"></span> and <span id="p25b-l"></span> laps finish.</li>
-  </ul>
+  <h2>A quieter detector helps, not more data</h2><div class="fit"><div class="fitin">
+  <p class="goal" style="margin:0 0 8px">Start from one expert lap with the 0.35&nbsp;m detector, then change one thing at a time: five times the data, or a detector three times quieter (0.35 / 3 = 0.117&nbsp;m).</p>
+  <div class="p25b-grid">
+    <div class="box p25b-card"><span class="bt">The start</span><p class="p25b-sub">1 expert lap, detector 0.35&nbsp;m</p>
+      <p class="p25b-l">Offset weight: <b id="p25b-w0"></b>&deg; per m</p><span id="p25b-wb0"></span>
+      <p class="p25b-l">Laps finished: <b id="p25b-l0"></b> of 20</p><span id="p25b-lb0"></span>
+      <p class="p25b-v">The clone we have followed so far.</p></div>
+    <div class="box issue p25b-card"><span class="bt">Five times the data</span><p class="p25b-sub">5 expert laps, detector 0.35&nbsp;m</p>
+      <p class="p25b-l">Offset weight: <b id="p25b-w1"></b>&deg; per m</p><span id="p25b-wb1"></span>
+      <p class="p25b-l">Laps finished: <b id="p25b-l1"></b> of 20</p><span id="p25b-lb1"></span>
+      <p class="p25b-v">No change we can read: ten training runs of the start finish <span id="p25b-rng"></span> laps.</p></div>
+    <div class="box keyb p25b-card"><span class="bt">A quieter detector</span><p class="p25b-sub">1 expert lap, detector 0.117&nbsp;m</p>
+      <p class="p25b-l">Offset weight: <b id="p25b-w2"></b>&deg; per m</p><span id="p25b-wb2"></span>
+      <p class="p25b-l">Laps finished: <b id="p25b-l2"></b> of 20</p><span id="p25b-lb2"></span>
+      <p class="p25b-v">The fit sees the offset, and every test lap finishes.</p></div>
+  </div>
+  <p class="small" style="font-size:22px;margin:6px 0 0">A full bar is the expert&rsquo;s own weight, <span id="p25b-exp"></span>&deg; per meter. Each mark is one test lap, filled when the clone finishes it.</p>
+  <div class="box concl" style="margin:10px 0 0;font-size:25px">More pairs carry the same noise, so the weight stays small. A quieter detector is what raises it.</div>
 </div></div></section>
 
 <section class="plate frame s2" data-scene="p45" data-name="Slide 73 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Why the Clone Fails<span class="fsep" aria-hidden="true"></span>Why the Weight Is Small</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 73 of 159. Go to a slide">Slide 73 / 159</span></div>   <!-- pages 46 and 47, the in-class check, are in the docs quiz (user, 2026-11-26: "Remove from the deck") -->
@@ -2190,12 +2207,18 @@ table.t tr[data-case]{cursor:pointer}
   <p class="docs" style="margin-top:12px">More detail: <a href="https://enpm818z-fall-2026-docs.readthedocs.io/en/latest/lectures/lecture11/l11_lecture.html#l11-more-bc-bound" target="_blank" rel="noopener">the theorem, as the paper states it</a></p>
 </div></div></section>
 
+<!-- Rebuilt on 2026-12-03 (user: "improve slide 64: Use boxes"). It was an opening paragraph and two bullets that said the same two
+     things. Now: what the bound says, next to what our lap measured, then what to take from the two. -->
 <section class="plate frame s2 extra" id="bound-worst-case" data-scene="imitation-learning-53" data-name="Slide 74 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Why the Clone Fails<span class="fsep" aria-hidden="true"></span>Why the Weight Is Small</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 74 of 159. Go to a slide">Slide 74 / 159</span></div>
   <h2>The bound is a worst case</h2><div class="fit"><div class="fitin">
-  <p class="goal" style="margin:0 0 6px">The bound says what can happen, not a curve our lap must follow. Our lap shows the mechanism: a <span id="p26b-ol"></span>&deg; open-loop error, and <span id="p26b-lost"></span> of 20 test laps lost.</p>
-  <ul class="pl">
-    <li>The bound says what can happen when one mistake sends the policy to states it never saw.</li>
-    <li>Our lap measures the same mechanism: 0.37° on the expert's states, and 15 of 20 test laps lost once the clone drives.</li></ul>
+  <p class="goal" style="margin:0 0 10px">The bound of the last slide says what can happen, not what our lap must do. Our lap shows the same mechanism, with numbers we measured.</p>
+  <div class="bwc-grid">
+    <div class="box"><span class="bt">What the bound says</span>
+      <ul class="pl"><li>One mistake can send the policy to states it never saw.</li><li>From there, the cost can grow up to <i>T</i><sup>2</sup><i>&epsilon;</i> over <i>T</i> steps.</li><li>It is a limit on the worst case, not a curve a drive must follow.</li></ul></div>
+    <div class="box keyb"><span class="bt">What our lap measured</span>
+      <ul class="pl"><li>On the expert&rsquo;s states (open loop), the clone is off by <b><span id="p26b-ol"></span>&deg;</b>.</li><li>Once the clone drives (closed loop), it loses <b><span id="p26b-lost"></span> of 20</b> test laps.</li><li>Each lost lap starts with a small error that puts the AV where the recording never was.</li></ul></div>
+  </div>
+  <div class="box concl" style="margin:16px 0 0;font-size:27px">So we do not read <i>T</i><sup>2</sup><i>&epsilon;</i> off our lap. We read the cause it names: a small error on the expert&rsquo;s states does not mean a small cost once the clone drives.</div>
 </div></div></section>
 
 <section class="plate frame s2 extra" id="fail-part-3" data-scene="imitation-learning-54" data-name="Slide 75 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Why the Clone Fails</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 75 of 159. Go to a slide">Slide 75 / 159</span></div>
@@ -2532,7 +2555,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
 <section class="plate frame s2" data-scene="p61" data-name="Slide 100 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Fixing the Clone<span class="fsep" aria-hidden="true"></span>Route Commands</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 100 of 159. Go to a slide">Slide 100 / 159</span></div>
   <h2>Conditional imitation</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The route's command picks which head of the network gives the steering, throttle and brake. Pick a command to see which head acts.</p>
-  <svg id="ci-svg" class="plot" viewBox="0 0 1100 200" style="width:100%" role="img" aria-label="A camera image and the speed go into shared layers. The shared layers feed four heads: follow lane, left, straight and right. A command from the route selects one head, which gives the steering, throttle and brake."></svg>
+  <svg id="ci-svg" class="plot" viewBox="0 0 1100 200" style="width:100%" role="img" aria-label="A camera image and the speed go into shared layers. The shared layers feed four heads: follow lane, left, straight and right. The route's command selects one head, which gives the steering, throttle and brake. When a command is picked, a dot runs from each input to the shared layers while a smaller dot runs from the command to the head it picks; then one dot runs through that head to the output."></svg>
   <div class="row" style="margin:6px 0 2px"><span class="lbl" style="min-width:110px">command</span><span id="ci-btns"></span></div>
   <p id="ci-read" style="margin:2px 0 4px;font-size:25px;line-height:1.3"></p>
   <ul class="pl" style="font-size:25px">
@@ -6684,8 +6707,18 @@ window.lateKit = window.lateKit || (function(){
     pick(0);
     onReset(sw, function(){ stopGrow(draw); pick(0); });
     var R = DATA.measured.robustness;
-    document.getElementById("p25b-rng").textContent = R.bc_finished_min + " to " + R.bc_finished_max + " of 20";
-    document.getElementById("p25b-w").textContent = f(CASES[2].w, 2) + "° per m (0.38 before)"; document.getElementById("p25b-l").textContent = CASES[2].l + " of 20";
+    /* the next slide ("A quieter detector helps, not more data"): the same three cases, drawn */
+    document.getElementById("p25b-rng").textContent = R.bc_finished_min + " to " + R.bc_finished_max;
+    var EXPW = DATA.measured.expert_weights.offset_deg_per_m; document.getElementById("p25b-exp").textContent = f(EXPW, 2);
+    CASES.forEach(function(c, i){
+      document.getElementById("p25b-w" + i).textContent = f(c.w, 2); document.getElementById("p25b-l" + i).textContent = c.l;
+      var BW = 240, bar = document.createElementNS(NS, "svg"); bar.setAttribute("viewBox", "0 0 " + BW + " 24"); bar.setAttribute("width", BW); bar.setAttribute("height", 24); bar.setAttribute("aria-hidden", "true"); bar.setAttribute("class", "plot");   /* plot: the dark theme recolors only the drawings of that class */
+      el(bar, "rect", {x:1, y:1, width:BW - 2, height:22, rx:5, fill:C.grid, stroke:C.edge, "stroke-width":1.5});
+      el(bar, "rect", {x:1, y:1, width:Math.max(4, (BW - 2) * c.w / EXPW), height:22, rx:5, fill:C.clone});
+      document.getElementById("p25b-wb" + i).appendChild(bar);
+      var S = 11, G = 3, laps = document.createElementNS(NS, "svg"); laps.setAttribute("viewBox", "0 0 " + (20 * (S + G)) + " 24"); laps.setAttribute("width", 20 * (S + G)); laps.setAttribute("height", 24); laps.setAttribute("aria-hidden", "true"); laps.setAttribute("class", "plot");
+      for (var k = 0; k < 20; k++) el(laps, "rect", k < c.l ? {x:k * (S + G), y:3, width:S, height:18, rx:2.5, fill:C.clone} : {x:k * (S + G) + 0.75, y:3.75, width:S - 1.5, height:16.5, rx:2.5, fill:C.grid, stroke:C.edge, "stroke-width":1.5});
+      document.getElementById("p25b-lb" + i).appendChild(laps); });
   })();
 
   /* ---------- slide 26: the cost against the horizon ---------- */
@@ -7142,9 +7175,9 @@ window.lateKit = window.lateKit || (function(){
   line(190, 40, 288, 80); line(190, 150, 288, 120);
   box(0, 10, 190, 60, ["Camera image"]); box(0, 120, 190, 60, ["Speed"]); box(290, 30, 190, 140, ["Shared", "layers"]);
   var heads = HY.map(function(y, k){ var ln = line(480, 100, HX - 2, y + HH / 2, {"stroke-width":2}); var b = box(HX, y, HW, HH, [HN[k]]); return {ln:ln, g:b.g, r:b.r}; });
-  var out = box(900, 104, 200, 60, ["Steering,", "throttle, brake"]), cmd = box(900, 8, 200, 64, ["Command from", "the route:"]), cmdT = txt(svg, 1000, 8 + 32 + 25 + 7, "Straight", 21, C.ink, "middle", {"font-weight":700});
-  cmd.g.querySelectorAll("text").forEach(function(t, k){ if (k === 1) t.remove(); }); cmd.g.querySelectorAll("text")[0].setAttribute("y", 8 + 25 + 7); cmdT.setAttribute("y", 8 + 25 + 7 + 25);
-  var cArrow = line(900, 40, HX + HW + 2, 0, {"stroke-dasharray":"7 6"}), oArrow = line(HX + HW + 2, 0, 898, 134, {"stroke-width":3.5}), dot = el(svg, "circle", {r:9, fill:C.live, stroke:"#fff", "stroke-width":2, opacity:0});
+  var out = box(900, 104, 200, 60, ["Steering,", "throttle, brake"]), cmd = box(900, 8, 200, 64, ["Route's command:"]), cmdT = txt(svg, 1000, 8 + 32 + 25 + 7, "Straight", 21, C.ink, "middle", {"font-weight":700});
+  cmd.g.querySelectorAll("text")[0].setAttribute("y", 8 + 25 + 7); cmdT.setAttribute("y", 8 + 25 + 7 + 25);   /* two lines: the label, then the command in bold (the label was "Command from", its second line "the route:" removed, so the box read "Command from Right"; user, 2026-12-03: "check slide 84 animation is correct") */
+  var cArrow = line(900, 40, HX + HW + 2, 0, {"stroke-dasharray":"7 6"}), oArrow = line(HX + HW + 2, 0, 898, 134, {"stroke-width":3.5}), dot = el(svg, "circle", {r:9, fill:C.live, stroke:"#fff", "stroke-width":2, opacity:0}), dotS = el(svg, "circle", {r:9, fill:C.live, stroke:"#fff", "stroke-width":2, opacity:0}), dotC = el(svg, "circle", {r:7, fill:C.live, stroke:"#fff", "stroke-width":2, opacity:0});
   var TXT = {
     left: 'Command left: the Left head outputs a steering of about <b>' + M.steer_left_deg + '°</b> at J, the expert\'s left turn, arctan(2.9 / ' + M.left_radius_m + '), if the head fits its examples (chosen for this example).',
     straight: 'Command straight: the Straight head outputs <b>0°</b> at J, the expert\'s steering when it goes straight.',
@@ -7152,7 +7185,13 @@ window.lateKit = window.lateKit || (function(){
     "continue": 'Command continue: the Follow lane head keeps the lane, as our lane keeper does. No turn at J is asked for.'};
   var NAME = {"continue":"continue", left:"left", straight:"straight", right:"right"};
   var anim = null, path = null;
-  function route(k){ var yc = HY[k] + HH / 2; return [[190, 45], [290, 90], [385, 100], [HX, yc], [HX + HW, yc], [900, 134]]; }
+  /* The dots follow the drawn arrows, point for point (until 2026-12-03 the dot cut from the middle of the shared layers straight to
+     the head, up to 33 px off the arrow, and the speed sent no dot). First part: the image and the speed each send a dot to the
+     shared layers, and the command sends a smaller one down its dashed arrow to the head it picks. Second part: one dot goes on
+     through that head to the output. MID is the point where the inputs meet. */
+  var MID = [385, 100];
+  function route(k){ var yc = HY[k] + HH / 2; return [[190, 40], [288, 80], MID, [480, 100], [HX - 2, yc], [HX + HW + 2, yc + 9], [898, 134]]; }
+  function lenTo(P, n){ var s = 0; for (var i = 1; i <= n; i++) s += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return s; }
   function atPath(P, u){ var L = [0]; for (var i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); var s = u * L[L.length - 1], i2 = 1; while (i2 < L.length - 1 && L[i2] < s) i2++;
     var w = (s - L[i2 - 1]) / (L[i2] - L[i2 - 1]); return [P[i2 - 1][0] + w * (P[i2][0] - P[i2 - 1][0]), P[i2 - 1][1] + w * (P[i2][1] - P[i2 - 1][1])]; }
   function setCmd(c, travel){ S.cmd = c; var k = KEY.indexOf(c), yc = HY[k] + HH / 2;
@@ -7160,14 +7199,18 @@ window.lateKit = window.lateKit || (function(){
     cArrow.setAttribute("y2", yc - 9); oArrow.setAttribute("y1", yc + 9); cmdT.textContent = NAME[c].charAt(0).toUpperCase() + NAME[c].slice(1);
     document.getElementById("ci-read").innerHTML = TXT[c]; for (var q in bt) bt[q].classList.toggle("on", q === c);
     if (travel) fly(k); }
-  function fly(k){ if (anim) clearInterval(anim); path = route(k); if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches){ dot.setAttribute("opacity", 0); return; }
-    var t0 = performance.now(); dot.setAttribute("opacity", 1);
-    anim = setInterval(function(){ var u = (performance.now() - t0) / 1500; if (u >= 1){ clearInterval(anim); anim = null; dot.setAttribute("opacity", 0); return; } var p = atPath(path, u); dot.setAttribute("cx", p[0]); dot.setAttribute("cy", p[1]); }, 33); }
+  function hide(){ [dot, dotS, dotC].forEach(function(d){ d.setAttribute("opacity", 0); }); }
+  function put(d, p){ d.setAttribute("cx", p[0]); d.setAttribute("cy", p[1]); d.setAttribute("opacity", 1); }
+  function fly(k){ if (anim) clearInterval(anim); hide(); path = route(k); if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var yc = HY[k] + HH / 2, u1 = lenTo(path, 2) / lenTo(path, path.length - 1), speed = [[190, 150], [288, 120], MID], command = [[900, 40], [HX + HW + 2, yc - 9]], t0 = performance.now();
+    anim = setInterval(function(){ var u = (performance.now() - t0) / 1800; if (u >= 1){ clearInterval(anim); anim = null; hide(); return; }
+      put(dot, atPath(path, u));
+      if (u < u1){ put(dotS, atPath(speed, u / u1)); put(dotC, atPath(command, u / u1)); } else { dotS.setAttribute("opacity", 0); dotC.setAttribute("opacity", 0); } }, 33); }
   var bt = {}, bh = document.getElementById("ci-btns");
   [["continue", "Continue"], ["left", "Left"], ["straight", "Straight"], ["right", "Right"]].forEach(function(b){ var x = document.createElement("button"); x.textContent = b[1]; x.style.marginRight = "8px";
     x.onclick = function(e){ e.stopPropagation(); setCmd(b[0], true); }; bh.appendChild(x); bt[b[0]] = x; });
   setCmd("straight", false);
-  onReset(svg, function(){ if (anim){ clearInterval(anim); anim = null; } dot.setAttribute("opacity", 0); setCmd("straight", false); });
+  onReset(svg, function(){ if (anim){ clearInterval(anim); anim = null; } hide(); setCmd("straight", false); });
 })();
 
 /* NVIDIA's training loop (Bojarski et al. [6], Figure 2 and Sections 2 and 4), redrawn; a click on a box tells what it does */
