@@ -79,6 +79,72 @@ of the two. Companies have chosen differently.
 This lecture builds the end-to-end side, then compares it with the stack you
 know.
 
+End-to-end learning in four parts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+End-to-end learning means training one model to go straight from raw input to
+the final output. All of its parameters are optimized together against a single
+objective. You don't build a pipeline of separately designed or separately
+trained stages.
+
+The lecture takes this idea in four parts:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 52 22
+   :class: compact-table
+
+   * - Part
+     - In short
+     - Where
+   * - 1: the contrast with a traditional pipeline
+     - A traditional system is a pipeline of separate parts, each designed or trained on its own. One network replaces it.
+     - `End-to-end learning`_
+   * - 2: why people use it
+     - Intermediate representations are learned to suit the final task, not chosen by human intuition, which may be wrong.
+     - `What End-to-End Gains`_
+   * - 3: the term is used loosely
+     - It's a spectrum, not a yes-or-no property: ask which parts are trained jointly on the final objective.
+     - `Inside the Networks`_
+   * - 4: the costs, which are real
+     - When the system fails, there's no intermediate output to inspect, so it's hard to tell whether perception or decision-making broke.
+     - `What End-to-End Costs`_
+
+End-to-end driving in five parts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+End-to-end driving takes that general idea and applies it to self-driving cars.
+One learned model takes in raw sensor data (camera images, sometimes LiDAR or
+radar) and puts out what the AV should do: a planned path (waypoints), or
+direct commands like steering and braking.
+
+The lecture takes it in five parts. On the slides, each part's opening slide
+shows this list again, and each slide's header names its part.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 52 22
+   :class: compact-table
+
+   * - Part
+     - In short
+     - Where
+   * - 1: what it replaces
+     - The classic self-driving stack is a chain of separate modules, each built and tested on its own.
+     - `The Modular and the End-to-End Driver`_
+   * - 2: why it's become popular
+     - No information is lost between modules, and it improves with more data and compute.
+     - `What End-to-End Gains`_
+   * - 3: how it's trained
+     - Mostly by imitation learning: the model watches huge amounts of human driving and copies what drivers did.
+     - `Ways to Learn a Driver`_, then `Imitation Learning`_
+   * - 4: in practice it's a spectrum
+     - Many are trained end-to-end but still output intermediate things like detected objects or occupancy maps.
+     - `Inside the Networks`_
+   * - 5: the serious problems
+     - You can't easily prove a neural network will behave correctly, and rare situations are rare in the training data too.
+     - `Scoring a Driver`_ and `What End-to-End Costs`_
+
 The Modular and the End-to-End Driver
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -587,6 +653,37 @@ from that survey unless another source is named.
 Learning*, 2018, free on `arXiv <https://arxiv.org/abs/1811.06711>`__. Chapter
 2 sorts the methods as this tree does; Chapter 3 covers behavior cloning,
 DAgger included.
+
+Behavior cloning in four parts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Behavior cloning is the simplest form of imitation learning. You record an
+expert doing a task, then train a model with ordinary supervised learning to
+predict the expert's action from the situation. No reward function and no trial
+and error are involved.
+
+This section takes it in four parts:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 52 22
+   :class: compact-table
+
+   * - Part
+     - In short
+     - Where
+   * - 1: why it's attractive
+     - It's simple: standard supervised learning on recorded pairs of (observation, action), offline from logs.
+     - `The Expert and Its Recording`_ and the two parts after it
+   * - 2: the core problem, compounding errors
+     - A small mistake puts the model in a state unlike its training data, so errors snowball instead of averaging out.
+     - `Scoring the Clone`_ and `Why the Clone Fails`_
+   * - 3: other well-known failure modes
+     - It can latch onto cues that only correlate with the expert's actions, and it may average several valid actions.
+     - the causal confusion and averaging parts of `Why the Clone Fails`_
+   * - 4: common fixes
+     - DAgger lets the learned policy drive while the expert labels the states it reaches; recovery data teaches it to steer back.
+     - `Fixing the Clone`_
 
 The Expert and Its Recording
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

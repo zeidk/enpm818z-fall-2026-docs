@@ -5,10 +5,25 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.56.1: L11 Slides, One "try it" Badge and a Turn Drawn as a Turn, Not Yet Published (2026-12-03)
+.. dropdown:: v2.57.0: L11 Gets Three Overviews That Say Where Each Part Fits, Not Yet Published (2026-12-03)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 lecture (not yet published):** three short overviews, each a plain
+     definition and a table of its parts with links to the sections that
+     cover them: end-to-end learning in four parts and end-to-end driving in
+     five parts (in the Introduction), and behavior cloning in four parts (in
+     Imitation Learning).
+   - **L11 interactive slides (not yet published):** the same three overview
+     slides. Each slide that opens a part shows the list of parts with its
+     own part filled in, and every slide's header names its part.
+
+.. dropdown:: v2.56.1: L11 Slides, One "try it" Badge and a Turn Drawn as a Turn, Not Yet Published (2026-12-03)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 
