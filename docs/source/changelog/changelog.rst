@@ -5,10 +5,20 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.55.1: L11 Interactive Slides, Less Text on One Slide, Not Yet Published (2026-12-02)
+.. dropdown:: v2.55.2: L11 Interactive Slides, Part Names Corrected, Not Yet Published (2026-12-02)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 interactive slides (not yet published):** five sentences that
+     pointed to a part by an old name now use its current name: "Why the Clone
+     Fails", "Fixing the Clone" and "Scoring a Driver".
+
+.. dropdown:: v2.55.1: L11 Interactive Slides, Less Text on One Slide, Not Yet Published (2026-12-02)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 

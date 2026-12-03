@@ -1327,19 +1327,19 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <div data-hint="click a panel" style="width:830px;margin:0 auto"><svg id="n8-svg1" class="plot e2one" viewBox="0 0 630 244" width="830" height="321" role="img" aria-label=""></svg></div>
 </div></div></section>
 
-<section class="plate frame s1 extra" data-scene="introduction-11" data-name="Slide 11 · Introduction" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Introduction<span class="fsep" aria-hidden="true"></span>What End-to-End Gains</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 11 of 156. Go to a slide">Slide 11 / 156</span></div>
+<section class="plate frame s1 extra" id="gain-2" data-scene="introduction-11" data-name="Slide 11 · Introduction" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Introduction<span class="fsep" aria-hidden="true"></span>What End-to-End Gains</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 11 of 156. Go to a slide">Slide 11 / 156</span></div>
   <h2>Gain 2: no information lost</h2><div class="fit"><div class="fitin">
   <div class="box e2q"><b>No loss between parts:</b> in a modular stack, each part passes on only the few things it chose, so a mistake early on carries through every later part. An object the detector misses never reaches the planner. Inside a neural network, the next layer gets the learned features, not only a chosen list.</div>
   <div data-hint="click a panel" style="width:905px;margin:0 auto"><svg id="n8-svg2" class="plot e2one" viewBox="0 0 630 244" width="905" height="351" role="img" aria-label=""></svg></div>
 </div></div></section>
 
-<section class="plate frame s1 extra" data-scene="introduction-12" data-name="Slide 12 · Introduction" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Introduction<span class="fsep" aria-hidden="true"></span>What End-to-End Gains</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 12 of 156. Go to a slide">Slide 12 / 156</span></div>
+<section class="plate frame s1 extra" id="gain-3" data-scene="introduction-12" data-name="Slide 12 · Introduction" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Introduction<span class="fsep" aria-hidden="true"></span>What End-to-End Gains</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 12 of 156. Go to a slide">Slide 12 / 156</span></div>
   <h2>Gain 3: less computing</h2><div class="fit"><div class="fitin">
   <div class="box e2q"><b>Less computing:</b> in a modular stack, each task has its own feature extractor, so the work of finding features is done several times. End-to-end, one shared extractor finds the features once and every task uses them, so the car computes less.</div>
   <div data-hint="click a panel" style="width:905px;margin:0 auto"><svg id="n8-svg3" class="plot e2one" viewBox="0 0 630 244" width="905" height="351" role="img" aria-label=""></svg></div>
 </div></div></section>
 
-<section class="plate frame s1 extra" data-scene="introduction-13" data-name="Slide 13 · Introduction" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Introduction<span class="fsep" aria-hidden="true"></span>What End-to-End Gains</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 13 of 156. Go to a slide">Slide 13 / 156</span></div>
+<section class="plate frame s1 extra" id="gain-4" data-scene="introduction-13" data-name="Slide 13 · Introduction" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Introduction<span class="fsep" aria-hidden="true"></span>What End-to-End Gains</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 13 of 156. Go to a slide">Slide 13 / 156</span></div>
   <h2>Gain 4: better with more data</h2><div class="fit"><div class="fitin">
   <div class="box e2q"><b>Better with more data:</b> the whole driver is one network trained on driving data. Training it on more driving, on more roads and in more weather and traffic, may make it drive better. This is a hope, not a measured result: no amount of data covers every situation, and collecting it costs time and money.</div>
   <svg id="n8-svg4" class="plot e2one" viewBox="0 0 630 244" width="945" height="366" role="img" aria-label=""></svg>
@@ -1422,11 +1422,11 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
     <div>
       <svg id="ia-map" class="plot" viewBox="0 0 400 330" width="330" height="272" style="width:330px;height:272px" role="img" aria-label="Top view of the Town01 lap, a rounded rectangle, with dots for the expert and the clone driving along it."></svg>
       <div class="row" style="margin:4px 0 0"><span class="try">try it</span></div>
-      <div id="ia-cap" class="small" style="display:grid;margin:2px 0 0;font-size:20px;line-height:1.3"><span data-k="2">Test lap 18: 649&nbsp;m after the start, the clone's right wheels reach the lane line. From there the lap counts as not finished (red ring).</span><span data-k="3">Test lap 18: the expert finishes the lap; the clone leaves its lane after 649&nbsp;m. Why it drifts: <span class="go" data-go="p33" tabindex="0">the Compounding Error section</span>.</span></div>
+      <div id="ia-cap" class="small" style="display:grid;margin:2px 0 0;font-size:20px;line-height:1.3"><span data-k="2">Test lap 18: 649&nbsp;m after the start, the clone's right wheels reach the lane line. From there the lap counts as not finished (red ring).</span><span data-k="3">Test lap 18: the expert finishes the lap; the clone leaves its lane after 649&nbsp;m. Why it drifts: <span class="go" data-go="p33" tabindex="0">the part Why the Clone Fails</span>.</span></div>
     </div>
   </div>
   <ul class="pl" style="margin-top:6px">
-    <li>A <b>training run</b> is one recording of the expert and the clone trained on it. We follow run 6, and compare it with nine other runs in the DAgger part of Fixing Behavior Cloning.</li>
+    <li>A <b>training run</b> is one recording of the expert and the clone trained on it. We follow run 6, and compare it with nine other runs in the DAgger part of Fixing the Clone.</li>
     <li>Everything runs in numpy on a laptop, with no CARLA server.</li>
   </ul>
 </div></div></section>
@@ -1929,14 +1929,14 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
 
 
 
-<section class="plate frame s2 extra" data-scene="imitation-learning-37" data-name="Slide 56 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Scoring the Clone<span class="fsep" aria-hidden="true"></span>The Clone Drives</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 56 of 156. Go to a slide">Slide 56 / 156</span></div>
+<section class="plate frame s2 extra" id="clone-20-laps" data-scene="imitation-learning-37" data-name="Slide 56 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Scoring the Clone<span class="fsep" aria-hidden="true"></span>The Clone Drives</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 56 of 156. Go to a slide">Slide 56 / 156</span></div>
   <h2>The clone on the 20 test laps</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The clone drives all 20 test laps, and 15 of them end with a wheel leaving the lane.</p>
   <div style="display:flex;gap:12px;align-items:flex-start"><div style="flex:none" data-hint="click a bar to read its lap"><svg id="tl-svg" class="plot" viewBox="0 0 800 266" width="800" height="266" style="flex:none" role="img" aria-label="One bar per test lap, 1 to 20: the distance along the lap before a wheel leaves the lane. A lap that finished is a full green bar; a lap that left the lane is a shorter red bar."></svg></div><svg id="tl-map" class="plot" viewBox="0 0 280 250" width="280" height="250" style="flex:none" role="img" aria-label="Top view of the whole lap. A red dot marks the place where a wheel left the lane on each test lap that failed; the lap you pick has a ring."></svg></div>
   <div class="bc-row" id="tl-btns"><span class="try">try it</span></div>
   <p class="small" style="margin:4px 0 2px"><i class="sw2" style="background:var(--ok)"></i>finished the lap <i class="sw2" style="background:var(--bad);margin-left:16px"></i>a wheel left the lane at the bar's height.</p>
   <p style="margin:4px 0 0" id="tl-out"></p>
-  <p class="small" style="margin:2px 0 0">Each test lap has new gusts and new detector noise. The lap on the previous slide, test lap 18, is the median of the 15 failures. This is one training run: the ten runs in the DAgger part of Fixing Behavior Cloning finish 2 to 9 of 20.</p>
+  <p class="small" style="margin:2px 0 0">Each test lap has new gusts and new detector noise. The lap on the previous slide, test lap 18, is the median of the 15 failures. This is one training run: the ten runs in the DAgger part of Fixing the Clone finish 2 to 9 of 20.</p>
 </div></div></section>
 
 
@@ -2092,7 +2092,7 @@ table.t tr[data-case]{cursor:pointer}
   <p class="docs">More detail: <a href="https://enpm818z-fall-2026-docs.readthedocs.io/en/latest/lectures/lecture11/l11_lecture.html#l11-more-early-fix" target="_blank" rel="noopener">fixes that add off-center data</a></p>
 </div></div></section>
 
-<section class="plate frame s2 extra" data-scene="imitation-learning-50" data-name="Slide 69 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Why the Clone Fails<span class="fsep" aria-hidden="true"></span>Why the Weight Is Small</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 69 of 156. Go to a slide">Slide 69 / 156</span></div>
+<section class="plate frame s2 extra" id="three-rows" data-scene="imitation-learning-50" data-name="Slide 69 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Why the Clone Fails<span class="fsep" aria-hidden="true"></span>Why the Weight Is Small</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 69 of 156. Go to a slide">Slide 69 / 156</span></div>
   <h2>What the three rows show</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The three rows compare five times the data with a detector three times quieter.</p>
   <ul class="pl">
@@ -2121,7 +2121,7 @@ table.t tr[data-case]{cursor:pointer}
   <p class="docs" style="margin-top:12px">More detail: <a href="https://enpm818z-fall-2026-docs.readthedocs.io/en/latest/lectures/lecture11/l11_lecture.html#l11-more-bc-bound" target="_blank" rel="noopener">the theorem, as the paper states it</a></p>
 </div></div></section>
 
-<section class="plate frame s2 extra" data-scene="imitation-learning-52" data-name="Slide 71 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Why the Clone Fails<span class="fsep" aria-hidden="true"></span>Why the Weight Is Small</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 71 of 156. Go to a slide">Slide 71 / 156</span></div>
+<section class="plate frame s2 extra" id="bound-worst-case" data-scene="imitation-learning-52" data-name="Slide 71 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Why the Clone Fails<span class="fsep" aria-hidden="true"></span>Why the Weight Is Small</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 71 of 156. Go to a slide">Slide 71 / 156</span></div>
   <h2>The bound is a worst case</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The bound says what can happen, not a curve our lap must follow. Our lap shows the mechanism: a <span id="p26b-ol"></span>&deg; open-loop error, and <span id="p26b-lost"></span> of 20 test laps lost.</p>
   <ul class="pl">
@@ -2246,7 +2246,7 @@ table.t tr[data-case]{cursor:pointer}
 </div></div></section>
 
 
-<section class="plate frame s2" data-notitle aria-label="DAgger, at a glance" data-scene="imitation-learning-61" data-name="Slide 80 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Fixing the Clone<span class="fsep" aria-hidden="true"></span>DAgger</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 80 of 156. Go to a slide">Slide 80 / 156</span></div><div class="fit"><div class="fitin">
+<section class="plate frame s2" id="dagger-glance" data-notitle aria-label="DAgger, at a glance" data-scene="imitation-learning-61" data-name="Slide 80 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Fixing the Clone<span class="fsep" aria-hidden="true"></span>DAgger</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 80 of 156. Go to a slide">Slide 80 / 156</span></div><div class="fit"><div class="fitin">
   <div id="dgcard">
     <div class="dgc-left">
       <div class="dgc-logo"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" fill="none" stroke="#2A7F62" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
@@ -2746,7 +2746,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <ul class="pl" style="font-size:25px">
     <li>UniAD &ldquo;incorporates full-stack driving tasks in one network&rdquo;. &ldquo;Tasks are communicated with unified query interfaces to facilitate each other toward planning&rdquo; <span class="cite" data-key="hu2023planning">[13]</span>.</li>
     <li>A query is a learned vector that collects what one module needs from the bird's-eye features. It replaces the hand-designed message between two parts.</li>
-    <li>Best Paper at CVPR 2023 <span class="cite" data-key="cvpr2023awards">[26]</span>. Its planning is scored open loop, on recorded nuScenes drives <span class="cite" data-key="zhai2023rethinking">[14]</span> (the Evaluation section comes back to this).</li>
+    <li>Best Paper at CVPR 2023 <span class="cite" data-key="cvpr2023awards">[26]</span>. Its planning is scored open loop, on recorded nuScenes drives <span class="cite" data-key="zhai2023rethinking">[14]</span> (the part Scoring a Driver comes back to this).</li>
   </ul>
 </div></div></section>
 
@@ -2945,19 +2945,19 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <div data-hint="click a panel" style="width:905px;margin:0 auto"><svg id="n9-svg1" class="plot e2one" viewBox="0 0 630 244" width="905" height="351" role="img" aria-label=""></svg></div>
 </div></div></section>
 
-<section class="plate frame s5 extra" data-scene="modular-or-end-to-end-8" data-name="Slide 136 · Modular or End-to-End?" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Modular or End-to-End?<span class="fsep" aria-hidden="true"></span>What End-to-End Costs</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 136 of 156. Go to a slide">Slide 136 / 156</span></div>
+<section class="plate frame s5 extra" id="cost-2" data-scene="modular-or-end-to-end-8" data-name="Slide 136 · Modular or End-to-End?" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Modular or End-to-End?<span class="fsep" aria-hidden="true"></span>What End-to-End Costs</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 136 of 156. Go to a slide">Slide 136 / 156</span></div>
   <h2>Cost 2: no proof of safety</h2><div class="fit"><div class="fitin">
   <div class="box e2q"><b>No safety proof:</b> an end-to-end network learns how to drive from data, so no math proves that it always drives safely. Tests cover only the states someone tried.</div>
   <div data-hint="click a box" style="width:905px;margin:0 auto"><svg id="n9-svg2" class="plot e2one" viewBox="0 0 630 244" width="905" height="351" role="img" aria-label=""></svg></div>
 </div></div></section>
 
-<section class="plate frame s5 extra" data-scene="modular-or-end-to-end-9" data-name="Slide 137 · Modular or End-to-End?" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Modular or End-to-End?<span class="fsep" aria-hidden="true"></span>What End-to-End Costs</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 137 of 156. Go to a slide">Slide 137 / 156</span></div>
+<section class="plate frame s5 extra" id="cost-3" data-scene="modular-or-end-to-end-9" data-name="Slide 137 · Modular or End-to-End?" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Modular or End-to-End?<span class="fsep" aria-hidden="true"></span>What End-to-End Costs</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 137 of 156. Go to a slide">Slide 137 / 156</span></div>
   <h2>Cost 3: rare cases, the long tail</h2><div class="fit"><div class="fitin">
   <div class="box e2q"><b>Rare cases:</b> a long tail means many rare situations, each with few examples in the driving data. A network that learns only from data learns those cases poorly, and for end-to-end driving this problem is especially serious.</div>
   <svg id="n9-svg3" class="plot e2one" viewBox="0 0 630 244" width="945" height="366" role="img" aria-label=""></svg>
 </div></div></section>
 
-<section class="plate frame s5 extra" data-scene="modular-or-end-to-end-10" data-name="Slide 138 · Modular or End-to-End?" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Modular or End-to-End?<span class="fsep" aria-hidden="true"></span>What End-to-End Costs</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 138 of 156. Go to a slide">Slide 138 / 156</span></div>
+<section class="plate frame s5 extra" id="cost-4" data-scene="modular-or-end-to-end-10" data-name="Slide 138 · Modular or End-to-End?" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Modular or End-to-End?<span class="fsep" aria-hidden="true"></span>What End-to-End Costs</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 138 of 156. Go to a slide">Slide 138 / 156</span></div>
   <h2>Cost 4: states the expert never showed</h2><div class="fit"><div class="fitin">
   <div class="box e2q"><b>Different states from the expert&rsquo;s:</b> the network learns from the states the expert drove through, but when it drives, the states it reaches differ from the expert&rsquo;s. Today&rsquo;s running example measures what that does.</div>
   <svg id="n9-svg4" class="plot e2one" viewBox="0 0 630 244" width="945" height="366" role="img" aria-label=""></svg>
@@ -5632,7 +5632,7 @@ TERMS.differentiable = {title:"Differentiable", html:"Every part can be trained 
   var c0 = LAP.at(0), sp = [map.X(c0.x), map.Y(c0.y) + 34];
   var jp = inward(R.junction_entry_s_m, 36); var gS = el(svg, "g", {style:"cursor:help"}), gJ = el(svg, "g", {style:"cursor:help"}); tag(gS, sp[0], sp[1], "S"); tag(gJ, jp[0], jp[1], "J");
   card(gS, "S: the start", "Where the lap starts, at 0&nbsp;m. The AV drives counterclockwise and is back here after " + LAP.L.toFixed(1) + "&nbsp;m.");
-  card(gJ, "J: a junction", "A junction at " + Math.round(R.junction_entry_s_m) + "&nbsp;m along the lap. Why Behavior Cloning Fails and Fixing Behavior Cloning use it.");
+  card(gJ, "J: a junction", "A junction at " + Math.round(R.junction_entry_s_m) + "&nbsp;m along the lap. Why the Clone Fails and Fixing the Clone use it.");
   var ja = LAP.at(R.junction_entry_s_m); el(svg, "rect", {x:map.X(ja.x) - 4, y:map.Y(ja.y) - 4, width:8, height:8, fill:C.ink});
   var dot = el(svg, "circle", {r:8, fill:C.ink, stroke:"#fff", "stroke-width":2}), kmax = 0, smax = 0;
   for (var j = 0; j < LAP.n; j++) if (LAP.k[j] > kmax){ kmax = LAP.k[j]; smax = j * LAP.ds; }
