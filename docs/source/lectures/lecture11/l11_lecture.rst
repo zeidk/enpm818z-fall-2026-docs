@@ -386,7 +386,7 @@ by eye, and its arrows and wedges are not to scale.
 What End-to-End Gains
 ~~~~~~~~~~~~~~~~~~~~~
 
-An end-to-end driver is trained as a whole, from the sensors to the output. A 2024 survey lists what that gains over a modular stack; each gain has a price, which the lecture weighs once the clone has shown it.
+An end-to-end driver is trained as a whole, from the sensors to the output. A 2024 survey lists what that gains over a modular stack; each gain has a price, which we weigh once the clone has shown it.
 
 Gain 1: one goal for all parts
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -433,7 +433,7 @@ table", and "that's not economically or technically feasible" (Kendall, 2025).
 Ways to Learn a Driver
 ~~~~~~~~~~~~~~~~~~~~~~
 
-A network that drives has to be trained. It can copy an expert's driving, or learn by trial from a reward, and the field sorts its methods into these two branches.
+A network that drives has to be trained. It can copy an expert's driving, or learn by trial from a reward, and the methods fall into these two branches.
 
 Expert, defined
 ^^^^^^^^^^^^^^^
@@ -1317,7 +1317,7 @@ for training, in four recorded states on turn 1:
 The Clone Drives
 ^^^^^^^^^^^^^^^^
 
-Open loop said the clone steers almost as the expert does. Now the clone
+In open loop, the clone steered almost as the expert does. Now the clone
 drives alone, closed loop, on the 20 test laps.
 
 Closed-loop evaluation
@@ -1427,7 +1427,7 @@ laps of 20. That gap is what the next part explains.
 Why the Clone Fails
 ~~~~~~~~~~~~~~~~~~~
 
-Scoring the clone gave a driver that copies the expert within 0.37° and finishes only 5 of 20 laps. A clone that scores well on recorded data can fail on the road in three ways: its small errors compound, it learns the wrong cause, or it averages two right answers.
+The clone copies the expert within 0.37° and finishes only 5 of 20 laps. A clone that scores well on recorded data can fail on the road in three ways: its small errors compound, it learns the wrong cause, or it averages two right answers.
 
 Where the Error Grows
 ^^^^^^^^^^^^^^^^^^^^^
@@ -1834,7 +1834,7 @@ left, right, or go straight" (Codevilla et al., 2018).
 Fixing the Clone
 ~~~~~~~~~~~~~~~~
 
-The last part gave three causes: the clone drives where the recording never was, learns the wrong cause, and averages two right answers. Each fix targets one cause: data from the states where the clone drifts, or an input that tells two answers apart. Causal confusion has no fix that works on real driving yet.
+We found three causes: the clone drives where the recording never was, learns the wrong cause, and averages two right answers. Each fix targets one cause: data from the states where the clone drifts, or an input that tells two answers apart. Causal confusion has no fix that works on real driving yet.
 
 DAgger
 ^^^^^^
@@ -2450,9 +2450,9 @@ teacher of the part "A Privileged Teacher", was trained with RL.
 Inside the Networks
 -------------------
 
-The last two sections gave ways to train a driver; this one opens the networks
-they train. It first opens NVIDIA's network to show how its features are
-learned, then covers two published end-to-end drivers, TransFuser and UniAD,
+You have seen ways to train a driver. Now we look inside the networks they
+train: first NVIDIA's network, to see how its features are learned, then
+two published end-to-end drivers, TransFuser and UniAD,
 then the models that also read and write text. You see which parts of your stack such a network
 replaces, and which it keeps.
 
@@ -2724,7 +2724,7 @@ hand-designed message between them.
 Vision-Language-Action Models
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The last part gave end-to-end networks that output waypoints. Vision-language-action (VLA) models add language, in and out: they also read and write text. They are the newest driving models, and they add time to every decision.
+The end-to-end networks so far output waypoints. Vision-language-action (VLA) models add language, in and out: they also read and write text. They are the newest driving models, and they add time to every decision.
 
 Vision-language-action model (VLA)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2830,9 +2830,8 @@ this example. A slower answer means more road driven before the next one.
 Scoring a Driver
 ----------------
 
-The last section gave the newest models, and "Scoring the Clone" showed open
-loop and closed loop on our lap. This section applies that lesson to published
-results. It covers why open loop misleads, the benchmarks and NVIDIA's
+You have seen the newest models, and open loop against closed loop on our
+lap. Here we apply that lesson to published results: why open loop misleads, the benchmarks and NVIDIA's
 simulator that score in closed loop, and how GP4 scores your own stack.
 
 Benchmarks and NVIDIA's Simulator
@@ -3054,8 +3053,8 @@ reference.
 Modular or End-to-End?
 ----------------------
 
-Scoring a Driver gave closed-loop scores and showed why open-loop ones
-mislead. This section uses them to compare the two designs: first what
+You now have closed-loop scores, and you know why open-loop ones mislead.
+We use them to compare the two designs: first what
 end-to-end costs, then the two designs side by side and how to compare them
 fairly, then GP5. Your final report evaluates your modular pipeline, and
 end-to-end driving is the optional GP5.

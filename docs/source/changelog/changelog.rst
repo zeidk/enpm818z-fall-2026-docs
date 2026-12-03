@@ -5,10 +5,22 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.57.2: L11 Slides, a Corrected Slide Number and a Label Moved, Not Yet Published (2026-12-03)
+.. dropdown:: v2.57.3: L11 Section Openers Reworded, Not Yet Published (2026-12-03)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 interactive slides and lecture page (not yet published):** the
+     openers of ten sections and parts no longer say that a part or a section
+     "gave", "asks" or "said" something. They state the fact or say what we
+     do next: "We found three causes" where it read "The last part gave three
+     causes".
+
+.. dropdown:: v2.57.2: L11 Slides, a Corrected Slide Number and a Label Moved, Not Yet Published (2026-12-03)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 

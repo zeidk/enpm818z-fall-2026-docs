@@ -1371,7 +1371,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <div class="opener sub">
     <div class="num s1">Section 1 · Part 2</div>
     <h1 class="sectitle">What End-to-End Gains<img class="tocband partband" src="L11_interactive_assets/part_banner_dark.svg" alt=""></h1>
-    <div class="box"><p style="margin:0">An end-to-end driver is trained as a whole, from the sensors to the output. A 2024 survey lists what that gains over a modular stack; each gain has a price, which the lecture weighs once the clone has shown it.</p></div>
+    <div class="box"><p style="margin:0">An end-to-end driver is trained as a whole, from the sensors to the output. A 2024 survey lists what that gains over a modular stack; each gain has a price, which we weigh once the clone has shown it.</p></div>
   </div>
 </section>
 
@@ -1406,7 +1406,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <div class="opener sub">
     <div class="num s1">Section 1 · Part 3</div>
     <h1 class="sectitle">Ways to Learn a Driver<img class="tocband partband" src="L11_interactive_assets/part_banner_dark.svg" alt=""></h1>
-    <div class="box"><p style="margin:0">A network that drives has to be trained. It can copy an expert&rsquo;s driving, or learn by trial from a reward, and the field sorts its methods into these two branches.</p></div>
+    <div class="box"><p style="margin:0">A network that drives has to be trained. It can copy an expert&rsquo;s driving, or learn by trial from a reward, and the methods fall into these two branches.</p></div>
   </div>
 </section>
 
@@ -1547,7 +1547,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <div class="opener">
     <div class="num s2">Section 2</div>
     <h1 class="sectitle">Imitation Learning<img class="tocband secband" src="L11_interactive_assets/cube_banner_blue.jpg" alt=""></h1>
-    <div class="box"><p style="margin:0">Imitation learning trains a driver from an expert&rsquo;s demonstrations. This section trains the clone by behavior cloning, copying the expert&rsquo;s actions, then scores it, shows why it fails and how to fix it, and ends with two other ways to learn from the same demonstrations.</p></div>
+    <div class="box"><p style="margin:0">Imitation learning trains a driver from an expert&rsquo;s demonstrations. We train the clone by behavior cloning, copying the expert&rsquo;s actions, then score it, see why it fails and how to fix it, and end with two other ways to learn from the same demonstrations.</p></div>
   </div>
 </section>
 
@@ -1942,7 +1942,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
     <div class="num s2">Section 2 &middot; Part 4.2</div>
     <h1 class="sectitle">The Clone Drives<img class="tocband subband" src="L11_interactive_assets/part_banner_pink.svg" alt=""></h1>
     <div class="box"><ul class="pl">
-      <li>Open loop said the clone steers almost as the expert does.</li>
+      <li>In open loop, the clone steered almost as the expert does.</li>
       <li>Now the clone drives alone, closed loop, on the 20 test laps.</li>
     </ul></div>
   </div>
@@ -2036,7 +2036,7 @@ table.t tr[data-case]{cursor:pointer}
   <div class="opener sub">
     <div class="num s2">Section 2 · Part 5</div>
     <h1 class="sectitle">Why the Clone Fails<img class="tocband partband" src="L11_interactive_assets/part_banner_dark.svg" alt=""></h1>
-    <div class="box"><p style="margin:0">Scoring the clone gave a driver that copies the expert within 0.37&deg; and finishes only 5 of 20 laps. A clone that scores well on recorded data can fail on the road in three ways: its small errors compound, it learns the wrong cause, or it averages two right answers.</p></div>
+    <div class="box"><p style="margin:0">The clone copies the expert within 0.37&deg; and finishes only 5 of 20 laps. A clone that scores well on recorded data can fail on the road in three ways: its small errors compound, it learns the wrong cause, or it averages two right answers.</p></div>
   </div>
 </section>
 
@@ -2314,7 +2314,7 @@ table.t tr[data-case]{cursor:pointer}
   <div class="opener sub">
     <div class="num s2">Section 2 · Part 6</div>
     <h1 class="sectitle">Fixing the Clone<img class="tocband partband" src="L11_interactive_assets/part_banner_dark.svg" alt=""></h1>
-    <div class="box"><p style="margin:0">The last part gave three causes: the clone drives where the recording never was, learns the wrong cause, and averages two right answers. Each fix targets one cause: data from the states where the clone drifts, or an input that tells two answers apart. Causal confusion has no fix that works on real driving yet.</p></div>
+    <div class="box"><p style="margin:0">We found three causes: the clone drives where the recording never was, learns the wrong cause, and averages two right answers. Each fix targets one cause: data from the states where the clone drifts, or an input that tells two answers apart. Causal confusion has no fix that works on real driving yet.</p></div>
   </div>
 </section>
 
@@ -2725,7 +2725,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <div class="opener">
     <div class="num s4">Section 4</div>
     <h1 class="sectitle">Inside the Networks<img class="tocband secband" src="L11_interactive_assets/cube_banner_blue.jpg" alt=""></h1>
-    <div class="box"><p style="margin:0">The last two sections gave ways to train a driver; this one opens the networks they train. It first opens NVIDIA&rsquo;s network to show how its features are learned, then covers two published end-to-end drivers, TransFuser and UniAD, then the models that also read and write text. You see which parts of your stack such a network replaces, and which it keeps.</p></div>
+    <div class="box"><p style="margin:0">You have seen ways to train a driver. Now we look inside the networks they train: first NVIDIA&rsquo;s network, to see how its features are learned, then two published end-to-end drivers, TransFuser and UniAD, then the models that also read and write text. You see which parts of your stack such a network replaces, and which it keeps.</p></div>
   </div>
 </section>
 
@@ -2737,7 +2737,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <div class="opener sub">
     <div class="num s4">Section 4 · Part 1</div>
     <h1 class="sectitle">How a Network Learns Its Features<img class="tocband partband" src="L11_interactive_assets/part_banner_dark.svg" alt=""></h1>
-    <div class="box"><p style="margin:0">Behavior cloning trains an end-to-end network only on the expert&rsquo;s steering, yet inside it the network learns features such as lane lines. This part opens NVIDIA&rsquo;s network, then trains a small network on our lane, live, to show how.</p></div>
+    <div class="box"><p style="margin:0">Behavior cloning trains an end-to-end network only on the expert&rsquo;s steering, yet inside it the network learns features such as lane lines. We open NVIDIA&rsquo;s network, then train a small network on our lane, live, to see how.</p></div>
   </div>
 </section>
 
@@ -2903,7 +2903,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <div class="opener sub">
     <div class="num s4">Section 4 · Part 3</div>
     <h1 class="sectitle">Vision-Language-Action Models<img class="tocband partband" src="L11_interactive_assets/part_banner_dark.svg" alt=""></h1>
-    <div class="box"><p style="margin:0">The last part gave end-to-end networks that output waypoints. Vision-language-action (VLA) models add language, in and out: they also read and write text. They are the newest driving models, and they add time to every decision.</p></div>
+    <div class="box"><p style="margin:0">The end-to-end networks so far output waypoints. Vision-language-action (VLA) models add language, in and out: they also read and write text. They are the newest driving models, and they add time to every decision.</p></div>
   </div>
 </section>
 
@@ -2970,7 +2970,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <div class="opener">
     <div class="num s5">Section 5</div>
     <h1 class="sectitle">Modular or End-to-End?<img class="tocband secband" src="L11_interactive_assets/cube_banner_blue.jpg" alt=""></h1>
-    <div class="box"><p style="margin:0">Section 4 showed the end-to-end networks in use today. This section asks which design to build. It scores drivers in closed loop, as Section 2 scored the clone on our lap, then lists what end-to-end costs, then compares the two designs fairly.</p></div>
+    <div class="box"><p style="margin:0">Section 4 showed the end-to-end networks in use today. Now we ask which design to build. We score drivers in closed loop, as we scored the clone on our lap, then list what end-to-end costs, then compare the two designs fairly.</p></div>
   </div>
 </section>
 
