@@ -1076,17 +1076,17 @@ Three of the pairs:
      - Heading seen (°)
      - Curvature (1/m)
      - Steering (°)
-   * - 1: a straight stretch, 200 m
+   * - 1: a straight stretch
      - −0.27
      - 0.50
      - 0.0000
      - −0.15
-   * - 2: entering turn 1, 107 m
+   * - 2: entering turn 1
      - −0.15
      - −0.02
      - 0.0020
      - 0.30
-   * - 3: in the middle of turn 1, 122 m
+   * - 3: in the middle of turn 1
      - 0.76
      - −0.91
      - 0.0969

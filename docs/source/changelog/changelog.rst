@@ -5,10 +5,24 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.56.0: L11 Training the Clone Is Clearer, and the Slides Show What Is Live, Not Yet Published (2026-12-02)
+.. dropdown:: v2.56.1: L11 Slides, One "try it" Badge and a Turn Drawn as a Turn, Not Yet Published (2026-12-03)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 interactive slides (not yet published):** the badge in a slide's
+     header reads "try it", and the "try it" marks beside the controls are
+     gone. On "Training the clone", the three lanes are drawn to scale and
+     the third one curves, as the middle of turn 1 does.
+   - **L11 lecture (not yet published):** the table of three pairs under
+     "Training the clone" names each pair without its distance along the
+     lap, as the slide does.
+
+.. dropdown:: v2.56.0: L11 Training the Clone Is Clearer, and the Slides Show What Is Live, Not Yet Published (2026-12-02)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 

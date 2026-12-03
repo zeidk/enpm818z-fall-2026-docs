@@ -449,7 +449,6 @@ table.t.nowrap td, table.t.nowrap th{white-space:nowrap}
 .frame ol.cols2{column-count:2;column-gap:40px} .frame ol.cols2 > li{break-inside:avoid}
 .frame ol.steps > li{margin:2px 0 8px} .frame ol.steps ul{margin:2px 0 0;padding-left:30px} .frame ol.steps ul li{margin:1px 0}
 .fig{display:block;max-width:100%;margin:8px auto;border-radius:6px;background:var(--card)}
-.try{display:inline-block;font-size:20px;font-weight:600;color:var(--on-accent);background:var(--live);border-radius:6px;padding:2px 10px;margin-left:12px;vertical-align:6px;letter-spacing:.02em}
 .opener{display:flex;flex-direction:column;justify-content:center;min-height:590px}
 .opener .num{font-size:28px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .num .secno{display:inline-block;font-variant-numeric:tabular-nums}   /* the section number that runs through random digits: digits of one width, so nothing shifts */
@@ -867,7 +866,7 @@ code.wrap{white-space:normal}
 /* the slide number top right is a button: a click opens the jump box */
 /* the Live badge in a slide's header (see the script): a pill in the text color with a dot that fades and comes back */
 .frame .fhead .livetag{display:inline-flex;align-items:center;align-self:center;gap:6px;margin-left:auto;margin-right:10px;padding:1px 9px 1px 8px;border-radius:999px;
-  background:var(--ink);color:var(--plate);font-size:13px;line-height:1.2;font-weight:600;letter-spacing:.1em;text-transform:uppercase}   /* small on purpose (user, 2026-12-02: "make the live badge smaller"): under the 20 px floor, which check_frames.py skips for it */
+  background:var(--ink);color:var(--plate);font-size:14px;line-height:1.2;font-weight:600;letter-spacing:.03em;white-space:nowrap}   /* small on purpose (user, 2026-12-02: "make the live badge smaller"): under the 20 px floor, which check_frames.py skips for it */
 .frame .fhead .livetag i{display:block;width:6px;height:6px;border-radius:50%;background:var(--livedot);box-shadow:0 0 6px var(--livedot);animation:livepulse 1.6s ease-in-out infinite}
 :root{--livedot:#43BACB} :root[data-theme="dark"]{--livedot:#16798A}   /* the deck's live color, the bright one on the dark pill and the dark one on the light pill */
 @keyframes livepulse{50%{opacity:.35}}
@@ -1259,14 +1258,14 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
 <!-- right after the learning definition (user, 2026-11-27: "slide 6 (end to end driving) should come right after slide 3 (end to end learning)") -->
 <section class="plate frame s1" data-notitle aria-label="End-to-end driving, defined" data-scene="p6" data-name="Slide 5 · Introduction" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Introduction<span class="fsep" aria-hidden="true"></span>The Modular and the End-to-End Driver</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 5 of 156. Go to a slide">Slide 5 / 156</span></div><div class="fit"><div class="fitin">
   <div class="box def"><span class="bt">End-to-end driving</span>&ldquo;We define end-to-end autonomous driving systems as fully <span class="term" data-term="differentiable" data-below>differentiable</span> programs that take raw sensor data as input and produce a plan and/or low-level control actions as output&rdquo; <span class="cite" data-key="chen2024end">[15]</span></div>
-  <div class="ia-btnrow" id="df-btns"><span class="try">try it</span></div>
+  <div class="ia-btnrow" id="df-btns"></div>
   <ul class="pl nolive" id="df-out" style="margin-top:6px"></ul>   <!-- nolive: no orange when a button swaps the text (user, 2026-11-26) -->
 </div></div></section>
 
 <section class="plate frame s1" data-scene="p5" data-name="Slide 6 · Introduction" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Introduction<span class="fsep" aria-hidden="true"></span>The Modular and the End-to-End Driver</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 6 of 156. Go to a slide">Slide 6 / 156</span></div>
   <h2>The modular driver</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">People build and test each of the five steps one at a time: image and points, objects, pose and map, trajectory, commands. You built this stack in GP1 to GP4.</p>
-  <div style="position:relative"><svg id="ts-svg" class="plot" viewBox="-20 -20 1140 425" width="1140" height="425" style="background:none;border:none" role="img" aria-label="The modular stack you built in GP1 to GP4: Sensors, Perception, Localization, Planning, Control, then Steering, throttle, brake, joined by arrows tagged 1 to 5. Below, five small views of one road scene, tagged 1 to 5, each with a short caption. In each, the AV faces right in the lower lane, a gray car is ahead of it in its lane, a gray car is in the upper lane, and a pedestrian stands at the curb. Tag 1, image and points: a shaded wedge ahead of the AV and short rows of dots on the cars and the pedestrian. Tag 2, objects: boxes around the cars and the pedestrian with short arrows. Tag 3, pose and map: an arrow from the AV for its pose and small squares on the objects. Tag 4, trajectory: a line of dots from the AV toward the lead car. Tag 5, commands: a steering wheel and two bars. The selected tag is drawn in teal in the chain and in its view, and its view has a teal frame."></svg><span class="try" style="position:absolute;right:6px;bottom:8px;margin:0">try it</span></div>
+  <div style="position:relative"><svg id="ts-svg" class="plot" viewBox="-20 -20 1140 425" width="1140" height="425" style="background:none;border:none" role="img" aria-label="The modular stack you built in GP1 to GP4: Sensors, Perception, Localization, Planning, Control, then Steering, throttle, brake, joined by arrows tagged 1 to 5. Below, five small views of one road scene, tagged 1 to 5, each with a short caption. In each, the AV faces right in the lower lane, a gray car is ahead of it in its lane, a gray car is in the upper lane, and a pedestrian stands at the curb. Tag 1, image and points: a shaded wedge ahead of the AV and short rows of dots on the cars and the pedestrian. Tag 2, objects: boxes around the cars and the pedestrian with short arrows. Tag 3, pose and map: an arrow from the AV for its pose and small squares on the objects. Tag 4, trajectory: a line of dots from the AV toward the lead car. Tag 5, commands: a steering wheel and two bars. The selected tag is drawn in teal in the chain and in its view, and its view has a teal frame."></svg></div>
 </div></div></section>
 
 <!-- Interactive only: the end-to-end half of the PDF's "Two ways to build a driver" (split, user 2026-11-26) -->
@@ -1429,7 +1428,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
     </div>
     <div>
       <svg id="ia-map" class="plot" viewBox="0 0 400 330" width="330" height="272" style="width:330px;height:272px" role="img" aria-label="Top view of the Town01 lap, a rounded rectangle, with dots for the expert and the clone driving along it."></svg>
-      <div class="row" style="margin:4px 0 0"><span class="try">try it</span></div>
+      <div class="row" style="margin:4px 0 0"></div>
       <div id="ia-cap" class="small" style="display:grid;margin:2px 0 0;font-size:20px;line-height:1.3"><span data-k="2">Test lap 18: 649&nbsp;m after the start, the clone's right wheels reach the lane line. From there the lap counts as not finished (red ring).</span><span data-k="3">Test lap 18: the expert finishes the lap; the clone leaves its lane after 649&nbsp;m. Why it drifts: <span class="go" data-go="p33" tabindex="0">the part Why the Clone Fails</span>.</span></div>
     </div>
   </div>
@@ -1543,7 +1542,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
 
 <section class="plate frame s2" data-scene="p16" data-name="Slide 25 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>The Expert and Its Recording</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 25 of 156. Go to a slide">Slide 25 / 156</span></div>
   <h2>Who the expert is</h2><div class="fit"><div class="fitin">
-  <p class="goal" style="margin:0 0 6px">In our example the expert is a program. On real roads, as in NVIDIA&rsquo;s 2016 work, it is a human driver. The table compares the two.<span class="try">try it</span></p>
+  <p class="goal" style="margin:0 0 6px">In our example the expert is a program. On real roads, as in NVIDIA&rsquo;s 2016 work, it is a human driver. The table compares the two.</p>
   <table class="t tight" id="who-tbl" style="font-size:25px;line-height:1.2">
     <tr><th style="width:17%"></th><th style="width:36%">Our example</th><th>NVIDIA, 2016 <span class="cite" data-key="bojarski2016end">[6]</span></th></tr>
     <tr data-k="0"><td>Who drives</td><td>a program we wrote, not CARLA&rsquo;s autopilot</td><td>human drivers, told to &ldquo;drive as they usually do&rdquo;</td></tr>
@@ -1571,7 +1570,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
     </ul>
     <div>
       <svg id="tc-svg" class="plot" viewBox="0 0 500 346" width="500" height="346" role="img" aria-label="Two cars seen from above, side by side and to scale, on curves of the same radius r. Car A has a 2.6 meter wheelbase, car B a 3.0 meter wheelbase. Each car's front wheels are turned by the angle that follows the curve, and a dashed line shows the path of its rear axle. Below each car: its wheel angle, larger for car B, and 1 over r, the same for both. A slider sets r."></svg>
-      <div class="row" style="margin:4px 0 0"><span class="lbl" style="min-width:150px">radius r (m)</span><input type="range" id="tc-r" min="10" max="100" step="1" value="20" style="width:240px"><span class="try">try it</span></div>
+      <div class="row" style="margin:4px 0 0"><span class="lbl" style="min-width:150px">radius r (m)</span><input type="range" id="tc-r" min="10" max="100" step="1" value="20" style="width:240px"></div>
       <p class="small" style="margin:6px 0 0">Wheel angle = atan(wheelbase / r). Wheelbases chosen for this example; cars to scale.</p>
     </div>
   </div>
@@ -1609,7 +1608,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
 <section class="plate frame s2" id="bc-step-1" data-scene="p18" data-name="Slide 29 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>The Expert and Its Recording</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 29 of 156. Go to a slide">Slide 29 / 156</span></div>
   <h2>Step 1: record the expert</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">Behavior cloning turns an expert&rsquo;s driving into a policy in four steps. First the expert drives, and every 0.05&nbsp;s the recording stores the observation and the expert&rsquo;s steering. Snapshot at 200&nbsp;m: offset &minus;0.27&nbsp;m, heading +0.5&deg;, curvature 0; steering &minus;0.15&deg;.</p>
-  <div class="bc-row" style="margin:0 0 6px"><div class="bsstrip" aria-label="behavior cloning, step 1 of 4"><span class="bsc on">1 Record</span><span class="bsa">&rarr;</span><span class="bsc">2 Pair</span><span class="bsa">&rarr;</span><span class="bsc">3 Fit</span><span class="bsa">&rarr;</span><span class="bsc">4 Deploy</span></div><button id="bs1-play" style="margin-left:auto">Play</button><span class="try">try it</span></div>
+  <div class="bc-row" style="margin:0 0 6px"><div class="bsstrip" aria-label="behavior cloning, step 1 of 4"><span class="bsc on">1 Record</span><span class="bsa">&rarr;</span><span class="bsc">2 Pair</span><span class="bsa">&rarr;</span><span class="bsc">3 Fit</span><span class="bsa">&rarr;</span><span class="bsc">4 Deploy</span></div><button id="bs1-play" style="margin-left:auto">Play</button></div>
   <div style="width:760px;margin:0 auto"><svg id="bs1-svg" class="plot" viewBox="0 0 600 330" width="760" height="418" role="img" aria-label="A lane seen from above, the last 24 meters before 200 meters along the lap; the expert's AV drives along it, with a mark at every eighth recorded sample (every 0.4 seconds). At 200 meters, the sample lights up with what the AV observed, an offset of minus 0.27 meters, a heading of plus 0.5 degrees and a curvature of 0, and the expert's steering, minus 0.15 degrees."></svg></div>
 </div></div></section>
 
@@ -1639,7 +1638,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
 <section class="plate frame s2 extra" id="bc-step-4" data-scene="imitation-learning-13" data-name="Slide 32 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>The Expert and Its Recording</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 32 of 156. Go to a slide">Slide 32 / 156</span></div>
   <h2>Step 4: deploy the clone</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The clone steers with no expert, so its own steering decides what it observes next. The loop runs every 0.05&nbsp;s. An object detector&rsquo;s output never changes the next image it gets; the clone&rsquo;s steering changes its next observation.</p>
-  <div class="bc-row" style="margin:0 0 6px"><div class="bsstrip" aria-label="behavior cloning, step 4 of 4"><span class="bsc">1 Record</span><span class="bsa">&rarr;</span><span class="bsc">2 Pair</span><span class="bsa">&rarr;</span><span class="bsc">3 Fit</span><span class="bsa">&rarr;</span><span class="bsc on">4 Deploy</span></div><button id="bs4-play" style="margin-left:auto">Play</button><span class="try">try it</span></div>
+  <div class="bc-row" style="margin:0 0 6px"><div class="bsstrip" aria-label="behavior cloning, step 4 of 4"><span class="bsc">1 Record</span><span class="bsa">&rarr;</span><span class="bsc">2 Pair</span><span class="bsa">&rarr;</span><span class="bsc">3 Fit</span><span class="bsa">&rarr;</span><span class="bsc on">4 Deploy</span></div><button id="bs4-play" style="margin-left:auto">Play</button></div>
   <div style="width:740px;margin:0 auto"><svg id="bs4-svg" class="plot" viewBox="0 0 600 330" width="740" height="407" role="img" aria-label="The closed loop, four boxes joined by arrows: the AV on the road, 0.94 meters off center; the observation from the detector; the clone's policy; its steering, minus 0.94 degrees; and back to the AV, which 0.4 seconds later is 0.97 meters off center, the clone's next observation. No expert is in the loop."></svg></div>
 </div></div></section>
 
@@ -1663,7 +1662,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
       <li>The AV drives at 8&nbsp;m/s (about 29&nbsp;km/h), chosen for this example.</li>
     </ul>
   </div>
-  <div class="row" style="margin:6px 0 0"><span class="lbl" style="min-width:150px">distance (m)</span><input type="range" id="rd-s" min="0" max="1442" step="1" value="0" style="width:420px"><button id="rd-play">Play</button><button id="rd-sharp">Sharpest turn</button><button id="rd-jbtn">Junction J</button><span class="try">try it</span></div>
+  <div class="row" style="margin:6px 0 0"><span class="lbl" style="min-width:150px">distance (m)</span><input type="range" id="rd-s" min="0" max="1442" step="1" value="0" style="width:420px"><button id="rd-play">Play</button><button id="rd-sharp">Sharpest turn</button><button id="rd-jbtn">Junction J</button></div>
   <p style="margin:4px 0 0" id="rd-out"></p>
 </div></div></section>
 
@@ -1671,7 +1670,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <h2>The lane and the sharpest turn, to scale</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The lane and the sharpest turn are drawn to scale. A wheel leaves the lane when the AV&rsquo;s center is 1.0&nbsp;m from the lane center, and turn 1 needs 16.5&deg; of steering.</p>
   <svg id="n14-svg" class="plot" viewBox="0 0 1100 330" width="940" height="282" role="img" aria-label="Left: a lane seen from above, 4.0 meters wide, with the AV, 2.0 meters wide, in it and 1.0 meter of room on each side; a light gray AV sits 1.0 meter from the lane center, where its wheel is on the lane line. Right: turn 1, the sharpest, a left turn of radius 9.8 meters, with the AV in the middle of it, its front wheels turned 16.5 degrees and a line for the radius."></svg>
-  <div class="row" style="margin:4px 0 0"><span class="lbl" style="min-width:200px">AV offset (m)</span><input type="range" id="n14-e" min="-1.6" max="1.6" step="0.05" value="0" style="width:420px"><span class="try">try it</span></div>
+  <div class="row" style="margin:4px 0 0"><span class="lbl" style="min-width:200px">AV offset (m)</span><input type="range" id="n14-e" min="-1.6" max="1.6" step="0.05" value="0" style="width:420px"></div>
   <p style="margin:2px 0 4px" id="n14-out"></p>
   <ul class="pl" id="n14-list" style="margin:0;font-size:25px;line-height:1.3">
     <li><span class="tg">1</span>: the lane is 4.0&nbsp;m wide and the AV 2.0&nbsp;m wide (chosen), so a wheel leaves the lane when the AV&rsquo;s center is more than (4.0 &minus; 2.0) / 2 = 1.0&nbsp;m from the lane center.</li>
@@ -1700,7 +1699,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
     </div>
     <div>
       <svg id="ex-svg" class="plot" viewBox="0 0 590 330" width="590" height="330" role="img" aria-label="The AV on a lane that goes straight and then turns left. Blue: the lane center up to 2.4 meters ahead, with a dot at its end, labeled with the curve term. Green: a bar behind the AV from the lane center to the AV, labeled with the offset term. Purple: the heading term, labeled at the AV's nose. The front wheels are turned by the sum. Below, three bars add the terms one after the other: the blue curve term from zero, then the green offset term and the purple heading term, each starting where the last one ended; a black line marks the wheel angle. The zoomed view shows the heading error and the wheel angle as arcs."></svg>
-      <div class="row" style="margin:2px 0"><span class="lbl" style="min-width:190px;font-size:22px">curve radius (m)</span><input type="range" id="ex-r" min="9.8" max="100" step="0.1" value="9.8" style="width:270px"><span class="try">try it</span></div>
+      <div class="row" style="margin:2px 0"><span class="lbl" style="min-width:190px;font-size:22px">curve radius (m)</span><input type="range" id="ex-r" min="9.8" max="100" step="0.1" value="9.8" style="width:270px"></div>
       <div class="row" style="margin:2px 0"><span class="lbl" style="min-width:190px;font-size:22px">offset (m)</span><input type="range" id="ex-e" min="-1" max="1" step="0.05" value="0.5" style="width:270px"></div>
       <div class="row" style="margin:2px 0"><span class="lbl" style="min-width:190px;font-size:22px">heading error (&deg;)</span><input type="range" id="ex-p" min="-5" max="5" step="0.5" value="2" style="width:270px"></div>
     </div>
@@ -1761,7 +1760,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <h2>What the clone sees</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin-bottom:2px">The clone sees the lane through a noisy lane detector. The expert reads the true state (<span class="term" data-term="privileged"><b>privileged information</b></span>, known only to the simulator).</p>
   <svg id="nd-svg" class="plot" viewBox="0 0 1100 215" width="1100" height="215" role="img" aria-label="Offset from the lane center in meters against time in seconds, for 20 seconds of the expert's recorded lap. A dark line is the true offset, staying within about 0.5 meters. A rust line is what the detector reports, the true offset plus noise; it spreads wider as the slider's noise grows."></svg>
-  <div class="row" style="margin:2px 0 0"><span class="lbl" style="min-width:210px">offset noise &sigma; (m)</span><input type="range" id="nd-sigma" min="0" max="0.6" step="0.01" value="0.35" style="width:380px"><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0 0"><span class="lbl" style="min-width:210px">offset noise &sigma; (m)</span><input type="range" id="nd-sigma" min="0" max="0.6" step="0.01" value="0.35" style="width:380px"></div>
   <p class="small" style="margin:0 0 2px"><i class="sw2" style="background:var(--c-expert)"></i>true offset (expert) <i class="sw2" style="background:var(--c-clone);margin-left:18px"></i>reported offset (clone). The recorded noise is scaled by &sigma;; 0.35 is chosen.</p>
   <table class="t tight nowrap" style="table-layout:fixed">
     <tr><th style="width:24%">Input</th><th style="width:30%">The expert reads</th><th>The clone reads</th></tr>
@@ -1776,7 +1775,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <h2>Five readings of one true offset</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The detector gives a different number on each of five steps in a row, for one true offset. The noise slider sets how far the readings spread.</p>
   <svg id="n18-svg" class="plot" viewBox="0 0 1100 284" width="1100" height="284" role="img" aria-label="Two lanes side by side seen from above, with a dashed line at plus and minus 1.0 meter. Left, tag 1: the expert's AV and one dark bar, the true offset, about minus 0.05 meters. Right, tag 2: the clone's AV and five rust bars, the detector's five readings of that offset, spread over about 0.5 meters, with a pale band of plus and minus 0.35 meters. Offsets are stretched three times."></svg>
-  <div class="row" style="margin:2px 0"><span class="lbl" style="min-width:290px">detector noise &sigma; (m)</span><input type="range" id="n18-sg" min="0" max="0.6" step="0.01" value="0.35" style="width:380px"><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0"><span class="lbl" style="min-width:290px">detector noise &sigma; (m)</span><input type="range" id="n18-sg" min="0" max="0.6" step="0.01" value="0.35" style="width:380px"></div>
   <ul class="pl" id="n18-list" style="margin:0;font-size:25px;line-height:1.3">
     <li><span class="tg">1</span>: the expert reads the true offset, about <span id="n18-v1"></span>&nbsp;m.</li>
     <li><span class="tg">2</span>: the clone&rsquo;s detector reported <span id="n18-v2"></span>&nbsp;m on five steps in a row (0.05&nbsp;s apart, run 6, 200&nbsp;m along the lap). The pale band is &plusmn; <span id="n18-v3"></span>&nbsp;m of the 1.0&nbsp;m of room (<span id="n18-v4"></span>).</li>
@@ -1793,7 +1792,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <table class="t tight nowrap" id="n19-tbl" style="margin-top:4px;font-size:25px">
     <tr><th>Pair</th><th>offset seen (m)</th><th>heading seen (&deg;)</th><th>curvature (1/m)</th><th>steering (&deg;)</th></tr>
   </table>
-  <svg id="n19-svg" class="plot" viewBox="0 0 1100 181" width="1090" height="179" style="display:block;margin:0 auto" role="img" aria-label="Three short lanes side by side, one for each row of the table, drawn straight. Each shows the AV where its row was recorded: tag 1, a straight stretch, the AV a little right of the lane center; tag 2, entering turn 1, the AV near the center; tag 3, in the middle of turn 1, the AV left of the center with its front wheels turned about 15 degrees left. Click a row or an AV to light both."></svg>
+  <svg id="n19-svg" class="plot" viewBox="0 0 1100 181" width="1090" height="179" style="display:block;margin:0 auto" role="img" aria-label="Three short stretches of the lane seen from above, side by side and to scale, one for each row of the table. Each shows the AV where its row was recorded: tag 1, a straight stretch, the AV a little right of the lane center; tag 2, entering turn 1, where the lane is still almost straight, the AV near the center; tag 3, in the middle of turn 1, where the lane curves to the left with a radius of about 10 meters, the AV left of the center with its front wheels turned about 15 degrees left. Solid lines are the lane's edges; dashed lines are 1 meter from the lane center. Click a row or an AV to light both."></svg>
   <p class="small" style="margin:4px 0 0;font-size:22px;line-height:1.3">Least squares has a closed form: no gradient descent. <a href="https://enpm818z-fall-2026-docs.readthedocs.io/en/latest/lectures/lecture11/l11_lecture.html#l11-more-least-squares" target="_blank" rel="noopener">More detail: the least-squares solution</a></p>
 </div></div></section>
 
@@ -1807,7 +1806,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
     <tr><td>curvature ahead (m)</td><td id="wt-e2"></td><td id="wt-c2"></td><td id="wt-r2"></td><td id="wt-b2"></td></tr>
   </table>
   <p class="small" style="margin:4px 0">Ratio: clone divided by expert. The curvature weight of the expert is the 2.9&nbsp;m wheelbase. Step 3 of behavior cloning (<span class="go" data-go="bc-step-3">slide 31</span>) gives the weights of the clone trained at detector noise 0.35&nbsp;m with their signs and in degrees: \(w_3 = 2.58\,\textsf{m} \times 57.3 = 148\,{}^\circ\!\cdot\textsf{m}\). Bars: <i class="sw2" style="background:var(--c-expert)"></i>expert, <i class="sw2" style="background:var(--c-clone)"></i>clone.</p>
-  <div class="row" style="margin:2px 0"><span class="lbl" style="min-width:250px">detector noise &sigma; (m)</span><input type="range" id="wt-sig" min="0" max="12" step="1" value="8" style="width:380px"><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0"><span class="lbl" style="min-width:250px">detector noise &sigma; (m)</span><input type="range" id="wt-sig" min="0" max="12" step="1" value="8" style="width:380px"></div>
   <p class="small" style="margin:0 0 4px">The deck's clone has &sigma; = 0.35 (chosen for this example). Each noise level is its own training run, with the same seed.</p>
   <div class="box"><span id="wt-msg"></span></div>
 </div></div></section>
@@ -1816,7 +1815,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <h2>One state, two drivers</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">Both drivers start in the same state, left of the lane center. The expert steers back to the center, and the clone&rsquo;s smaller offset weight leaves it off to the side.</p>
   <svg id="n21-svg" class="plot" viewBox="0 0 1100 360" width="960" height="314" role="img" aria-label="Two lanes one under the other, seen from above, with a dashed line at plus and minus 1.0 meter. Tag 1: the expert's AV starts 0.5 meters left of the center and its path returns to the center within 4 seconds. Tag 2: the clone's AV starts at the same place and its path stays about 0.46 meters left of the center. A light gray AV marks where each is after 4 seconds. Offsets are stretched two times."></svg>
-  <div class="row" style="margin:2px 0"><span class="lbl" style="min-width:250px">start offset (m)</span><input type="range" id="n21-e" min="0.1" max="1" step="0.05" value="0.5" style="width:380px"><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0"><span class="lbl" style="min-width:250px">start offset (m)</span><input type="range" id="n21-e" min="0.1" max="1" step="0.05" value="0.5" style="width:380px"></div>
   <ul class="pl" id="n21-list" style="margin:0;font-size:25px;line-height:1.3">
     <li>Both start <span id="n21-e0"></span>&nbsp;m left of the center (chosen 0.5&nbsp;m), with no gusts and no detector noise, and drive 4&nbsp;s. <span class="tg">1</span>: the expert steers (<span id="n21-a"></span>)&deg; right.</li>
     <li><span class="tg">2</span>: the clone&rsquo;s offset weight gives <span id="n21-b"></span>.</li>
@@ -1853,7 +1852,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
     <li>the clone's steering differs from the expert's by <b><span id="ol-err"></span>&deg;</b> on average;</li>
     <li id="ol-steer"></li>
   </ul>
-  <div class="row" style="margin:4px 0"><span class="lbl" style="min-width:250px">turn radius (m)</span><input type="range" id="ol-r" min="9.8" max="100" step="0.1" value="9.8" style="width:380px"><span class="try">try it</span></div>
+  <div class="row" style="margin:4px 0"><span class="lbl" style="min-width:250px">turn radius (m)</span><input type="range" id="ol-r" min="9.8" max="100" step="0.1" value="9.8" style="width:380px"></div>
   <p class="small" style="margin:0 0 4px">The radius is chosen for this example; the sharpest turn of the lap is 9.8&nbsp;m. Bars to scale: <i class="sw2" style="background:var(--c-expert)"></i>steering the turn needs, <i class="sw2" style="background:var(--c-clone)"></i>the clone's error.</p>
   <div id="ol-bars"></div>
 </div></div></section>
@@ -1888,7 +1887,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
 
 <section class="plate frame s2" data-notitle aria-label="Closed-loop evaluation, defined" data-scene="p74" data-name="Slide 51 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Scoring the Clone<span class="fsep" aria-hidden="true"></span>The Clone Drives</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 51 of 156. Go to a slide">Slide 51 / 156</span></div><div class="fit"><div class="fitin">
   <div class="box def" style="margin:0 0 8px"><span class="bt">Closed-loop evaluation</span>The policy drives: its outputs move the AV, and the AV's new state gives the next input. It is scored on what happens: route completed, collisions, rules broken.</div>
-  <div class="row" style="margin:4px 0"><button id="cl-open">Open loop</button><button id="cl-closed">Closed loop</button><button id="cl-both" class="on">Both</button><span class="try">try it</span></div>
+  <div class="row" style="margin:4px 0"><button id="cl-open">Open loop</button><button id="cl-closed">Closed loop</button><button id="cl-both" class="on">Both</button></div>
   <table class="t" id="cl-table" style="font-size:25px">
     <tr><th style="width:18%"></th><th style="width:41%">Open loop</th><th style="width:41%">Closed loop</th></tr>
     <tr><td>Next input</td><td>the recorded one</td><td>the result of the policy's own action</td></tr>
@@ -1901,7 +1900,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
 <section class="plate frame s2 extra" data-scene="imitation-learning-33" data-name="Slide 52 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Scoring the Clone<span class="fsep" aria-hidden="true"></span>The Clone Drives</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 52 of 156. Go to a slide">Slide 52 / 156</span></div>
   <h2>Where the next input comes from</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">Open loop and closed loop differ in one thing: where the policy&rsquo;s next input comes from. Switch between the two modes to see the difference.</p>
-  <div class="row" style="margin:0 0 6px"><button id="lp-open" class="on">Open loop</button><button id="lp-closed">Closed loop</button><button id="lp-play">Play</button><span class="try">try it</span></div>
+  <div class="row" style="margin:0 0 6px"><button id="lp-open" class="on">Open loop</button><button id="lp-closed">Closed loop</button><button id="lp-play">Play</button></div>
   <svg id="lp-svg" class="plot" viewBox="0 0 1168 300" style="width:100%;height:auto" role="img" aria-label="A loop diagram that switches between two modes. Open loop: a recorded input goes into the policy, and the policy's output goes to a box that compares it with the expert's output; it never moves the AV. Closed loop: the policy's output moves the AV, the AV's new position gives the next input, which goes back into the policy, and what happens is scored."></svg>
   <p id="lp-cap" style="margin:6px 0 0"></p>
 </div></div></section>
@@ -1940,7 +1939,7 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <h2>The clone on the 20 test laps</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The clone drives all 20 test laps, and 15 of them end with a wheel leaving the lane.</p>
   <div style="display:flex;gap:12px;align-items:flex-start"><div style="flex:none" data-hint="click a bar to read its lap"><svg id="tl-svg" class="plot" viewBox="0 0 800 266" width="800" height="266" style="flex:none" role="img" aria-label="One bar per test lap, 1 to 20: the distance along the lap before a wheel leaves the lane. A lap that finished is a full green bar; a lap that left the lane is a shorter red bar."></svg></div><svg id="tl-map" class="plot" viewBox="0 0 280 250" width="280" height="250" style="flex:none" role="img" aria-label="Top view of the whole lap. A red dot marks the place where a wheel left the lane on each test lap that failed; the lap you pick has a ring."></svg></div>
-  <div class="bc-row" id="tl-btns"><span class="try">try it</span></div>
+  <div class="bc-row" id="tl-btns"></div>
   <p class="small" style="margin:4px 0 2px"><i class="sw2" style="background:var(--ok)"></i>finished the lap <i class="sw2" style="background:var(--bad);margin-left:16px"></i>a wheel left the lane at the bar's height.</p>
   <p style="margin:4px 0 0" id="tl-out"></p>
   <p class="small" style="margin:2px 0 0">Each test lap has new gusts and new detector noise. The lap on the previous slide, test lap 18, is the median of the 15 failures. This is one training run: the ten runs in the DAgger part of Fixing the Clone finish 2 to 9 of 20.</p>
@@ -1986,7 +1985,7 @@ table.t tr[data-case]{cursor:pointer}
   <h2>The clone's error grows with the offset</h2><div class="fit"><div class="fitin">
   <p class="goal" id="p20-goal"></p>
   <svg id="p20-svg" class="plot" viewBox="0 0 1168 296" width="1168" height="296" role="img" aria-label="Bar chart. The average size of a driver's steering error in degrees for five ranges of how far the AV really is from the lane center. For the clone: 0.00 to 0.25 m, 0.44; 0.25 to 0.50 m, 1.09; 0.50 to 0.75 m, 1.78; 0.75 to 1.00 m, 2.41; 1.00 to 1.60 m, 3.16. Buttons switch to a DAgger clone."></svg>
-  <div class="row" style="margin:8px 0 0"><span id="p20-b"></span><button id="p20-again">Draw again</button><span class="try">try it</span></div>
+  <div class="row" style="margin:8px 0 0"><span id="p20-b"></span><button id="p20-again">Draw again</button></div>
   <p class="ce-ro" id="p20-ro"></p>
 </div></div></section>
 
@@ -1995,7 +1994,7 @@ table.t tr[data-case]{cursor:pointer}
   <p class="goal" style="margin:0 0 6px">Four starting offsets show the same result. If the AV holds the expert&rsquo;s steering for 18&nbsp;m, it comes back more than if it holds the clone&rsquo;s, which steers back less.</p>
   <svg id="n29-svg" class="plot" viewBox="0 0 1100 406" width="940" height="347" style="background:none;border:none" role="img" aria-label="Four strips of one lane, tagged 1 to 4, each with the AV at a different offset to the left of the lane center: 0.125, 0.375, 0.625 and 0.875 meters, offsets stretched two times. In each, a dashed dark line is the path if the AV holds the expert's steering for 18 meters, and a rust line the same for the clone, which steers back less. The rust path ends farther from the dashed one the larger the offset: 0.43, 1.06, 1.72 and 2.32 meters apart."></svg>
   <p style="margin:2px 0 0;font-size:25px;line-height:1.3;min-height:100px" id="n29-txt"></p>
-  <div class="row" style="margin:4px 0 0"><button id="n29-again">Hold the steering for 18 m</button><span class="try">try it</span></div>
+  <div class="row" style="margin:4px 0 0"><button id="n29-again">Hold the steering for 18 m</button></div>
 </div></div></section>
 
 <section class="plate frame s2" data-scene="p37" data-name="Slide 61 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>Why the Clone Fails<span class="fsep" aria-hidden="true"></span>Where the Error Grows</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 61 of 156. Go to a slide">Slide 61 / 156</span></div>
@@ -2013,7 +2012,7 @@ table.t tr[data-case]{cursor:pointer}
     <div>
       <svg id="p21-svg" class="plot" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Top view of one lane, 4.0 m wide, with the AV drawn to scale. As the lit step advances, the AV drifts from near the lane center toward the lane edge, and a line follows its path."></svg>
       <p class="ce-ro" id="p21-ro" style="min-height:66px;font-size:25px"></p>
-      <div class="row" style="margin:4px 0 0"><button id="p21-back">Back</button><button id="p21-next">Next</button><button id="p21-play">Play</button><span class="try">try it</span></div>
+      <div class="row" style="margin:4px 0 0"><button id="p21-back">Back</button><button id="p21-next">Next</button><button id="p21-play">Play</button></div>
     </div>
   </div>
 </div></div></section>
@@ -2033,7 +2032,7 @@ table.t tr[data-case]{cursor:pointer}
   <svg id="p22-svg" class="plot" viewBox="0 0 1168 270" width="1000" height="231" role="img" aria-label="Two histograms of the true offset from the lane center, from minus 1.6 to plus 1.6 m. Tag 1, dark: the expert's recorded lap, a narrow peak around zero. Tag 2: the chosen driver's 20 test laps, wide and flat. Bars beyond the chosen limit are drawn solid; bars inside it are faded."></svg>
   <p class="ce-key"><span class="tg">1</span>the expert's recorded lap, the training data;<span class="tg">2</span><span id="p22-who">the clone's test laps</span>. Solid bars lie beyond the limit.</p>
   <div class="row" style="margin:6px 0 0"><span id="p22-b"></span></div>
-  <div class="row" style="margin:2px 0 0"><span class="lbl" style="min-width:150px">limit ± (m)</span><input type="range" id="p22-lim" min="0" max="14" step="1" value="5" data-labels='["0.1","0.2","0.3","0.4","0.5","0.6","0.7","0.8","0.9","1.0","1.1","1.2","1.3","1.4","1.5"]' style="width:360px"><button id="p22-again">Draw again</button><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0 0"><span class="lbl" style="min-width:150px">limit ± (m)</span><input type="range" id="p22-lim" min="0" max="14" step="1" value="5" data-labels='["0.1","0.2","0.3","0.4","0.5","0.6","0.7","0.8","0.9","1.0","1.1","1.2","1.3","1.4","1.5"]' style="width:360px"><button id="p22-again">Draw again</button></div>
   <p class="ce-ro" id="p22-ro"></p>
 </div></div></section>
 
@@ -2041,7 +2040,7 @@ table.t tr[data-case]{cursor:pointer}
   <h2>Where the expert's recording ends</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin-bottom:2px">The expert&rsquo;s recording covers only offsets within &plusmn;0.61&nbsp;m of the lane center. The clone drives at offsets the recording never shows, up to the 1.0&nbsp;m where a wheel leaves the lane.</p>
   <div data-hint="drag the slider to move the AV"><svg id="n31b-svg" class="plot" viewBox="0 0 1100 214" width="1100" height="214" style="background:none;border:none" role="img" aria-label="A strip of the lane, offsets stretched two times, with the clone's AV at the offset you set. A shaded band in the middle, from minus 0.61 to plus 0.61 meters, is the range the expert's recording covers. Outside it is the range with no examples, up to the dashed lines at plus and minus 1.0 meter, where a wheel leaves the lane."></svg></div>
-  <div class="row" style="margin:2px 0 0"><span class="lbl" style="min-width:250px">AV offset (m), left +</span><input type="range" id="n31b-e" min="-1.6" max="1.6" step="0.05" value="0.3" style="width:420px"><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0 0"><span class="lbl" style="min-width:250px">AV offset (m), left +</span><input type="range" id="n31b-e" min="-1.6" max="1.6" step="0.05" value="0.3" style="width:420px"></div>
   <p style="margin:4px 0 0;font-size:25px;line-height:1.3;min-height:100px" id="n31b-txt"></p>
 </div></div></section>
 
@@ -2057,7 +2056,7 @@ table.t tr[data-case]{cursor:pointer}
   <h2>How big the noise is next to the lane</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The detector&rsquo;s noise is wider than the spread of the real offset, so most of what the detector reports is noise. The slider sets the noise.</p>
   <svg id="n33-svg" class="plot" viewBox="0 0 1100 318" width="1100" height="318" style="background:none;border:none" role="img" aria-label="One strip of the lane, offsets stretched 1.6 times, with the AV on the left. Beside it, tag 1 marks a dark band, the spread of the true offset in the recording, plus and minus 0.154 meters, and tag 2 a wider rust band, the spread of the offset the detector reports, plus and minus 0.389 meters at the chosen noise. Dashed lines mark the 1.0 meter limit. Under the strip a bar compares the squares of the two spreads: 16 percent real offset, 84 percent everything else."></svg>
-  <div class="row" style="margin:2px 0 0"><span class="lbl" style="min-width:230px">detector noise &sigma; (m)</span><input type="range" id="n33-sig" min="0" max="12" step="1" value="8" data-labels='["0.05","0.075","0.10","0.117","0.15","0.20","0.25","0.30","0.35","0.40","0.45","0.50","0.60"]' style="width:360px"><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0 0"><span class="lbl" style="min-width:230px">detector noise &sigma; (m)</span><input type="range" id="n33-sig" min="0" max="12" step="1" value="8" data-labels='["0.05","0.075","0.10","0.117","0.15","0.20","0.25","0.30","0.35","0.40","0.45","0.50","0.60"]' style="width:360px"></div>
   <p style="margin:4px 0 0;font-size:25px;line-height:1.3" id="n33-txt"></p>
   <p class="small" style="margin:2px 0 0">The deck's clone has &sigma; = 0.35 (chosen for this example). Each noise level is its own training run.</p>
 </div></div></section>
@@ -2079,7 +2078,7 @@ table.t tr[data-case]{cursor:pointer}
       <div class="ce-ro" id="p24-ro" style="font-size:25px"></div>
     </div>
   </div>
-  <div class="row" style="margin:6px 0 0"><span class="lbl" style="min-width:150px">detector noise (m)</span><input type="range" id="p24-sig" min="0" max="12" step="1" value="8" data-labels='["0.05","0.075","0.10","0.117","0.15","0.20","0.25","0.30","0.35","0.40","0.45","0.50","0.60"]' style="width:400px"><button id="p24-again">Draw again</button><span class="try">try it</span></div>
+  <div class="row" style="margin:6px 0 0"><span class="lbl" style="min-width:150px">detector noise (m)</span><input type="range" id="p24-sig" min="0" max="12" step="1" value="8" data-labels='["0.05","0.075","0.10","0.117","0.15","0.20","0.25","0.30","0.35","0.40","0.45","0.50","0.60"]' style="width:400px"><button id="p24-again">Draw again</button></div>
   <p class="docs" style="margin-top:10px">More detail: <a href="https://enpm818z-fall-2026-docs.readthedocs.io/en/latest/lectures/lecture11/l11_lecture.html#l11-more-noise-shrinks-weight" target="_blank" rel="noopener">the size of the effect, by hand</a></p>
 </div></div></section>
 
@@ -2124,7 +2123,7 @@ table.t tr[data-case]{cursor:pointer}
       <div class="ce-ro" id="p26-ro" style="font-size:25px"></div>
     </div>
   </div>
-  <div class="row" style="margin:6px 0 0"><span class="lbl" style="min-width:150px">horizon T (steps)</span><input type="range" id="p26-T" min="0" max="8" step="1" value="8" style="width:300px"><span class="lbl" style="min-width:90px;margin-left:16px">&epsilon;</span><input type="range" id="p26-e" min="0" max="4" step="1" value="2" data-labels='["0.001","0.003","0.01","0.03","0.1"]' style="width:260px"><span class="try">try it</span></div>
+  <div class="row" style="margin:6px 0 0"><span class="lbl" style="min-width:150px">horizon T (steps)</span><input type="range" id="p26-T" min="0" max="8" step="1" value="8" style="width:300px"><span class="lbl" style="min-width:90px;margin-left:16px">&epsilon;</span><input type="range" id="p26-e" min="0" max="4" step="1" value="2" data-labels='["0.001","0.003","0.01","0.03","0.1"]' style="width:260px"></div>
   <p class="docs" style="margin-top:12px">More detail: <a href="https://enpm818z-fall-2026-docs.readthedocs.io/en/latest/lectures/lecture11/l11_lecture.html#l11-more-bc-bound" target="_blank" rel="noopener">the theorem, as the paper states it</a></p>
 </div></div></section>
 
@@ -2185,7 +2184,7 @@ table.t tr[data-case]{cursor:pointer}
   <p class="goal" style="margin:0 0 6px">At junction J the route can go left or straight, and the camera image is the same for both.</p>
   <div style="display:flex;gap:22px;align-items:flex-start">
     <div style="flex:none;width:560px"><svg id="jn-svg" class="plot" viewBox="0 0 580 410" style="width:560px;display:block" role="img" aria-label="Top view of junction J, to scale. A lane comes from the left and goes straight on to the right, tagged 1. A second lane turns left and goes up, tagged 2. An AV drives along the chosen path. When the averaged clone is chosen, a rust path, tagged 3, leaves the entry between the two lanes and ends away from both."></svg>
-    <div class="row" style="margin:6px 0 0"><button id="jn-play">Play</button><span class="try">try it</span></div></div>
+    <div class="row" style="margin:6px 0 0"><button id="jn-play">Play</button></div></div>
     <div style="flex:1;min-width:0">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="jn-btns"></div>
       <div class="box" id="jn-box" style="margin:10px 0 0;min-height:176px"></div>
@@ -2293,7 +2292,7 @@ table.t tr[data-case]{cursor:pointer}
   <p class="goal" style="margin:0 0 6px">DAgger lets the clone drive and asks the expert to label each state, in four steps.</p>
   <div id="dl">
     <svg id="dl-svg" class="plot" viewBox="0 0 1100 306" width="940" height="262" style="background:none;border:none" role="img" aria-label="DAgger in four steps, tagged 1 to 4. Steps 1 and 2 show strips of the lane, offsets stretched three times: tag 1, the clone's path as dots, 0.5 seconds apart, drifting left of the lane center, with the AV at the last dot; tag 2, three light gray AVs on the same path, each with a dashed dark line for the expert's steering held for 11 meters, which bends toward the center, and a rust line for the clone's, which stays almost straight. Steps 3 and 4 show two plots of steering against offset: tag 3, the new labeled pairs in green over the earlier data in dark; tag 4, three lines for the offset weight, 0.38 degrees per meter for the clone, 1.44 for the refit clone, and 3.44 for the expert."></svg>
-    <div class="row" style="margin:4px 0 2px"><span id="dl-tags" style="display:inline-flex;gap:10px;margin-right:12px"></span><button id="dl-back">Back</button><button id="dl-next">Next</button><button id="dl-play">Play</button><span class="try">try it</span></div>
+    <div class="row" style="margin:4px 0 2px"><span id="dl-tags" style="display:inline-flex;gap:10px;margin-right:12px"></span><button id="dl-back">Back</button><button id="dl-next">Next</button><button id="dl-play">Play</button></div>
     <p id="dl-read" style="margin:2px 0 6px;font-size:25px;line-height:1.3;min-height:98px"></p>
   </div>
   <ul class="pl" style="font-size:25px">
@@ -2307,7 +2306,7 @@ table.t tr[data-case]{cursor:pointer}
   <p class="goal" style="margin:0 0 6px">The clone steers the AV, and the expert's label for each state goes into the data.</p>
   <div id="wl-chase-wrap"><svg id="wl-chase" class="plot" role="img" aria-label="Top view that follows the AV along the lane, to scale. The clone of iteration 1 drives the first DAgger lap."></svg></div>
   <svg id="wl-plot" class="plot" viewBox="0 0 1100 194" style="width:85%;display:block;margin:6px auto 0" role="img" aria-label="Steering in degrees against distance along the lap on the first DAgger lap. A rust line is the steering the clone executes; a dark line is the expert's label for the same state. The two lines are close on straight road and differ most in the turns."></svg>
-  <div class="row" style="margin:6px 0 2px"><button id="wl-play">Play</button><span class="lbl" style="min-width:150px">distance (m)</span><input type="range" id="wl-s" min="0" max="1443" step="1" value="640" style="width:420px"><span class="try">try it</span></div>
+  <div class="row" style="margin:6px 0 2px"><button id="wl-play">Play</button><span class="lbl" style="min-width:150px">distance (m)</span><input type="range" id="wl-s" min="0" max="1443" step="1" value="640" style="width:420px"></div>
   <p style="margin:2px 0;font-size:25px;line-height:1.3"><i class="sw" style="background:var(--c-clone)"></i>The AV executes the clone's steering: <b id="wl-u"></b>.<br>
   <i class="sw" style="background:var(--c-expert)"></i>The data stores the expert's label for that state: <b id="wl-ue"></b>. <span id="wl-e"></span></p>
   <div class="box" style="margin:4px 0 0;font-size:25px">In iteration \(i\) the paper drives with a mix, \(\pi_i = \beta_i \pi^* + (1 - \beta_i)\hat\pi_i\) <span class="cite" data-key="ross2011reduction">[3]</span>. <b>Our choice:</b> \(\beta_1 = 1\), then <span style="white-space:nowrap">\(\beta_i = 0\),</span> so the clone drives alone, and the data keeps the expert's steering, whoever drove.</div>
@@ -2317,7 +2316,7 @@ table.t tr[data-case]{cursor:pointer}
   <h2>Data after five DAgger laps</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">Five DAgger laps add states the expert's own lap never reached. The data now covers the drift away from the lane center.</p>
   <svg id="cv-svg" class="plot" viewBox="0 0 1100 262" style="width:100%" role="img" aria-label="Histogram of the true offset from the lane center, from minus 1.6 to plus 1.6 meters, in the labeled data. Tagged 1, dark, small: the expert's lap alone, 3607 steps, narrow around zero. Tagged 2, green, tall: all the data after the chosen iteration, wider as the iteration grows."></svg>
-  <div class="row" style="margin:6px 0 2px"><span class="lbl" style="min-width:130px">iteration</span><input type="range" id="cv-it" min="1" max="6" step="1" value="6" style="width:360px"><span class="try">try it</span></div>
+  <div class="row" style="margin:6px 0 2px"><span class="lbl" style="min-width:130px">iteration</span><input type="range" id="cv-it" min="1" max="6" step="1" value="6" style="width:360px"></div>
   <p style="margin:2px 0 4px;font-size:25px"><span class="tg">1</span>the expert's lap (iteration 1);&nbsp; <span class="tg">2</span>all data after iteration <span id="cv-i2">6</span>, the expert's lap and <span id="cv-k">five</span> DAgger laps.</p>
   <ul class="pl" style="font-size:25px">
     <li>Labeled states: 3607 × <span id="cv-n1">6</span> = <b id="cv-n"></b> (each lap is 3607 steps: a wheel left the lane on two DAgger laps, but no lap reached 1.6 m off center, where a lap stops).</li>
@@ -2332,7 +2331,7 @@ table.t tr[data-case]{cursor:pointer}
     <svg id="it-a" class="plot" viewBox="0 0 540 214" style="flex:1;min-width:0" role="img" aria-label="Test laps finished, of 20, against DAgger iteration 1 to 6. Iteration 1 is behavior cloning, a rust dot at 5. The green dots rise to 16 at iteration 2 and 19 from iteration 3 on. A dashed line at 20 is the expert."></svg>
     <svg id="it-b" class="plot" viewBox="0 0 540 214" style="flex:1;min-width:0" role="img" aria-label="Steer back per meter of offset, in degrees, against DAgger iteration 1 to 6. Iteration 1 is behavior cloning, a rust dot at 0.38. The green dots are 1.44 at iteration 2, 1.54 at iteration 3, then slowly down to 1.32 at iteration 6. A dashed line at 3.44 is the expert."></svg>
   </div>
-  <div class="row" style="margin:6px 0 2px"><span class="lbl" style="min-width:130px">iteration</span><input type="range" id="it-s" min="1" max="6" step="1" value="6" style="width:360px"><button id="it-again">Draw again</button><span class="try">try it</span></div>
+  <div class="row" style="margin:6px 0 2px"><span class="lbl" style="min-width:130px">iteration</span><input type="range" id="it-s" min="1" max="6" step="1" value="6" style="width:360px"><button id="it-again">Draw again</button></div>
   <p style="margin:0 0 4px;font-size:25px"><span class="tg">1</span>behavior cloning;&nbsp; <span class="tg">2</span>the expert. At iteration <b id="it-i">6</b>: <b id="it-l"></b> of 20 laps finished, offset weight <b id="it-w"></b> degrees per meter.</p>
   <ul class="pl" style="font-size:25px">
     <li>One DAgger lap lifts the clone from 5 to 16 finished laps, and the second to 19, where it stays.</li>
@@ -2350,7 +2349,7 @@ table.t tr[data-case]{cursor:pointer}
   <h2>Ten training runs</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The result is not luck: behavior cloning's lap count varies by run, and DAgger's does not.</p>
   <svg id="tr-svg" class="plot" viewBox="0 0 1100 222" style="width:100%" role="img" aria-label="Dot plot of test laps finished, of 20, for ten training runs. Rust circles, tagged 1, are behavior cloning: 5, 8, 4, 9, 4, 5, 6, 7, 3 and 2. Green squares, tagged 2, are DAgger after iteration 6: 19 in every run."></svg>
-  <div class="row" style="margin:6px 0 2px"><span class="lbl" style="min-width:60px">run</span><span id="tr-btns"></span><button id="tr-sort">Sort by clone laps</button><span class="try">try it</span></div>
+  <div class="row" style="margin:6px 0 2px"><span class="lbl" style="min-width:60px">run</span><span id="tr-btns"></span><button id="tr-sort">Sort by clone laps</button></div>
   <p style="margin:2px 0 4px;font-size:25px"><span class="tg">1</span>behavior cloning;&nbsp; <span class="tg">2</span>DAgger, iteration 6. Each run records a new expert lap and new DAgger laps; all are tested on the same 20 laps. <b id="tr-run"></b></p>
   <ul class="pl" style="font-size:25px">
     <li>Behavior cloning finishes <b id="tr-min"></b> to <b id="tr-max"></b> laps of 20 over the ten runs (the median is <b id="tr-med"></b>); DAgger finishes <b id="tr-dag"></b> in every run.</li>
@@ -2376,7 +2375,7 @@ table.t tr[data-case]{cursor:pointer}
   <h2>A bad clone needs a safe place to drive</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The first DAgger lap is driven by a bad clone, which can drift toward the next lane. Set the AV's offset to see how close it gets to another car.</p>
   <svg id="n46-svg" class="plot" viewBox="0 0 1100 246" width="1100" height="246" style="background:none;border:none" role="img" aria-label="Two lanes of a road seen from above, to scale. In the lower lane the clone's AV has drifted to the offset you set, toward the upper lane. In the upper lane a gray car, 2.0 meters wide, drives in the middle of its lane. A double arrow marks the gap between the AV's left side and the car's near side. At the run's stop offset, 1.6 meters, the gap is 0.40 meters."></svg>
-  <div class="row" style="margin:2px 0 0"><span class="lbl" style="min-width:250px">AV offset (m), left +</span><input type="range" id="n46-e" min="0" max="1.6" step="0.05" value="1.6" style="width:420px"><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0 0"><span class="lbl" style="min-width:250px">AV offset (m), left +</span><input type="range" id="n46-e" min="0" max="1.6" step="0.05" value="1.6" style="width:420px"></div>
   <p style="margin:4px 0 0;font-size:25px;line-height:1.3;min-height:100px" id="n46-txt"></p>
   <p class="small" style="margin:0">Sketch: the other car and the next lane (4.0&nbsp;m wide) are chosen for this example, not measured.</p>
 </div></div></section>
@@ -2471,7 +2470,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <h2>Conditional imitation</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The route's command picks which head of the network gives the steering, throttle and brake. Pick a command to see which head acts.</p>
   <svg id="ci-svg" class="plot" viewBox="0 0 1100 200" style="width:100%" role="img" aria-label="A camera image and the speed go into shared layers. The shared layers feed four heads: follow lane, left, straight and right. A command from the route selects one head, which gives the steering, throttle and brake."></svg>
-  <div class="row" style="margin:6px 0 2px"><span class="lbl" style="min-width:110px">command</span><span id="ci-btns"></span><span class="try">try it</span></div>
+  <div class="row" style="margin:6px 0 2px"><span class="lbl" style="min-width:110px">command</span><span id="ci-btns"></span></div>
   <p id="ci-read" style="margin:2px 0 4px;font-size:25px;line-height:1.3"></p>
   <ul class="pl" style="font-size:25px">
     <li>"We use a set of four commands: continue (follow the road), left (turn left at the next intersection), straight (go straight at the next intersection), and right" <span class="cite" data-key="codevilla2018end">[9]</span>. The command "acts as a switch that selects between specialized sub-modules".</li>
@@ -2546,7 +2545,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <p class="goal" style="margin:0 0 4px">The policy is the clone&rsquo;s rule without its constant: each thing the AV sees times a weight, added up. This try uses round 1&rsquo;s best weights, which the search drew at random.</p>
   <div class="rlstrip" aria-label="the loop, step 1 of 4"><span class="rlc on">1 Policy</span><span class="rla">&rarr;</span><span class="rlc">2 Car and road</span><span class="rla">&rarr;</span><span class="rlc">3 Reward</span><span class="rla">&rarr;</span><span class="rlc">4 Learn</span></div>
   <svg id="rl1-svg" class="plot" viewBox="0 0 1140 300" style="width:100%;height:auto;display:block" role="img" aria-label="The policy's sum for the step you pick. Three rows, one per input: the offset seen in meters, the heading seen in degrees and the curvature ahead, each times its weight, gives a term in degrees, drawn as a bar from zero. A fourth row, the steering, is their sum. Steps 1 to 12 of round 1's best try."></svg>
-  <div class="row" style="margin:2px 0 0"><button id="rl1-back">Back</button><button id="rl1-next">Next step</button><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0 0"><button id="rl1-back">Back</button><button id="rl1-next">Next step</button></div>
   <p id="rl1-out" class="nolive" style="margin:4px 0 0;font-size:25px;line-height:1.3;min-height:66px"></p>
 </div></div></section>
 
@@ -2555,7 +2554,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <p class="goal" style="margin:0 0 4px">The simulator turns the wheels for 0.05&nbsp;s; at 8&nbsp;m/s the AV moves 0.4&nbsp;m. Then the detector reads the new offset and heading, with noise: that reading is the next state.</p>
   <div class="rlstrip" aria-label="the loop, step 2 of 4"><span class="rlc">1 Policy</span><span class="rla">&rarr;</span><span class="rlc on">2 Car and road</span><span class="rla">&rarr;</span><span class="rlc">3 Reward</span><span class="rla">&rarr;</span><span class="rlc">4 Learn</span></div>
   <svg id="rl2-svg" class="plot" viewBox="0 0 1140 250" style="width:100%;height:auto;display:block" role="img" aria-label="The lane seen from above, to scale, with the AV at the step you pick and a dot for each earlier position of its rear axle. Rings mark where the detector put the AV at each step: they spread from 0.93 meters right to 0.64 meters left of the lane center, while the AV stays within 2 centimeters of it."></svg>
-  <div class="row" style="margin:2px 0 0"><button id="rl2-back">Back</button><button id="rl2-next">Next step</button><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0 0"><button id="rl2-back">Back</button><button id="rl2-next">Next step</button></div>
   <p id="rl2-out" class="nolive" style="margin:4px 0 0;font-size:25px;line-height:1.3;min-height:66px"></p>
 </div></div></section>
 
@@ -2567,7 +2566,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
     <svg id="rl3-map" class="plot" viewBox="0 0 400 330" width="330" height="272" role="img" aria-label="Top view of the lap with the start S. A dot marks the AV as the try plays; a red ring marks where a wheel leaves the lane, at the end of turn 1."></svg>
     <div>
       <svg id="rl3-bar" class="plot" viewBox="0 0 760 120" style="width:100%;height:auto;display:block" role="img" aria-label="A meter of the reward, the distance driven, from 0 to the whole lap of 1442.6 meters, with turn 1 marked near the start."></svg>
-      <div class="row" style="margin:6px 0 0"><button id="rl3-play">Play the try</button><span class="try">try it</span></div>
+      <div class="row" style="margin:6px 0 0"><button id="rl3-play">Play the try</button></div>
     </div>
   </div>
   <p id="rl3-out" class="nolive" style="margin:6px 0 0;font-size:25px;line-height:1.3;min-height:98px"></p>
@@ -2580,7 +2579,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <div class="two" style="grid-template-columns:600px 1fr;gap:20px;align-items:start">
     <svg id="rl4-svg" class="plot" viewBox="0 0 600 380" width="600" height="380" role="img" aria-label="Each try of the round you pick as a dot, by its offset weight (degrees per meter, across) and its heading weight (degrees per degree, up). Green dots finished the lap; gray dots left the lane, lighter when they drove less. Rings mark the 6 best. A cross marks the guess the round drew around, and an arrow points to the next guess. A diamond marks the expert's weights."></svg>
     <div>
-      <div class="row" style="margin:0 0 6px"><button id="rl4-back">Back</button><button id="rl4-next">Next round</button><button id="rl4-play">Play</button><span class="try">try it</span></div>
+      <div class="row" style="margin:0 0 6px"><button id="rl4-back">Back</button><button id="rl4-next">Next round</button><button id="rl4-play">Play</button></div>
       <p id="rl4-out" class="nolive" style="margin:0;font-size:25px;line-height:1.3"></p>
     </div>
   </div>
@@ -2594,7 +2593,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
     <div>
       <div class="box" style="margin:0 0 12px;border-left-color:var(--bad);font-size:25px;line-height:1.3"><b>Round 1&rsquo;s best try</b><br>reward <b id="rw-r1">0</b>&nbsp;m<br><span id="rw-n1">driving</span></div>
       <div class="box" style="margin:0 0 12px;border-left-color:var(--ok);font-size:25px;line-height:1.3"><b>The learned policy</b><br>reward <b id="rw-r2">0</b>&nbsp;m<br><span id="rw-n2">driving</span></div>
-      <div class="row" style="margin:0"><button id="rw-play">Play both</button><span class="try">try it</span></div>
+      <div class="row" style="margin:0"><button id="rw-play">Play both</button></div>
     </div>
   </div>
 </div></div></section>
@@ -2604,7 +2603,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <p class="goal" style="margin:0 0 8px">The search drove 450 episodes on our lap, 30 per round, with no expert. Each dot is one episode&rsquo;s reward.</p>
   <div class="two" style="grid-template-columns:690px 1fr;gap:22px;align-items:start">
     <div><svg id="lc-svg" class="plot" viewBox="0 0 690 330" width="690" height="330" role="img" aria-label="The reward of each of the 450 episodes against the episode number. In round 1, 25 of the 30 tries leave the lane before turn 1 and none gets past its end, 134.4 meters. From round 2 on, many tries drive the whole lap, 1442.6 meters; the first does so at episode 36."></svg>
-      <div class="row" style="margin:4px 0 0"><button id="lc-play">Play the rounds</button><span class="try">try it</span></div></div>
+      <div class="row" style="margin:4px 0 0"><button id="lc-play">Play the rounds</button></div></div>
     <div>
       <div class="box" style="margin:0 0 10px;font-size:25px;line-height:1.3"><b>On our lap</b><br><span id="lc-ours"></span></div>
       <div class="box" style="margin:0;font-size:25px;line-height:1.3"><b>Kendall et al.&rsquo;s real car</b><br>A 250&nbsp;m road, driven after 11 episodes, in under 30 minutes <span class="cite" data-key="kendall2018learning">[42]</span>.</div>
@@ -2664,7 +2663,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <h2>A small network learns a feature</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 4px">A tiny version of the same idea, trained here, live: one camera row across our lane goes in, the expert&rsquo;s steering is the label. Nobody tells the filter what a lane line is.</p>
   <svg id="ft-svg" class="plot" viewBox="0 0 1140 340" style="width:100%;height:auto;display:block" role="img" aria-label="Four panels. Top: one camera row, 48 pixels across the road ahead, dark grass, gray road and two bright lane lines. Under it: the feature map, the filter's output at each place along the row. Bottom left: the filter's five weights as bars. Bottom right: the training error falling as training runs, and the network's steering next to the expert's for the row shown."></svg>
-  <div class="row" style="margin:2px 0 0"><button id="ft-play">Train</button><button id="ft-reset">Start over</button><span class="lbl" style="min-width:170px;margin-left:16px;font-size:22px">AV offset (m)</span><input type="range" id="ft-e" min="-1" max="1" step="0.05" value="0.6" style="width:240px"><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0 0"><button id="ft-play">Train</button><button id="ft-reset">Start over</button><span class="lbl" style="min-width:170px;margin-left:16px;font-size:22px">AV offset (m)</span><input type="range" id="ft-e" min="-1" max="1" step="0.05" value="0.6" style="width:240px"></div>
   <p id="ft-out" class="nolive" style="margin:4px 0 0;font-size:25px;line-height:1.3;min-height:66px"></p>
 </div></div></section>
 
@@ -2672,7 +2671,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <h2>One training step, in numbers</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 4px">One pair from the recording, through the small network as it starts: the forward pass gives a steering, the error says how far off it is, and each filter weight moves a little to shrink the error.</p>
   <svg id="fs-svg" class="plot" viewBox="0 0 1140 330" style="width:100%;height:auto;display:block" role="img" aria-label="The steps of one training update, numbered 1 to 4: the camera row and its label; the forward pass, filter then feature map then readout, to a predicted steering; the error, predicted minus label; and the five filter weights before and after the update, with the change of each."></svg>
-  <div class="row" style="margin:2px 0 0"><button id="fs-back">Back</button><button id="fs-next">Next</button><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0 0"><button id="fs-back">Back</button><button id="fs-next">Next</button></div>
   <p id="fs-out" class="nolive" style="margin:4px 0 0;font-size:25px;line-height:1.3;min-height:98px"></p>
 </div></div></section>
 
@@ -2719,7 +2718,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
     <li>&ldquo;We use two PID controllers for lateral and longitudinal control&rdquo; <span class="cite" data-key="prakash2021multi">[10]</span>: the last step is not learned.</li>
     <li>Tested closed loop in CARLA, on the CARLA Leaderboard, which has since closed <span class="cite" data-key="chitta2023transfuser">[12]</span>.</li>
   </ol>
-  <div class="row" style="margin:4px 0 0"><button id="tf-back">Back</button><button id="tf-next">Next</button><button id="tf-play">Play</button><span class="try">try it</span>
+  <div class="row" style="margin:4px 0 0"><button id="tf-back">Back</button><button id="tf-next">Next</button><button id="tf-play">Play</button>
     <span class="small" id="tf-cap" style="margin-left:12px"></span></div>
 </div></div></section>
 
@@ -2827,7 +2826,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
     <li>Koopman warns that such reasons may not be the real cause: &ldquo;a lot of the explanations are just sort of telling a story&rdquo; <span class="cite" data-key="koopman2025e2e">[46]</span>.</li>
   </ul>
   <svg id="n58-svg" class="plot" viewBox="0 0 1168 196" style="width:100%;height:auto" role="img" aria-label="Top view of a lane, to scale, with the AV facing right. Above it, a text line the model writes: four waypoints, each as two numbers in meters, ahead and to the left of the AV: (8, 0), (16, 0), (24, 0) and (32, 0). Below, the same four waypoints as dots on the road ahead of the AV, 8 meters apart. The example is chosen: the waypoints are 1 second apart at 8 meters per second on a straight lane."></svg>
-  <div class="row" style="margin:4px 0 0"><button id="n58-next">Next waypoint</button><span class="try">try it</span><span class="small" style="margin-left:12px">Example chosen: waypoints 1&nbsp;s apart at 8&nbsp;m/s, on a straight lane.</span></div>
+  <div class="row" style="margin:4px 0 0"><button id="n58-next">Next waypoint</button><span class="small" style="margin-left:12px">Example chosen: waypoints 1&nbsp;s apart at 8&nbsp;m/s, on a straight lane.</span></div>
 </div></div></section>
 
 <section class="plate frame s4" data-scene="p69" data-name="Slide 126 · Inside the Networks" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Inside the Networks<span class="fsep" aria-hidden="true"></span>Vision-Language-Action Models</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 126 of 156. Go to a slide">Slide 126 / 156</span></div>
@@ -2846,7 +2845,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <h2>A slow model needs a fast partner</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">A slow model answers late, so DriveVLM-Dual hands its coarse trajectory to a classical planner that refines it at high frequency <span class="cite" data-key="tian2024drivevlm">[22]</span>.</p>
   <svg id="sp-svg" class="plot" viewBox="0 0 1168 224" style="width:100%;height:auto" role="img" aria-label="Camera images and text, route and question, go into a Vision-language model. A progress bar in the model fills slowly: about 0.4 seconds per answer. The model writes text, what it sees and plans, and a coarse trajectory written as numbers. A fast planner refines the coarse trajectory, and a row of eight lights ticks once per control step."></svg>
-  <div class="row" style="margin:0 0 2px"><button id="sp-play">Play</button><span class="try">try it</span><span class="small" style="font-size:22px;margin-left:12px">Drawn 10 times slower than real time.</span></div>
+  <div class="row" style="margin:0 0 2px"><button id="sp-play">Play</button><span class="small" style="font-size:22px;margin-left:12px">Drawn 10 times slower than real time.</span></div>
   <ol style="font-size:25px;line-height:1.2;margin:0 0 4px;padding-left:34px">
     <li>DriveVLM's vision-language model, 410&nbsp;ms on average on an NVIDIA OrinX in the car <span class="cite" data-key="tian2024drivevlm">[22]</span>: at our 8&nbsp;m/s, 0.41 &times; 8 = 3.3&nbsp;m driven per answer.</li>
     <li>Alpamayo 1, 99&nbsp;ms on an NVIDIA RTX 6000 Pro Blackwell <span class="cite" data-key="nvidia2025alpamayo">[21]</span>: 0.099 &times; 8 = 0.8&nbsp;m.</li>
@@ -2860,7 +2859,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <h2>How far the AV drives during one answer</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">A slower answer means more road driven before the next one. Change the speed.</p>
   <svg id="sd-svg" class="plot" viewBox="0 0 1168 338" style="width:90%;height:auto;display:block;margin:0 auto" role="img" aria-label="Four rows, drawn to scale, each with a top view of the AV driving in a lane: DriveVLM, 0.41 seconds per answer; Alpamayo 1, 0.099 seconds per answer; Alpamayo 2 Edge, up to 0.19 seconds per answer; our lane keeper, 0.05 seconds per step. A bar under each car shows the road driven during one answer at the chosen speed, and the distance is written at the right of the row."></svg>
-  <div class="row" style="margin:2px 0 2px"><span class="lbl" style="min-width:150px">speed (m/s)</span><input type="range" id="sd-v" min="1" max="20" step="1" value="8" style="width:420px"><button id="sd-play">Play</button><span class="try">try it</span></div>
+  <div class="row" style="margin:2px 0 2px"><span class="lbl" style="min-width:150px">speed (m/s)</span><input type="range" id="sd-v" min="1" max="20" step="1" value="8" style="width:420px"><button id="sd-play">Play</button></div>
   <ul class="pl" id="n61-list" style="font-size:25px;margin:0">
     <li class="n61l"><span class="tg" role="img" aria-label="tag 1">1</span>DriveVLM, 0.41&nbsp;s: <span id="sd-a">0.41 &times; 8 = 3.3 m</span> of road per answer.</li>
     <li class="n61l"><span class="tg" role="img" aria-label="tag 2">2</span>Alpamayo 1, 0.099&nbsp;s: <span id="sd-b">0.099 &times; 8 = 0.8 m</span>.</li>
@@ -2898,7 +2897,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
   <h2>Open loop against closed loop on our lap</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">On our lap, the clone has the lower open-loop error but finishes fewer laps than DAgger. Pick a training run, or show all ten, to compare the two scores.</p>
   <div class="row" style="margin:0 0 4px"><button id="oc-one" class="on">One run</button><button id="oc-ten">All ten runs</button>
-    <span class="lbl" style="min-width:140px;margin-left:16px">training run</span><input type="range" id="oc-run" min="1" max="10" step="1" value="6" style="width:300px"><span class="try">try it</span></div>
+    <span class="lbl" style="min-width:140px;margin-left:16px">training run</span><input type="range" id="oc-run" min="1" max="10" step="1" value="6" style="width:300px"></div>
   <div style="display:flex;gap:14px"><svg id="oc-a" class="plot" viewBox="0 0 570 262" style="flex:1;min-width:0" role="img" aria-label="Open-loop error in degrees for the clone and for DAgger iteration 6; the clone's is lower."></svg>
     <svg id="oc-b" class="plot" viewBox="0 0 570 262" style="flex:1;min-width:0" role="img" aria-label="Test laps finished, of 20, for the clone, DAgger iteration 6 and the expert; the clone finishes fewer."></svg></div>
   <p class="small" style="margin:6px 0 4px;font-size:22px"><span class="tg">1</span>clone (behavior cloning) <span class="tg">2</span>DAgger, iteration 6 <span class="tg">3</span>expert. The expert has no open-loop error: it is the source of the labels.</p>
@@ -2923,7 +2922,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
 <section class="plate frame s5" data-scene="p80" data-name="Slide 133 · Modular or End-to-End?" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Modular or End-to-End?<span class="fsep" aria-hidden="true"></span>Scoring a Driver</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 133 of 156. Go to a slide">Slide 133 / 156</span></div>
   <h2>Two benchmarks that score a plan</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">NAVSIM and Bench2Drive both score a plan, but they test it in different ways. Switch between them to compare.</p>
-  <div class="row" style="margin:0 0 4px"><button id="bm-n" class="on">NAVSIM (2024)</button><button id="bm-b">Bench2Drive (2024)</button><span class="try">try it</span></div>
+  <div class="row" style="margin:0 0 4px"><button id="bm-n" class="on">NAVSIM (2024)</button><button id="bm-b">Bench2Drive (2024)</button></div>
   <div class="box" id="bm-box" style="margin:4px 0 6px"></div>
   <ul class="pl" id="bm-list" style="font-size:25px"></ul>
   <div class="box concl" style="margin-top:8px">NAVSIM is a middle ground: real sensor data and a score that checks the plan, but the plan never moves the AV. Only a closed loop shows compounding error.</div>
@@ -3000,7 +2999,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
 <section class="plate frame s5" data-scene="p85" data-name="Slide 140 · Modular or End-to-End?" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Modular or End-to-End?<span class="fsep" aria-hidden="true"></span>Comparing the Designs</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 140 of 156. Go to a slide">Slide 140 / 156</span></div>
   <h2>The two designs, side by side</h2><div class="fit"><div class="fitin">
   <p class="goal" style="margin:0 0 6px">The two designs differ in what they are built from and what they need.</p>
-  <div class="row" style="margin:0 0 2px"><button id="td-m">Modular</button><button id="td-e">End-to-end</button><button id="td-b" class="on">Both</button><span class="try">try it</span></div>
+  <div class="row" style="margin:0 0 2px"><button id="td-m">Modular</button><button id="td-e">End-to-end</button><button id="td-b" class="on">Both</button></div>
   <div data-hint="click a row to read it as sentences"><table class="t tight" id="td-table" style="font-size:25px">
     <tr><th style="width:18%"></th><th style="width:41%">Modular (your stack)</th><th style="width:41%">End-to-end</th></tr>
     <tr><td>Built from</td><td>parts people design, each with its own test</td><td>one neural network trained on driving data</td></tr>
@@ -3045,7 +3044,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
     <li><b>Several runs,</b> and report the spread: our clone finished <span id="fc-min">2</span> to <span id="fc-max">9</span> laps of 20 depending only on the training run.</li>
     <li><b>Say what each one was given:</b> sensors, the map, the route, privileged information (a state only the simulator knows, like the expert's true offset). CARLA's Leaderboard banned &ldquo;any privilege information offered by the CARLA simulator&rdquo; <span class="cite" data-key="carla2026lb21">[25]</span>.</li>
   </ol>
-  <div class="row" style="margin:8px 0 0"><button id="fc-back">Back</button><button id="fc-next">Next</button><button id="fc-play">Play</button><span class="try">try it</span></div>
+  <div class="row" style="margin:8px 0 0"><button id="fc-back">Back</button><button id="fc-next">Next</button><button id="fc-play">Play</button></div>
 </div></div></section>
 
 <section class="plate frame s5" data-scene="p91" data-name="Slide 143 · Modular or End-to-End?" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Modular or End-to-End?<span class="fsep" aria-hidden="true"></span>Comparing the Designs</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 143 of 156. Go to a slide">Slide 143 / 156</span></div>
@@ -3302,7 +3301,7 @@ python3 l11_handson.py --part eval     # open vs closed loop</pre>
     <tr><td><kbd>B</kbd></td><td>a break timer: 5, 10 or 15 min, then Resume</td></tr>
     <tr><td>a slider</td><td>drag it, or click it and use <kbd>&#8593;</kbd> <kbd>&#8595;</kbd>; <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> always change the slide; <kbd>Esc</kbd> gives <kbd>&#8593;</kbd> <kbd>&#8595;</kbd> back to the slides</td></tr>
   </table>
-  <p style="margin:10px 0 4px">Frames marked <b>try it</b> have controls. Click a box or a section to fly to it. The top right corner shows the slide controls when the mouse rests there.</p>
+  <p style="margin:10px 0 4px">A slide with the <b>try it</b> badge in its header has something to click or move. Click a box or a section to fly to it. The top right corner shows the slide controls when the mouse rests there.</p>
   <h3 style="margin-top:14px">Colors</h3>
   <div class="key">
     <i style="background:var(--c-expert)"></i><span>The expert, on every plot and drawing.</span>
@@ -4788,7 +4787,7 @@ function lapPlayer(root, cfg){ cfg = cfg || {};
   var lapRow, lapIn;
   if (cfg.lapSlider !== false){ lapRow = document.createElement("div"); lapRow.className = "row"; lapRow.style.margin = "4px 0 0";
     lapRow.innerHTML = '<span class="lbl" style="min-width:130px">test lap</span><input type="range" id="' + id + '-lap" min="1" max="20" step="1" value="' + (P.lap + 1) + '" style="width:300px">' +
-      '<span class="lbl" style="min-width:150px;margin-left:16px">distance (m)</span><input type="range" id="' + id + '-s" min="0" max="' + Math.round(LAP.L) + '" step="1" value="0" style="width:300px"><span class="try">try it</span>';
+      '<span class="lbl" style="min-width:150px;margin-left:16px">distance (m)</span><input type="range" id="' + id + '-s" min="0" max="' + Math.round(LAP.L) + '" step="1" value="0" style="width:300px">';
     ctl.parentNode.insertBefore(lapRow, ctl.nextSibling); lapIn = lapRow.querySelector("#" + id + "-lap"); }
   var sIn = (lapRow || ctl.parentNode).querySelector("#" + id + "-s");
   ctl.parentNode.appendChild(out);
@@ -6163,19 +6162,34 @@ TERMS.differentiable = {title:"Differentiable", html:"Every part can be trained 
 /* p19: three recorded pairs of run 6, in the table and on a lane strip; a row and its AV light together */
 (function(){
   var svg = document.getElementById("n19-svg"), tbl = document.getElementById("n19-tbl"), rows = DATA.pairs.rows, trs = [], sel = -1;
-  var NAMES = ["a straight stretch", "entering turn 1", "in the middle of turn 1"], PPM = 22, LAT = 2;   /* 22 px per m and 15 m of lane each (16 and 20 m until 2026-12-02: the AVs were too small) */
+  var NAMES = ["a straight stretch", "entering turn 1", "in the middle of turn 1"], PPM = 22, HALF = 2.6;   /* 22 px per m, 15 m of lane each, and 2.6 m to each side of the lane center, all to scale */
   rows.forEach(function(r, i){ var tr = document.createElement("tr"); tr.style.cursor = "pointer"; tr.tabIndex = 0;
-    tr.innerHTML = "<td>" + BCK.tg(i + 1) + NAMES[i] + ", " + Math.round(r.s_m) + "&nbsp;m</td><td>" + f(r.offset_seen, 2) + "</td><td>" + f(r.heading_seen_deg, 2) + "</td><td>" + Math.abs(r.curvature).toFixed(4) + "</td><td>" + f(r.steer_deg, 2) + "</td>";
+    tr.innerHTML = "<td>" + BCK.tg(i + 1) + NAMES[i] + "</td><td>" + f(r.offset_seen, 2) + "</td><td>" + f(r.heading_seen_deg, 2) + "</td><td>" + Math.abs(r.curvature).toFixed(4) + "</td><td>" + f(r.steer_deg, 2) + "</td>";
     tr.addEventListener("click", function(e){ e.stopPropagation(); pick(i); });
     tr.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); e.stopPropagation(); pick(i); } });
     tbl.appendChild(tr); trs.push(tr); });
   function draw(){
     svg.innerHTML = "";
     rows.forEach(function(r, i){
-      var R = BCK.strip(svg, {x:62 + i * 352, y:62, ppm:PPM, lat:LAT, len:15, yr:[-1.3, 1.3], limits:true, labels:i === 0});
-      var sb = 5.5, e = r.offset_seen, psi = r.heading_seen_deg;
+      /* each panel is a top view to scale, with no stretch (user, 2026-12-02: "the figure is not a turn though: in the middle of turn 1";
+         until then the three lanes were drawn straight with offsets stretched two times). A pair recorded on a curve gets the lane's
+         real arc: its radius is 1 / curvature (10.3 m for pair 3), its center on the AV's left, since the lap turns left, and the lane
+         is tangent to the panel's long side where the AV stands. Solid lines: the lane's edges, LANE_W apart. Dashed: 1.0 m from the
+         lane center, where a wheel leaves the lane. */
+      var x0 = 62 + i * 352, yc = 62, wpx = 15 * PPM, kap = Math.abs(r.curvature), sb = 5.5;
+      var R = {x:x0, y:yc, ppm:PPM, lat:1, s0:0, len:15, yr:[-HALF, HALF]};
+      R.X = function(s){ return R.x + s * PPM; }; R.Y = function(e_){ return R.y - e_ * PPM; };
+      var lanes = [[LANE_W / 2, C.lane, 3, null], [-LANE_W / 2, C.lane, 3, null], [0, "#B9C4CF", 1.5, "1 6"], [1, C.lane, 1.5, "7 5"], [-1, C.lane, 1.5, "7 5"]];
+      if (kap * 15 > 0.2){   /* a curve the eye can see over 15 m: arcs around the turn's center, cut to the panel */
+        var clip = "n19-clip" + i, cp = el(svg, "clipPath", {id:clip}); el(cp, "rect", {x:x0, y:R.Y(HALF), width:wpx, height:2 * HALF * PPM});
+        var g = el(svg, "g", {"clip-path":"url(#" + clip + ")"}), rho = 1 / kap, cx = R.X(sb), cy = R.Y(rho);   /* the turn's center, rho to the AV's left */
+        el(g, "circle", {cx:cx, cy:cy, r:rho * PPM, fill:"none", stroke:"#EEF1F4", "stroke-width":LANE_W * PPM});   /* the lane's surface: a gray band between its two edges, and nothing outside it */
+        lanes.forEach(function(q){ var a = {cx:cx, cy:cy, r:(rho - q[0]) * PPM, fill:"none", stroke:q[1], "stroke-width":q[2]}; if (q[3]){ a["stroke-dasharray"] = q[3]; if (q[0] === 0) a["stroke-linecap"] = "round"; } el(g, "circle", a); });
+      } else { el(svg, "rect", {x:x0, y:R.Y(LANE_W / 2), width:wpx, height:LANE_W * PPM, fill:"#EEF1F4"}); lanes.forEach(function(q){ var a = {x1:x0, x2:x0 + wpx, y1:R.Y(q[0]), y2:R.Y(q[0]), stroke:q[1], "stroke-width":q[2]}; if (q[3]){ a["stroke-dasharray"] = q[3]; if (q[0] === 0) a["stroke-linecap"] = "round"; } el(svg, "line", a); }); }
+      if (i === 0) [[1, "+1 m"], [-1, "\u22121 m"]].forEach(function(q){ txt(svg, x0 - 8, R.Y(q[0]) + 7, q[1], 20, C.ink, "end"); });
+      var e = r.offset_seen, psi = r.heading_seen_deg;
       BCK.av(svg, R, sb, e, psi, C.ink); BCK.wheels(svg, R, sb, e, psi, r.steer_deg, C.ink);
-      var bx = R.X(sb - 1.4), by = Math.max(4, R.Y(e) - 1.9 * PPM), bw = 6.6 * PPM, bh = Math.min(R.Y(-1.3) - 1, R.Y(e) + 1.9 * PPM) - by;   /* the frame around the picked AV stays inside the figure */
+      var bx = R.X(sb - 1.4), by = Math.max(R.Y(HALF) + 2, R.Y(e) - 1.9 * PPM), bw = 6.6 * PPM, bh = Math.min(R.Y(-HALF) - 2, R.Y(e) + 1.9 * PPM) - by;   /* the frame around the picked AV stays inside the figure */
       if (sel === i) el(svg, "rect", {x:bx, y:by, width:bw, height:bh, rx:10, fill:"none", stroke:C.live, "stroke-width":5});
       var hit = el(svg, "rect", {x:bx, y:by, width:bw, height:bh, fill:"#000", opacity:0, style:"cursor:pointer", role:"button", tabindex:0, "aria-label":"Pair " + (i + 1) + ": " + NAMES[i]});
       hit.addEventListener("click", function(ev){ ev.stopPropagation(); pick(i); });
@@ -6183,7 +6197,7 @@ TERMS.differentiable = {title:"Differentiable", html:"Every part can be trained 
       BCK.tag(svg, R.X(0.9), 137, i + 1, "Pair " + (i + 1), sel === i, pick0);
       txt(svg, R.X(2.3), 144, NAMES[i], 20.5, C.ink, "start");
     });
-    BCK.note(svg, 1092, 176, "offsets stretched ×2, the lane drawn straight; angles and vehicles to scale");
+    BCK.note(svg, 1092, 176, "to scale: the lane is " + LANE_W.toFixed(1) + " m wide; dashed: 1.0 m from its center");
     trs.forEach(function(tr, i){ tr.classList.toggle("stepnow", sel === i); });
   }
   function pick0(n){ pick(n - 1); }
@@ -6882,7 +6896,7 @@ window.lateKit = window.lateKit || (function(){
   var root = document.getElementById("dm"), names = ["bc", "d2", "d3", "d4", "d5", "d6"], P = {it:1, lap:17, t:0, playing:false, speed:10};
   root.innerHTML = '<svg class="plot" id="dm-chase" role="img" aria-label="Top view that follows the AV along the lane, to scale: the lane is 4.0 m wide, the AV 4.5 m long and 2.0 m wide."></svg>' +
     '<svg class="plot" id="dm-plot" viewBox="0 0 1100 172" style="width:100%;margin-top:8px" role="img" aria-label="Offset from the lane center against distance along the lap for the chosen clone, with the expert in gray, and dashed lines at plus and minus 1.0 meter where a wheel leaves the lane."></svg>' +
-    '<div class="row" style="margin:8px 0 0"><button id="dm-play">Play</button><button id="dm-jump">Where a wheel leaves</button></div><div class="row" style="margin:0"><span class="lbl" style="min-width:110px">iteration</span><input type="range" id="dm-it" min="1" max="6" step="1" value="1" style="width:250px"><span class="lbl" style="min-width:110px;margin-left:16px">test lap</span><input type="range" id="dm-lap" min="1" max="20" step="1" value="18" style="width:250px"><span class="try">try it</span></div>' +
+    '<div class="row" style="margin:8px 0 0"><button id="dm-play">Play</button><button id="dm-jump">Where a wheel leaves</button></div><div class="row" style="margin:0"><span class="lbl" style="min-width:110px">iteration</span><input type="range" id="dm-it" min="1" max="6" step="1" value="1" style="width:250px"><span class="lbl" style="min-width:110px;margin-left:16px">test lap</span><input type="range" id="dm-lap" min="1" max="20" step="1" value="18" style="width:250px"></div>' +
     '<p id="dm-out" style="font-size:25px;line-height:1.3;margin:6px 0 0"></p>';
   var cv = chase(root.querySelector("#dm-chase")), pl = offsetPlot(root.querySelector("#dm-plot")), svgp = root.querySelector("#dm-plot");
   var D = function(){ return LAP.drive(names[P.it - 1], P.lap); }, col = function(){ return P.it === 1 ? C.clone : C.dagger; };
@@ -7562,7 +7576,6 @@ var cH = window.cH = window.cH || (function(){
     detail.innerHTML = "<b>" + names[k] + "</b>: " + D[k] + ". It has its own queries, learned vectors that collect what it needs from the bird's-eye features. Its output can be read out, as the output of the matching part of your stack can." ; }
   names.forEach(function(n, i){ var b = document.createElement("button"); b.textContent = n; b.style.marginRight = "8px"; b.onclick = function(e){ e.stopPropagation(); pick(i); };
     btns.appendChild(b); bs.push(b); boxes[i].g.style.cursor = "pointer"; boxes[i].g.addEventListener("click", function(e){ e.stopPropagation(); pick(i); }); });
-  var t = document.createElement("span"); t.className = "try"; t.textContent = "try it"; btns.appendChild(t);
   pick(0);
   onReset(svg, function(){ pick(0); });
 })();
@@ -8416,15 +8429,16 @@ window.addEventListener("load", function(){ if (!(document.fonts && document.fon
 /* ---------- the Live badge: a pill with a pulsing dot in the header of every slide that has something to click or move, left of its slide
    number (user, 2026-12-02: "on the website i provided earlier, it has a \"live\" notification. i want the same thing on slides you can
    click. maybe top right, in the header"; the site is academy.wogl.io, whose badge is a dark pill, a 6 px dot that fades to 0.35 and
-   back every 1.6 s, and the word LIVE). A slide counts when it has a "try it" mark, a button, a slider, a clickable tag, word or
-   table row, or a 3D view. Dividers, the contents, the credits and the references never get it. The dot only changes its opacity; with
+   back every 1.6 s, and the word LIVE). It reads "try it" since the same day (user: "replace the text \"LIVE\" with \"try it\" and remove
+   any \"try it\" badge from the slides"): the teal "try it" marks that sat beside the controls are gone, and this badge is the one sign.
+   A slide counts when it has a button, a slider, a clickable tag, word or table row, or a 3D view. Dividers, the contents, the credits and the references never get it. The dot only changes its opacity; with
    reduce motion it stays still. This runs after the frames' scripts, which build many of the controls. ---------- */
 document.querySelectorAll("section.plate.frame").forEach(function(fr){
   if (fr.querySelector(":scope > .opener") || fr.dataset.scene === "p2" || /References$|Image credits$/.test(fr.dataset.name || "")) return;
   var head = fr.querySelector(":scope > .fhead"), no = head && head.querySelector(".slno"); if (!no) return;
-  if (!fr.querySelector('.try, button, input[type="range"], [role="button"]:not(.slno), tr[tabindex], li[tabindex], .tzw, .tz3d')) return;
+  if (!fr.querySelector('button, input[type="range"], [role="button"]:not(.slno), tr[tabindex], li[tabindex], .tzw, .tz3d')) return;
   var b = document.createElement("span"); b.className = "livetag"; b.title = "This slide has something to click or move";
-  b.innerHTML = "<i aria-hidden=\"true\"></i>Live"; head.insertBefore(b, no);
+  b.innerHTML = "<i aria-hidden=\"true\"></i>try it"; head.insertBefore(b, no);
 });
 
 /* Open on a scene named in the address: L11_interactive.html#p40 (PDF page 40), #sec-3. */
