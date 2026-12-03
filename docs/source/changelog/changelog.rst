@@ -16,7 +16,9 @@ All notable changes to the ENPM818Z Fall 2026 course documentation are recorded 
      one chain", the NVIDIA row names the slide the chain comes from; it
      still read "slide 7" after two overview slides were added before that
      slide. On "TransFuser", the label "waypoints" is above the two boxes
-     and no longer touches them.
+     and no longer touches them. The description of the 3D lap view, read
+     by screen readers, names the map of the lap and no longer a slide
+     number.
    - **L11 lecture page (not yet published):** eleven sentences reworded
      to say where a thing is in plain words. The heading "Where GP5's model
      sits" is now "Where GP5's model fits".
