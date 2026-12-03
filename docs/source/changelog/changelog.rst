@@ -5,10 +5,20 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.55.0: L11 Explains the Clone's Lane Detector, Not Yet Published (2026-12-02)
+.. dropdown:: v2.55.1: L11 Interactive Slides, Less Text on One Slide, Not Yet Published (2026-12-02)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 interactive slides (not yet published):** the slide "One dataset
+     from two cars" has less text. The lecture page keeps the full
+     explanation.
+
+.. dropdown:: v2.55.0: L11 Explains the Clone's Lane Detector, Not Yet Published (2026-12-02)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 

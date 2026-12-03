@@ -1549,21 +1549,22 @@ svg.plot.e2one{display:block;margin:6px auto 14px;border-color:transparent} .box
   <p class="small" style="margin:4px 0 0">NVIDIA recorded on two different cars, and one network learned from both. <span class="go" data-go="two-cars">slide 26</span> shows what makes that work.</p>
 </div></div></section>
 
-<!-- Interactive only (user, 2026-11-27, slide 27: "1/r for what? the input? the steering? I want you to rewrite in a clear way"): every
+<!-- Shortened (user, 2026-12-02: "slide 25: too much text"); the docs lecture page keeps the longer text with NVIDIA's two reasons in its words.
+     Interactive only (user, 2026-11-27, slide 27: "1/r for what? the input? the steering? I want you to rewrite in a clear way"): every
      quote read from the arXiv PDF of Bojarski et al. [6] (1604.07316); the two wheelbases are chosen for the example -->
 <section class="plate frame s2 extra" id="two-cars" data-scene="imitation-learning-7" data-name="Slide 26 · Imitation Learning" tabindex="0"><span class="bolt"></span><div class="fhead"><span>Imitation Learning<span class="fsep" aria-hidden="true"></span>The Expert and Its Recording</span><span class="slno" role="button" tabindex="0" title="Go to a slide (click, or G)" aria-label="Slide 26 of 156. Go to a slide">Slide 26 / 156</span></div>
   <h2>One dataset from two cars</h2><div class="fit"><div class="fitin">
-  <p class="goal" style="margin:0 0 6px">NVIDIA recorded its drivers on a Lincoln MKZ and a Ford Focus <span class="cite" data-key="bojarski2016end">[6]</span>. One network learned from both, so neither its input nor its label may depend on which car recorded it.</p>
+  <p class="goal" style="margin:0 0 6px">NVIDIA recorded its drivers on a Lincoln MKZ and a Ford Focus, and one network learned from both <span class="cite" data-key="bojarski2016end">[6]</span>. So neither its input nor its label may depend on the car.</p>
   <div class="two" style="grid-template-columns:1fr 500px;gap:22px;align-items:start">
     <ul class="pl" style="margin:0;font-size:25px;line-height:1.3">
-      <li><b>The input, the camera image.</b> The Focus had &ldquo;cameras placed in similar positions to those in the Lincoln&rdquo;, so both cars record the same view of the road.</li>
-      <li><b>The label, the steering.</b> It is stored &ldquo;as 1/r where r is the turning radius in meters&rdquo;: how tightly the path curves, not how far the wheels turn. On the same curve, two cars turn their wheels by different angles, but r is the same. NVIDIA: &ldquo;to make our system independent of the car geometry&rdquo; <span class="cite" data-key="bojarski2016end">[6]</span>.</li>
-      <li><b>Why 1/r, not r.</b> Driving straight, r is infinite and 1/r is 0: &ldquo;to prevent a singularity when driving straight&rdquo;.</li>
+      <li><b>Input:</b> the camera image. The Focus had &ldquo;cameras placed in similar positions&rdquo; <span class="cite" data-key="bojarski2016end">[6]</span>.</li>
+      <li><b>Label:</b> the steering, stored &ldquo;as 1/r where r is the turning radius in meters&rdquo; <span class="cite" data-key="bojarski2016end">[6]</span>. On one curve, the two cars turn their wheels by different angles, but r is the same.</li>
+      <li><b>Why 1/r, not r:</b> driving straight, r is infinite and 1/r is 0.</li>
     </ul>
     <div>
       <svg id="tc-svg" class="plot" viewBox="0 0 500 346" width="500" height="346" role="img" aria-label="Two cars seen from above, side by side and to scale, on curves of the same radius r. Car A has a 2.6 meter wheelbase, car B a 3.0 meter wheelbase. Each car's front wheels are turned by the angle that follows the curve, and a dashed line shows the path of its rear axle. Below each car: its wheel angle, larger for car B, and 1 over r, the same for both. A slider sets r."></svg>
       <div class="row" style="margin:4px 0 0"><span class="lbl" style="min-width:150px">radius r (m)</span><input type="range" id="tc-r" min="10" max="100" step="1" value="20" style="width:240px"><span class="try">try it</span></div>
-      <p style="margin:6px 0 0;font-size:25px;line-height:1.25">Wheelbase: front to rear axle. Wheel angle = atan(wheelbase / r). Wheelbases chosen for this example; cars to scale.</p>
+      <p class="small" style="margin:6px 0 0">Wheel angle = atan(wheelbase / r). Wheelbases chosen for this example; cars to scale.</p>
     </div>
   </div>
 </div></div></section>
