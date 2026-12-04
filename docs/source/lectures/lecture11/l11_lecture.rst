@@ -1323,7 +1323,7 @@ recording, row by row, and compares the clone's steering with the expert's.
 
 On the slide, the Next row button moves the test to the next row. It is the
 same row whatever the clone answered, so a mistake on one row never changes
-the next input. A closed-loop test changes exactly this.
+the next input. In a closed-loop test it does.
 
 Scored on recorded data
 """""""""""""""""""""""
@@ -1402,7 +1402,7 @@ offset goes from 0.94 m to 0.97 m, then to 0.99 m. No recording puts the AV
 back on the expert's path. Three things differ from the open-loop test: the
 input comes from the AV and not from a recording, the arrow back exists, and
 the last box scores what happens and no longer compares two angles. The
-clone's failures in the next part all need that arrow: a steering error can
+clone's main failure in the next part needs that arrow: a steering error can
 only grow when it changes the next input.
 
 Closed-loop evaluation
@@ -2936,7 +2936,7 @@ simulator that score in closed loop, and how GP4 scores your own stack.
 Benchmarks and NVIDIA's Simulator
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A better open-loop score can lose in closed loop, on our lap and on a published benchmark. Only a closed-loop score, where the driver's actions move the car, can judge a driver.
+A better open-loop score can lose in closed loop, on our lap and on a published benchmark. Only a closed-loop score, where the driver's actions move the AV, can judge a driver.
 
 Open loop against closed loop on our lap
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -5,10 +5,23 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.58.0: L11 Flowcharts for Open Loop and Closed Loop, Not Yet Published (2026-12-03)
+.. dropdown:: v2.58.1: L11 Flowchart Text Corrected, Not Yet Published (2026-12-03)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11 lecture page and web slides (not yet published):** the text
+     after the two flowcharts no longer says that the next input is the
+     "one thing" a closed-loop test changes (three things differ), and it
+     says that the clone's main failure, not every failure, needs the arrow
+     back from the steering. The opener of "Scoring a Driver" says "the
+     AV" where it read "the car".
+
+.. dropdown:: v2.58.0: L11 Flowcharts for Open Loop and Closed Loop, Not Yet Published (2026-12-03)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 
