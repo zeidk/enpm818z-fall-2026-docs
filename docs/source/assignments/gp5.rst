@@ -27,7 +27,8 @@ GP5: Vision-Language-Action Driving (Optional)
         - :doc:`L9 </lectures/lecture9/l9_index>` (Motion Planning, behavior)
           and :doc:`L10 </lectures/lecture10/l10_index>` (Trajectory
           Generation & Control): the parts of GP4 that your model replaces.
-          L11, End-to-End Driving, VLA & Imitation Learning (taught on
+          :doc:`L11 </lectures/lecture11/l11_index>`, End-to-End Driving, VLA & Imitation
+          Learning (taught on
           Thursday, December 3): the ideas behind GP5.
       * - **Team size**
         - Your GP4 team.

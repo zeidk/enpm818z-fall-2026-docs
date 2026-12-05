@@ -1728,7 +1728,7 @@ L4: Perception I, Detecting Objects
       A large neural network pre-trained on broad data at scale and
       adaptable to many downstream tasks (e.g., GPT, CLIP). In AV, used
       as VLA backbones (DriveVLM, NVIDIA Alpamayo) and as world-model
-      starting points. :doc:`L4 </lectures/lecture4/l4_index>` · L11 · L12
+      starting points. :doc:`L4 </lectures/lecture4/l4_index>` · :doc:`L11 </lectures/lecture11/l11_index>` · L12
 
    Gradient
       How much one number changes when another changes a little. In
@@ -3047,7 +3047,7 @@ L9: Motion Planning
       a plan and/or low-level control actions as output" (Chen et al.,
       2024). An end-to-end driver is one network from the sensors to the
       plan. In 2024, Tesla said its FSD runs on end-to-end neural networks.
-      :doc:`L9 </lectures/lecture9/l9_index>` · L11
+      :doc:`L9 </lectures/lecture9/l9_index>` · :doc:`L11 </lectures/lecture11/l11_index>`
 
    Finite State Machine (FSM)
       A fixed list of states, of which the system is in exactly one at a
@@ -3286,8 +3286,8 @@ L10: Trajectory Generation & Control
 
 .. _g-l11:
 
-L11 (not yet published)
-=======================
+L11: End-to-End Driving, VLA & Imitation Learning
+=================================================
 
 .. glossary::
 
@@ -3296,31 +3296,31 @@ L11 (not yet published)
       supervised learning: each example pairs what the expert saw with what
       the expert did, and the policy is trained to give the expert's action
       for the expert's input. It can score well on recorded data and still
-      leave the lane: see :term:`Compounding Error`. L11
+      leave the lane: see :term:`Compounding Error`. :doc:`L11 </lectures/lecture11/l11_index>`
 
    Causal Confusion
       A clone treats an effect as the cause. In the example of de Haan et al.,
       the dashboard has a brake light that comes on when the brake is applied,
       and the clone learns to brake only when the light is on. It reaches a low
       training error this way and still drives badly. More inputs can make a
-      clone worse. L11
+      clone worse. :doc:`L11 </lectures/lecture11/l11_index>`
 
    Compounding Error
       The policy's own mistakes take it to states its training data did not
       cover, where it makes larger mistakes. It happens only when the policy
       drives (closed loop): on recorded data the next input is the recorded
-      one, whatever the policy said. L11
+      one, whatever the policy said. :doc:`L11 </lectures/lecture11/l11_index>`
 
    Conditional Imitation
       Imitation learning with a route command as an input (follow the lane,
       left, straight, right): the command picks which output head steers, so
-      the policy knows which way to go at a junction. L11
+      the policy knows which way to go at a junction. :doc:`L11 </lectures/lecture11/l11_index>`
 
    Cost Learning
       Learning a cost from the expert, then driving the cheapest trajectory:
       the loss makes the expert's demonstration cost little and others cost
       more, an algorithm samples candidate trajectories, and the car drives
-      the one with the lowest learned cost. L11
+      the one with the lowest learned cost. :doc:`L11 </lectures/lecture11/l11_index>`
 
    DAgger
       Dataset aggregation (Ross, Gordon and Bagnell, 2011). The policy drives,
@@ -3329,60 +3329,60 @@ L11 (not yet published)
       paper's bound on mistakes grows linearly with the time horizon, where
       :term:`Behavior Cloning`'s grows with its square, under conditions on the
       expert and the class of policies. It needs an expert that can label any
-      state. L11
+      state. :doc:`L11 </lectures/lecture11/l11_index>`
 
    DriveVLM
       A driving system (Tian et al.) with reasoning modules for scene
       description, scene analysis and hierarchical planning; its dual version
       pairs them with a classical planner and runs on a production vehicle.
-      L11
+      :doc:`L11 </lectures/lecture11/l11_index>`
 
    MILE
       Model-based Imitation LEarning: it learns a model of the world together
       with the driving :term:`Policy` (Hu et al., 2022). It is still imitation
-      learning, with a second thing learned beside the policy. L11
+      learning, with a second thing learned beside the policy. :doc:`L11 </lectures/lecture11/l11_index>`
 
    Open-Loop Error
       A policy's error on recorded inputs: it reads each recorded input and
       its output is compared with the expert's; its outputs never move the
-      AV. A small open-loop error does not mean the policy can drive. L11
+      AV. A small open-loop error does not mean the policy can drive. :doc:`L11 </lectures/lecture11/l11_index>`
 
    Policy
-      A rule from what the AV sees to what it does. L11
+      A rule from what the AV sees to what it does. :doc:`L11 </lectures/lecture11/l11_index>`
 
    Privileged Information
       A state only the simulator knows, such as the true offset from the lane
       center. An expert that reads it (like a simulator's autopilot) can label
-      any state; the AV's own policy gets only what its sensors report. L11
+      any state; the AV's own policy gets only what its sensors report. :doc:`L11 </lectures/lecture11/l11_index>`
 
    Recovery Data
       Off-center views that are added to a recording, each labeled with the
       way back to the lane. They are made, because a careful driver rarely
       leaves the lane and a real mistake is unsafe on a public road. Unlike
-      :term:`DAgger`, no expert labels them: the label comes from geometry. L11
+      :term:`DAgger`, no expert labels them: the label comes from geometry. :doc:`L11 </lectures/lecture11/l11_index>`
 
    Reinforcement Learning
       Learning from a reward, by trial, with no expert's actions to copy. It
       needs a reward and room to try and fail. A real car learned to follow its
-      lane this way in under 30 minutes. L11
+      lane this way in under 30 minutes. :doc:`L11 </lectures/lecture11/l11_index>`
 
    TransFuser
       A driving network that fuses a camera image and a LiDAR grid with
       attention, then predicts waypoints. It is trained by imitation, and two
       PID controllers turn the waypoints into steering, throttle and brake:
-      that last step is not learned. L11
+      that last step is not learned. :doc:`L11 </lectures/lecture11/l11_index>`
 
    UniAD
       Unified Autonomous Driving (CVPR 2023 Best Paper). One network that runs
       tracking, mapping, motion, occupancy and planning, trained together
       toward planning; its tasks pass learned vectors to each other instead
-      of the boxes and paths a modular stack passes. L11
+      of the boxes and paths a modular stack passes. :doc:`L11 </lectures/lecture11/l11_index>`
 
    VLA Model
       Vision-language-action model: a vision-language model (one that reads
       images and text and writes text) trained to output actions too, as text
       tokens. Examples for driving: DriveVLM, EMMA, LINGO-2, NVIDIA's
-      Alpamayo. L11
+      Alpamayo. :doc:`L11 </lectures/lecture11/l11_index>`
 
 .. raw:: html
 

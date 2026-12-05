@@ -5,10 +5,37 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.58.1: L11 Flowchart Text Corrected, Not Yet Published (2026-12-03)
+.. dropdown:: v2.59.0: Lecture 11 Published (2026-12-04)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Lectures
+
+   - **L11: End-to-End Driving, VLA & Imitation Learning is published:** the
+     lecture notes, the interactive slides, the exercises, the quiz and the
+     references, all in the lectures menu. The notes follow the slides shown
+     in class on December 3: a modular driver against an end-to-end driver,
+     behavior cloning on one lap of Town01, why the clone fails (compounding
+     error, causal confusion, averaging) and how to fix it (DAgger, recovery
+     data, a privileged teacher, the route's command), reinforcement
+     learning, TransFuser, UniAD and vision-language-action models, and
+     open-loop against closed-loop scoring. Material cut from class is in
+     closed "More detail" boxes.
+   - The links from the interactive slides to the lecture notes now open.
+
+   .. rubric:: Assignments
+
+   - **GP5:** the page links to L11.
+
+   .. rubric:: Glossary
+
+   - **L11 terms:** the section is now "L11: End-to-End Driving, VLA &
+     Imitation Learning", and each L11 term links to the lecture.
+
+.. dropdown:: v2.58.1: L11 Flowchart Text Corrected, Not Yet Published (2026-12-03)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 
