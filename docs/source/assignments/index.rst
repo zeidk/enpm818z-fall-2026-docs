@@ -70,7 +70,7 @@ split between the group projects (**85%**) and the Final Report
 .. note::
 
    The Final Report is weighted separately at **15% of the final
-   project grade**: see :ref:`final-report` below.
+   project grade**: see the :doc:`Final Report <final_report>` page.
 
 
 Pipeline Progression
@@ -139,17 +139,16 @@ Team Formation
    early.
 
 
-.. _final-report:
-
 Final Report (Weeks 12 to 15)
 -----------------------------
 
 **Weight:** 15% of the final project grade.
 
-After the last group project is complete, your team will evaluate the
-full pipeline on **instructor-provided scenarios** not seen during
-development and submit a final report. It is posted in Week 12 (Nov 19)
-and due in Week 15 (Dec 17). Week 15 has no class.
+After GP4, your team runs its full pipeline on three **instructor-provided
+scenarios** it did not see during development, and submits a final report.
+It is due in Week 15 (Thursday, December 17). Week 15 has no class. The
+scenario files, the commands, the report's sections and the rubric are on
+the :doc:`Final Report <final_report>` page.
 
 .. list-table::
    :widths: 30 70
@@ -159,11 +158,13 @@ and due in Week 15 (Dec 17). Week 15 has no class.
    * - Scenario
      - Description
    * - Urban intersection
-     - Navigate a 4-way intersection with cross traffic and pedestrians.
+     - Turn left at a junction with traffic lights, while another car runs
+       its red light and two people cross.
    * - Pedestrian crossing
-     - Detect and stop for a pedestrian crossing mid-block.
+     - Detect and stop for a person who crosses the road away from any
+       junction.
    * - Adverse weather
-     - Complete a route under heavy rain and reduced visibility.
+     - Complete a route in heavy rain and fog.
 
 **Final Deliverables:**
 
@@ -173,10 +174,8 @@ and due in Week 15 (Dec 17). Week 15 has no class.
    results, failure analysis, lessons learned.
 4. **Peer evaluation:** individual contribution assessment.
 
-Integrate and refine the modular pipeline from the group projects. Add
-improvements: enhanced behavioral planner (intersections, yielding),
-robustness across 3+ towns and weather conditions, and performance
-optimization.
+You may improve your pipeline after GP4. The report then says what you
+changed, and why.
 
 
 Academic Integrity
@@ -229,4 +228,5 @@ Support Resources
    gp2
    gp3
    gp4
+   final_report
    gp5

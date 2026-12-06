@@ -5,10 +5,28 @@ Changelog
 All notable changes to the ENPM818Z Fall 2026 course documentation are recorded here.
 
 
-.. dropdown:: v2.59.0: Lecture 11 Published (2026-12-04)
+.. dropdown:: v2.60.0: Final Report Page and Scenarios (2026-12-06)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   .. rubric:: Assignments
+
+   - **Final Report:** a new page, in the assignments menu. It holds the
+     three scenarios and the commands to run them, our reference runs, the
+     report's six sections, the checklist and the rubric (100 points). The
+     scenario files are in ``final_report`` in the course repository.
+   - **The intersection is a junction with traffic lights and three arms.**
+     The project page announced a 4-way intersection, and Town01 has none.
+   - **No points depend on whether your car passes a scenario.** The report
+     is graded on what it shows about your pipeline, failures included.
+   - **Final Project page:** the Final Report section now links to the new
+     page. The line about three or more towns is removed: the three
+     scenarios run in Town01.
+
+.. dropdown:: v2.59.0: Lecture 11 Published (2026-12-04)
+   :icon: tag
+   :class-container: sd-border-success
 
    .. rubric:: Lectures
 
